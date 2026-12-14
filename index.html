@@ -1921,6 +1921,40 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
 .rv-medal-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #E2E8F0;border-radius:9px;background:#fff;font-size:12px;font-weight:700;color:#1F2A37;word-break:keep-all}
 .rv-medal-chip svg{width:20px;height:23px;flex:none}
 .rv-prof.rv-me{margin:0;background:#fff}
+/* v148: 프로필 카드 */
+.rv-prof.pc{padding:0;gap:0;background:#fff;border:1px solid #EADFD3;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.pc-hd{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#FFF6EC;border-bottom:1px solid #F2E6D8}
+.pc-av{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;border:1px solid #EFDCC6}
+.pc-av svg{width:40px;height:44px;overflow:visible}
+.pc-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pc-nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rv-prof.pc .pc-nm b{font-size:17px;font-weight:800;color:#0E2A47;letter-spacing:-.01em;word-break:keep-all}
+.pc-lv{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;background:#0E2A47;color:#fff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.pc-tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:5px;border:1px solid #F3C9A4;color:#C2410C;font-size:11px;font-weight:700}
+.pc-xp{height:6px;max-width:320px;border-radius:3px;background:#F1E2D2;overflow:hidden}
+.pc-xp i{display:block;height:100%;border-radius:3px;background:#F26522}
+.pc-id small{font-size:12px;color:#6B5E52;font-variant-numeric:tabular-nums}
+.pc-md{flex:none;display:flex;flex-direction:column;align-items:center;min-width:52px;padding-left:14px;border-left:1px solid #EFDCC6}
+.rv-prof.pc .pc-md b{font-size:22px;font-weight:800;color:#0E2A47;line-height:1.1}
+.pc-md small{font-size:11px;color:#6B5E52}
+.pc-bd{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+.pc-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.pc-st>div{padding:0 12px;border-left:1px solid #EEF0F3}
+.pc-st>div:first-child{padding-left:0;border-left:0}
+.pc-st dt{font-size:12px;color:#64748B;margin-bottom:3px}
+.pc-st dd{margin:0;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.rv-prof.pc .pc-st dd b{font-size:20px;font-weight:800;color:#111827;line-height:1.15;font-variant-numeric:tabular-nums;word-break:keep-all}
+.pc-st dd small{font-size:12px;color:#64748B}
+.pc-best{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:#F7F8FA}
+.pc-best small{font-size:12px;color:#64748B;margin-right:2px}
+.rv-prof.pc .pc-best b{font-size:13.5px;font-weight:700;color:#1F2A37}
+.pc-best span.num{margin-left:auto;font-size:15px;font-weight:800;color:#C2410C;font-variant-numeric:tabular-nums}
+.pc-none{font-size:13px;color:#64748B}
+.pc-medals{display:flex;flex-wrap:wrap;gap:6px}
+.pc-medal{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 6px;border:1px solid #EADFD3;border-radius:8px;background:#FFFCF8;font-size:12.5px;font-weight:700;color:#1F2A37;word-break:keep-all}
+.pc-medal svg{width:22px;height:25px;flex:none;overflow:visible}
+.pc-empty,.pc-note,.rv-prof.pc .rv-note{margin:0;font-size:12.5px;color:#64748B;word-break:keep-all;line-height:1.5}
+@media (max-width:640px){.pc-st{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.pc-st>div:nth-child(3){padding-left:0;border-left:0}.pc-hd{gap:10px;padding:12px}.pc-av{width:52px;height:52px}.pc-av svg{width:34px;height:37px}.pc-bd{padding:12px}}
 .rv-note{margin:0;font-size:12px;color:#5B6472;word-break:keep-all}
 
 </style>
@@ -12006,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v147', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v148', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -15193,7 +15227,7 @@ html.pm .pet-strike{display:none!important}
 .rv-hd b{font-size:15px;font-weight:700;color:#111827}
 .rv-hd span{font-size:12.5px;color:#5B6472}
 .rv-note{margin:0 0 8px;font-size:12.5px;color:#5B6472}
-.rv-stage .rv-egg{cursor:default;transition:left 2.4s ease-in-out,top 2.4s ease-in-out}
+.rv-stage .rv-egg{cursor:default}
 .rv-stage .rv-egg:hover .pet-tag{opacity:1}
 /* v134: 테마별 지평선 풍경(.rc-hz)과 땅 무늬(.rc-gd) */
 .rc-hz{position:absolute;left:0;right:0;top:calc(34% - 80px);height:82px;pointer-events:none;background-repeat:repeat-x;background-position:left bottom;background-size:330px 82px}
@@ -15328,7 +15362,7 @@ html.pm .pet-strike{display:none!important}
 .du-pad .du-pad-b{grid-column:3;grid-row:1;background:#3B82F6;color:#fff;border-color:#2563EB;font-size:12px}
 @media (pointer:coarse){.du-pad{display:grid}}
 /* v136: 목장 우체통(목장 안 그림 + 편지함 창) */
-.rc-mbox{position:absolute;right:4%;top:46%;width:64px;height:84px;padding:0;border:0;background:none;cursor:grab;z-index:58;filter:drop-shadow(0 3px 4px rgba(15,23,42,.18));transition:filter .15s;touch-action:none}
+.rc-mbox{position:absolute;right:4%;top:46%;width:calc(64px*var(--mbs,1));height:calc(84px*var(--mbs,1));padding:0;border:0;background:none;cursor:grab;z-index:58;filter:drop-shadow(0 3px 4px rgba(15,23,42,.18));transition:filter .15s;touch-action:none}
 .rc-mbox:hover{filter:drop-shadow(0 5px 8px rgba(15,23,42,.26))}
 .rc-mbox.is-dragging{cursor:grabbing;z-index:999;filter:drop-shadow(0 8px 14px rgba(15,23,42,.32))}
 .rc-mbox.is-placed{right:auto;transform:translate(-50%,-82%)}
@@ -15340,7 +15374,13 @@ html.pm .pet-strike{display:none!important}
 .rc-mbox.lv2 svg{animation:mbWiggle 2.6s ease-in-out infinite;transform-origin:50% 95%}
 @keyframes mbWiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}95%{transform:rotate(4deg)}}
 .rc-mbox-n{position:absolute;top:2px;left:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#F26522;color:#fff;font:800 11px/20px Pretendard,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
-@media (max-width:640px){.rc-mbox{width:46px;height:60px}}
+@media (max-width:640px){.rc-mbox{width:calc(46px*var(--mbs,1));height:calc(60px*var(--mbs,1))}}
+/* v148: 꾸미기 모드 우체통 크기·위치 버튼 */
+.rc-mb-acts{display:none;position:absolute;z-index:1000;gap:3px}
+.rc-stage.is-deco .rc-mb-acts{display:flex}
+.rc-stage.is-deco .rc-mbox{outline:1.5px dashed rgba(245,130,32,.75);outline-offset:3px;border-radius:8px}
+.rc-mb-acts .rc-prop-f{width:22px;height:22px}
+.rc-mb-acts .rc-mb-rs{width:auto;padding:0 8px;border-radius:6px;font-size:11px;font-weight:700}
 .mb-panel{margin:14px 0 0;padding:14px 16px;border:1px solid #E7E2D6;border-radius:14px;background:linear-gradient(180deg,#FFFDF8,#FBF7EE)}
 .mb-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mb-hd>.mb-hd-t{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
@@ -15864,7 +15904,10 @@ html.pm .pet-strike{display:none!important}
     if(obj(d.mbPos)&&isFinite(+d.mbPos.x)&&isFinite(+d.mbPos.y)){
       mbp={x:Math.round(Math.max(0.06,Math.min(0.94,+d.mbPos.x))*1000)/1000,y:Math.round(Math.max(0.30,Math.min(0.92,+d.mbPos.y))*1000)/1000};
     }
-    return {theme:zt[0],zt:zt,ownedThemes:ot,ownedProps:op,placed:pl,cap:cap,zone:zn,mbSkin:mbs,mbHide:d.mbHide?1:0,mbPos:mbp,ownedMbSkins:oms};
+    var mbsz=+d.mbS; mbsz=(isFinite(mbsz)&&mbsz>=RC_PSZ[0]-.001&&mbsz<=RC_PSZ[1]+.001&&Math.abs(mbsz-1)>.001)?Math.round(mbsz*100)/100:0;
+    var outD={theme:zt[0],zt:zt,ownedThemes:ot,ownedProps:op,placed:pl,cap:cap,zone:zn,mbSkin:mbs,mbHide:d.mbHide?1:0,mbPos:mbp,ownedMbSkins:oms};
+    if(mbsz) outD.mbS=mbsz; /* v148: 우체통 크기 배율 */
+    return outD;
   }
   function blankRanch(){ return {eggs:[{id:'e0',k:'cream',n:''}],main:'e0',out:['e0'],dex:['cream'],maxOut:4,decor:blankDecor()}; }
   function blankGames(){ return {pingpong:0,blockblast:0,crossy:0,stairs:0,bowling:0,apple:0}; }
@@ -17125,7 +17168,7 @@ html.pm .pet-strike{display:none!important}
   var TREAT_SVG='<svg viewBox="0 0 22 22"><circle cx="11" cy="12" r="8" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/><circle cx="8" cy="10" r="1.4" fill="#78350F"/><circle cx="14" cy="11" r="1.5" fill="#78350F"/><circle cx="11" cy="15" r="1.3" fill="#78350F"/><path d="M11 4c1-2.5 3.5-2.5 4.5-1-1.5 1.8-3 2-4.5 1z" fill="#65A30D"/></svg>';
   /* v118: 친구 목장 구경 — rpc ranch_list / ranch_view (서버: admin/친구목장_서버_크롬클로드용.md) */
   var RV={list:null,at:0,busy:false,err:'',cur:'',data:null,iv:0};
-  function rvStop(){ if(RV.iv){ clearInterval(RV.iv); RV.iv=0; } }
+  function rvStop(){ if(RV.iv){ clearInterval(RV.iv); RV.iv=0; } if(RV.raf){ cancelAnimationFrame(RV.raf); RV.raf=0; } }
   function rvLoad(force){
     var n=NET(), u=n&&n.user?n.user():'';
     if(!u||!n.rpc){ RV.err='login'; paintShop(); return; }
@@ -17161,6 +17204,19 @@ html.pm .pet-strike{display:none!important}
       if(shop&&tab==='visit') paintShop();
     },function(e){ if(RV.cur!==rid) return; RV.cur=''; RV.err=missing(e)?'missing':'fail'; paintShop(); });
   }
+  /* v148: 프로필 카드(내 프로필·친구 프로필 공용) */
+  function profCardHTML(o){
+    var num=function(n){ return (+n||0).toLocaleString('ko-KR'); };
+    var hd='<div class="pc-hd"><span class="pc-av pet-mini" aria-hidden="true">'+o.av+'</span><div class="pc-id">'+
+      '<div class="pc-nm"><b>'+esc(o.name)+'</b>'+(o.lv?'<span class="pc-lv">Lv.'+o.lv.lv+'</span>':'')+(o.me?'<span class="pc-tag">나</span>':'')+'</div>'+
+      (o.lv?'<div class="pc-xp" role="img" aria-label="다음 레벨까지 '+o.lv.pct+'%"><i style="width:'+Math.max(3,o.lv.pct)+'%"></i></div><small>누적 '+num(o.lv.total)+' XP · 다음 레벨까지 '+num(Math.max(0,o.lv.need-o.lv.cur))+' XP</small>':'<small>'+esc(o.sub||'')+'</small>')+
+      '</div>'+(o.medals?'<div class="pc-md"><b class="num">'+o.medals.length+'</b><small>훈장</small></div>':'')+'</div>';
+    var st='<dl class="pc-st">'+o.stats.map(function(x){ return '<div><dt>'+x[0]+'</dt><dd><b class="num">'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</dd></div>'; }).join('')+'</dl>';
+    var best=o.best===undefined?'':'<div class="pc-best"><small>최고 기록</small>'+(o.best?'<b>'+esc(o.best.nm)+'</b><span class="num">'+num(o.best.sc)+esc(o.best.u)+'</span>':'<span class="pc-none">아직 기록이 없어요</span>')+'</div>';
+    var md=!o.medals?'':o.medals.length?'<div class="pc-medals" aria-label="보유 훈장">'+o.medals.map(function(m){ return '<span class="pc-medal" title="'+esc(m.how)+'">'+medalSvg(m.id)+'<span>'+esc(m.nm)+'</span></span>'; }).join('')+'</div>'
+      :'<p class="pc-empty">아직 받은 훈장이 없어요. 주간 순위와 도감 모으기로 받을 수 있어요.</p>';
+    return '<section class="rv-prof pc'+(o.me?' rv-me':'')+'" aria-label="'+esc(o.aria)+'">'+hd+'<div class="pc-bd">'+st+best+md+(o.note||'')+'</div></section>';
+  }
   function visitHTML(){
     var n=NET(), u=n&&n.user?n.user():'';
     if(!u) return '<p class="ps-empty">로그인하면 다른 회원의 목장을 구경할 수 있어요.</p>';
@@ -17185,11 +17241,14 @@ html.pm .pet-strike{display:none!important}
       ];
       if(D.prof!==1){ fStats=[fStats[2],fStats[3]]; }
       var profNote=D.prof===1?'':D.prof===0?'<p class="rv-note">레벨·기록·훈장을 불러오는 중이에요.</p>':D.prof==='missing'?'<p class="rv-note">레벨·기록·훈장은 서버 준비가 끝나면 함께 보여요.</p>':'<p class="rv-note">레벨·기록·훈장을 불러오지 못했어요.</p>';
-      var profHTML='<section class="rv-prof" aria-label="'+esc(D.name)+'님의 업적과 훈장">'+
-        '<div class="rv-prof-top"><b>'+esc(D.name)+'님의 프로필</b><span>'+(D.prof===1?'누적 '+(D.xp||0).toLocaleString('ko-KR')+' XP · 훈장 '+fMedals.length+'개':'')+'</span></div>'+
-        '<div class="rv-stats">'+fStats.map(function(x){ return '<div class="rv-stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'; }).join('')+'</div>'+
-        (D.prof!==1?profNote:fMedals.length?'<div class="rv-medals">'+fMedals.map(function(m){ return '<span class="rv-medal-chip" title="'+esc(m.how)+'">'+medalSvg(m.id)+'<span>'+esc(m.nm)+'</span></span>'; }).join('')+'</div>':'<p class="ps-sub" style="margin:0">아직 획득한 훈장이 없어요.</p>')+
-      '</section>';
+      var fMain=(D.ranch.eggs||[]).filter(function(e){ return e.id===D.ranch.main; })[0]||D.ranch.eggs[0];
+      var fOk=D.prof===1;
+      var profHTML=profCardHTML({name:D.name,aria:D.name+'님의 프로필',
+        av:svg(fMain?(/^(egg|crack|ready)$/.test(D.stage)?D.stage:'egg'):'egg',fMain?(D.worn||{}):{},fMain?fMain.k:'cream'),
+        lv:fOk?levelInfo(D.xp||0):null, sub:'님의 목장 프로필',
+        stats:fOk?[['도감',fDex,'/ '+EGGS.length+'종'],['보유 알',D.ranch.eggs.length,'마리'],['전설 알',fLeg,'마리'],['대전',(fSt.duelW||0)+'승 '+(fSt.duelL||0)+'패','']]
+          :[['보유 알',D.ranch.eggs.length,'마리'],['전설 알',fLeg,'마리']],
+        best:fOk?(bestG||null):undefined, medals:fOk?fMedals:null, note:fOk?'':profNote});
       return hd+'<div class="rc-stage rv-stage'+th+'" aria-label="'+esc(D.name)+'님의 목장"><div class="rc-sky"><span class="rc-cloud" style="left:12%;top:16px;width:54px;height:18px"></span><span class="rc-cloud" style="left:66%;top:22px;width:68px;height:20px"></span></div><div class="rc-hz"></div><div class="rc-gd"></div><div class="rc-fence"></div><div class="rc-hint">'+(showMb?'우체통이나 위 방명록 버튼으로 편지·하트·코인을 보낼 수 있어요':'구경 중이에요. 위 방명록 남기기 버튼으로 편지·하트·코인을 보낼 수 있어요')+'</div>'+(showMb?mbBoxHTML(RV.cur):'')+'</div>'+profHTML+mailboxHTML(RV.cur,D.name,false);
     }
     var msg=RV.err==='fail'?'<p class="ps-empty">목장 목록을 불러오지 못했어요. <button type="button" class="ps-btn" data-rv-reload>다시 불러오기</button></p>':RV.gone?'<p class="rv-note">그 목장을 찾지 못했어요. 목록을 새로 불러왔어요.</p>':'';
@@ -17228,17 +17287,37 @@ html.pm .pet-strike{display:none!important}
       else { x=rnd(B.x0,B.x1); y=rnd(B.y0,B.y1); }
       d.style.left=Math.round(x)+'px'; d.style.top=Math.round(y)+'px'; d.style.zIndex=String(Math.max(2,Math.round(((y+60)/h)*100)));
       stg.appendChild(d);
-      return {el:d,hold:!!eg.h};
+      return {el:d,hold:!!eg.h,x:x,y:y,tx:x,ty:y,walk:false,wait:performance.now()+rnd(600,3200)};
     });
+    /* v148: 내 목장과 같은 걸음(초당 약 30px)으로 천천히 걷기. 예전엔 2.6초마다 목장 끝까지 미끄러져 너무 빨랐음 */
     RV.iv=setInterval(function(){
       if(!shop||!document.body.contains(stg)){ rvStop(); return; }
       eggs.forEach(function(a){
-        if(Math.random()<.3){ var fc=['blink','smile','idle'][Math.floor(Math.random()*3)]; a.el.setAttribute('data-face',fc); if(fc==='blink') setTimeout(function(){ a.el.setAttribute('data-face','idle'); },260); }
-        if(a.hold||Math.random()<.55) return;
-        var x=rnd(B.x0,B.x1), y=rnd(B.y0,B.y1);
-        a.el.style.left=Math.round(x)+'px'; a.el.style.top=Math.round(y)+'px'; a.el.style.zIndex=String(Math.max(2,Math.round(((y+60)/h)*100)));
+        if(a.walk||Math.random()>=.3) return;
+        var fc=['blink','smile','idle'][Math.floor(Math.random()*3)]; a.el.setAttribute('data-face',fc); if(fc==='blink') setTimeout(function(){ a.el.setAttribute('data-face','idle'); },260);
       });
     },2600);
+    var last=performance.now();
+    function step(now){
+      if(!shop||!document.body.contains(stg)){ rvStop(); return; }
+      var dt=Math.min(.05,Math.max(0,(now-last)/1000)); last=now;
+      eggs.forEach(function(a){
+        if(a.hold) return;
+        if(!a.walk){
+          if(now<a.wait) return;
+          var r=Math.min(220,(B.x1-B.x0)*.45), ang=Math.random()*Math.PI*2;
+          a.tx=Math.max(B.x0,Math.min(B.x1,a.x+Math.cos(ang)*rnd(40,r)));
+          a.ty=Math.max(B.y0,Math.min(B.y1,a.y+Math.sin(ang)*rnd(20,r*.6)));
+          a.walk=true; a.el.classList.add('pet-walk'); a.el.setAttribute('data-face','idle');
+        }
+        var dx=a.tx-a.x, dy=a.ty-a.y, dist=Math.hypot(dx,dy);
+        if(dist<=2){ a.walk=false; a.el.classList.remove('pet-walk'); a.wait=now+rnd(1800,5200); return; }
+        var mv=Math.min(dist,30*dt); a.x+=dx/dist*mv; a.y+=dy/dist*mv;
+        a.el.style.left=Math.round(a.x)+'px'; a.el.style.top=Math.round(a.y)+'px'; a.el.style.zIndex=String(Math.max(2,Math.round(((a.y+60)/h)*100)));
+      });
+      RV.raf=requestAnimationFrame(step);
+    }
+    RV.raf=requestAnimationFrame(step);
   }
   function ranchStop(){
     if(RC.raf){ cancelAnimationFrame(RC.raf); RC.raf=0; }
@@ -17393,6 +17472,41 @@ html.pm .pet-strike{display:none!important}
       setTimeout(function(){ a.smile=false; rcPaint(a); },1100);
     });
   }
+  /* v148: 꾸미기 버튼은 목장 전체를 다시 그리지 않고 그 소품(우체통)만 바꿈 → 배경·알 움직임이 끊기지 않음 */
+  function rcLive(){ return shop&&tab==='ranch'&&RC.stage&&document.body.contains(RC.stage); }
+  function rcPropSync(pl){
+    var el=RC.stage.querySelector('.rc-prop[data-pid="'+pl.id+'"]'), pd=rcPropOf(pl.k); if(!el||!pd) return false;
+    var psc=(pd.id==='pond'?2:1.35)*(pl.s||1);
+    el.style.width=Math.round(pd.w*psc)+'px'; el.style.height=Math.round(pd.h*psc)+'px';
+    el.style.zIndex=String(Math.max(1,Math.round(pl.y*100)+(pl.ord||0)));
+    el.classList.toggle('is-flip',!!pl.f);
+    var dn=el.querySelector('[data-rc-psz$="|-1"]'), up=el.querySelector('[data-rc-psz$="|1"]');
+    if(dn) dn.disabled=(pl.s||1)<=RC_PSZ[0]+.001; if(up) up.disabled=(pl.s||1)>=RC_PSZ[1]-.001;
+    return true;
+  }
+  function rcPanelSync(){
+    var box=shop.querySelector('.pet-shop'), cur=box&&box.querySelector('.rc-deco-panel'); if(!cur) return;
+    var tmp=document.createElement('div'); tmp.innerHTML=shopHTML();
+    var nw=tmp.querySelector('.rc-deco-panel'); if(!nw) return;
+    var fb=cur.querySelector('[data-find-box]'), fy=fb?fb.scrollTop:0, fi=cur.querySelector('input'), fv=fi?fi.value:null;
+    cur.parentNode.replaceChild(nw,cur);
+    var ni=nw.querySelector('input'); if(ni&&fv!==null) ni.value=fv;
+    applyFind(box); var nb=nw.querySelector('[data-find-box]'); if(nb) nb.scrollTop=fy;
+  }
+  function rcMbSync(){
+    var mb=RC.stage.querySelector('.rc-mbox[data-mb-open="me"]'), acts=RC.stage.querySelector('.rc-mb-acts'); if(!mb) return false;
+    var dc=S.ranch.decor||blankDecor(), sz=+dc.mbS>0?+dc.mbS:1;
+    if(sz!==1) mb.style.setProperty('--mbs',String(sz)); else mb.style.removeProperty('--mbs');
+    if(!dc.mbPos){ mb.classList.remove('is-placed'); mb.style.left=''; mb.style.top=''; mb.style.right=''; }
+    if(acts){
+      var a=acts.querySelector('[data-mb-sz="-1"]'), b=acts.querySelector('[data-mb-sz="1"]'), r=acts.querySelector('[data-mb-sz="0"]');
+      if(a) a.disabled=sz<=RC_PSZ[0]+.001; if(b) b.disabled=sz>=RC_PSZ[1]-.001;
+      if(r&&!dc.mbPos&&sz===1) r.remove();
+      else if(!r&&(dc.mbPos||sz!==1)){ var nr=document.createElement('button'); nr.type='button'; nr.className='rc-prop-f rc-mb-rs'; nr.setAttribute('data-mb-sz','0'); nr.title='우체통 크기·위치를 처음대로'; nr.textContent='처음대로'; acts.appendChild(nr); }
+      requestAnimationFrame(function(){ var sr=RC.stage.getBoundingClientRect(), mr=mb.getBoundingClientRect(); acts.style.left=Math.round(mr.right-sr.left+6)+'px'; acts.style.top=Math.round(mr.top-sr.top)+'px'; });
+    }
+    return true;
+  }
   function ranchStart(){
     ranchStop();
     var stg=shop&&shop.querySelector('.rc-stage'); if(!stg) return;
@@ -17512,6 +17626,19 @@ html.pm .pet-strike{display:none!important}
       mbEl.addEventListener('click',function(e){
         if(mbMoved){ e.preventDefault(); e.stopPropagation(); mbMoved=false; }
       },true);
+      /* v148: 꾸미기 모드에선 소품처럼 우체통 크기 −·+ 와 기본 자리 버튼 */
+      if(RC.decoMode){
+        var dcQ=S.ranch.decor||blankDecor(), qs=+dcQ.mbS>0?+dcQ.mbS:1;
+        var acts=document.createElement('div'); acts.className='rc-mb-acts';
+        acts.innerHTML='<button type="button" class="rc-prop-f" data-mb-sz="-1" aria-label="우체통 작게" title="우체통 작게"'+(qs<=RC_PSZ[0]+.001?' disabled':'')+'>−</button>'+
+          '<button type="button" class="rc-prop-f" data-mb-sz="1" aria-label="우체통 크게" title="우체통 크게"'+(qs>=RC_PSZ[1]-.001?' disabled':'')+'>+</button>'+
+          ((dcQ.mbPos||qs!==1)?'<button type="button" class="rc-prop-f rc-mb-rs" data-mb-sz="0" title="우체통 크기·위치를 처음대로">처음대로</button>':'');
+        stg.appendChild(acts);
+        var placeActs=function(){ var sr=stg.getBoundingClientRect(), mr=mbEl.getBoundingClientRect(); acts.style.left=Math.round(mr.right-sr.left+6)+'px'; acts.style.top=Math.round(mr.top-sr.top)+'px'; };
+        placeActs(); requestAnimationFrame(placeActs);
+        mbEl.addEventListener('pointermove',function(){ if(mbEl.classList.contains('is-dragging')) placeActs(); });
+        mbEl.addEventListener('pointerup',function(){ setTimeout(placeActs,0); });
+      }
     }
     S.ranch.eggs.forEach(function(eg,idx){
       var d=document.createElement('div'); d.className='rc-egg'+(eg.id===S.ranch.main?' rc-main':'')+(eggKind(eg.k).gr==='l'?' is-leg':''); d.setAttribute('data-face','idle');
@@ -17854,10 +17981,11 @@ html.pm .pet-strike{display:none!important}
     var myBest=GO.map(function(g){ return {nm:g.nm,sc:S.games[g.id]||0,u:g.unit}; }).filter(function(x){ return x.sc>0; }).sort(function(a,b){ return b.sc-a.sc; })[0];
     var myMd=MEDALS.filter(function(m){ return hasMedal(m.id); });
     var me=[['레벨','Lv.'+lvI.lv],['도감',dex+' / '+EGGS.length+'종'],['보유 알',S.ranch.eggs.length+'마리'],['전설 알',leg+'마리'],['대전 전적',(st.duelW||0)+'승 '+(st.duelL||0)+'패'],['최고 기록',myBest?(myBest.nm+' '+myBest.sc.toLocaleString('ko-KR')+myBest.u):'-']];
-    var card='<section class="rv-prof rv-me" aria-label="내 프로필"><div class="rv-prof-top"><b>내 프로필</b><span>누적 '+S.xp.toLocaleString('ko-KR')+' XP · 다음 레벨까지 '+Math.max(0,lvI.need-lvI.cur).toLocaleString('ko-KR')+' XP · 훈장 '+myMd.length+'개</span></div>'+
-      '<div class="rv-stats">'+me.map(function(x){ return '<div class="rv-stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'; }).join('')+'</div>'+
-      (myMd.length?'<div class="rv-medals">'+myMd.map(function(m){ return '<span class="rv-medal-chip" title="'+esc(m.how)+'">'+medalSvg(m.id)+'<span>'+esc(m.nm)+'</span></span>'; }).join('')+'</div>':'')+
-      '<p class="rv-note">친구가 [친구 목장]에서 내 목장에 들어오면 이 카드가 목장 아래에 함께 보여요.</p></section>';
+    var myEgg=mainEgg(), myNm=(NET()&&NET().name&&NET().name())||'내 프로필';
+    var card=profCardHTML({me:1,name:myNm,aria:'내 프로필',av:svg(S.stage,S.items.worn,myEgg?myEgg.k:'cream'),lv:lvI,
+      stats:[['도감',dex,'/ '+EGGS.length+'종'],['보유 알',S.ranch.eggs.length,'마리'],['전설 알',leg,'마리'],['대전',(st.duelW||0)+'승 '+(st.duelL||0)+'패','']],
+      best:myBest||null, medals:myMd,
+      note:'<p class="pc-note">친구가 [친구 목장]에서 내 목장에 들어오면 이 카드가 목장 아래에 함께 보여요.</p>'});
     return '<div class="ps-sec first al">'+card+'</div><div class="ps-sec al"><h4>훈장 진열장</h4><p class="ps-sub">받은 훈장은 목장 왼쪽 아래에 작게 걸려요.</p>'+shelf+'</div>'+
       '<div class="ps-sec al"><h4>게임 기록 <span class="ps-num">이번 주 기록은 월요일 0시에 새로 시작 · 마감까지 '+weekLeftTxt()+'</span></h4>'+wk+'</div>'+
       '<div class="ps-sec al"><h4>나의 기록</h4><div class="al-tiles">'+tiles.map(function(t){ return '<div><small>'+t[0]+'</small><b>'+t[1]+'</b></div>'; }).join('')+'</div></div>'+
@@ -18007,7 +18135,7 @@ html.pm .pet-strike{display:none!important}
       prevBar='<div class="rc-prev-bar">우체통 미리보기: '+esc(pm.nm)+(pm.ltd?' (순위 한정 보상)':(' · '+pm.p+'코인 <button type="button" class="rc-prev-buy" data-mb-buy="'+pm.id+'"'+(!canPay(pm.p)?' disabled':'')+'>바로 사기</button>'))+'<button type="button" class="rc-prev-x" data-rc-prevclear>닫기</button></div>';
     }
     var showMb=!decor.mbHide||!!RC.prevMbSkin, unreadM=mbUnreadCount();
-    return '<div class="rc-stage'+thCls+(RC.decoMode?' is-deco':'')+'" aria-label="미니 펫 목장">'+zNav+prevBar+medalsShelfHTML()+'<div class="rc-sky"><span class="rc-cloud" style="left:12%;top:16px;width:54px;height:18px"></span><span class="rc-cloud" style="left:66%;top:22px;width:68px;height:20px"></span></div><div class="rc-hz"></div><div class="rc-gd"></div><div class="rc-fence"></div><div class="rc-hint">'+(RC.decoMode?'꾸미기 중: 소품을 끌어 옮기고, −·+로 크기를 바꾸고, ×로 치울 수 있어요':'알을 누르면 멈춰·움직여, 문지르면 쓰다듬기, 끌어서 놓으면 던지기, 풀밭을 누르면 모여요')+'</div>'+(showMb?mbBoxHTML('me',RC.prevMbSkin):'')+'</div>'+
+    return '<div class="rc-stage'+thCls+(RC.decoMode?' is-deco':'')+'" aria-label="미니 펫 목장">'+zNav+prevBar+medalsShelfHTML()+'<div class="rc-sky"><span class="rc-cloud" style="left:12%;top:16px;width:54px;height:18px"></span><span class="rc-cloud" style="left:66%;top:22px;width:68px;height:20px"></span></div><div class="rc-hz"></div><div class="rc-gd"></div><div class="rc-fence"></div><div class="rc-hint">'+(RC.decoMode?'꾸미기 중: 소품과 우체통을 끌어 옮기고, −·+로 크기를 바꾸고, ×로 치울 수 있어요':'알을 누르면 멈춰·움직여, 문지르면 쓰다듬기, 끌어서 놓으면 던지기, 풀밭을 누르면 모여요')+'</div>'+(showMb?mbBoxHTML('me',RC.prevMbSkin):'')+'</div>'+
       '<div class="rc-bar">'+
         '<button type="button" class="ps-btn" data-rc-treat>간식 주기</button>'+
         '<button type="button" class="ps-btn" data-rc-call>불러 모으기</button>'+
@@ -20522,7 +20650,8 @@ html.pm .pet-strike{display:none!important}
     var dc=targetKey==='me'?(S.ranch&&S.ranch.decor):(RV.data&&RV.data.ranch&&RV.data.ranch.decor);
     var sk=skinOverride||(dc&&dc.mbSkin)||'red';
     var pos=dc&&dc.mbPos&&isFinite(+dc.mbPos.x)&&isFinite(+dc.mbPos.y)?dc.mbPos:null;
-    var pStyle=pos?' style="left:'+(pos.x*100).toFixed(2)+'%;top:'+(pos.y*100).toFixed(2)+'%"':'';
+    var msz=dc&&+dc.mbS>0?+dc.mbS:1;
+    var pStyle=(pos||msz!==1)?' style="'+(pos?'left:'+(pos.x*100).toFixed(2)+'%;top:'+(pos.y*100).toFixed(2)+'%;':'')+(msz!==1?'--mbs:'+msz:'')+'"':'';
     var tip=targetKey==='me'?'우체통 열기 · 끌어서 위치 이동 · '+st.nm:'우체통 열기 · '+st.nm;
     return '<button type="button" class="rc-mbox lv'+st.lv+(pos?' is-placed':'')+'"'+pStyle+' data-mb-open="'+esc(targetKey)+'" title="'+esc(tip)+'" aria-label="우체통 열기, 편지 '+c+'통">'+mbSvg(st.lv,sk)+(c?'<b class="rc-mbox-n">'+(c>99?'99+':c)+'</b>':'')+'</button>';
   }
@@ -22134,8 +22263,8 @@ html.pm .pet-strike{display:none!important}
       }
       if((v=b.getAttribute('data-rc-pord'))){
         var dcO=S.ranch.decor||(S.ranch.decor=blankDecor()), po=v.split('|'), dl=+po[1]||0;
-        dcO.placed.forEach(function(p){ if(p.id===po[0]) p.ord=Math.max(-20,Math.min(40,(p.ord||0)+dl)); });
-        save(); paintShop(); return;
+        dcO.placed.forEach(function(p){ if(p.id===po[0]){ p.ord=Math.max(-20,Math.min(40,(p.ord||0)+dl)); if(rcLive()) rcPropSync(p); } });
+        save(); if(!rcLive()) paintShop(); return;
       }
       if((v=b.getAttribute('data-dex-set'))){
         var ds=DEX_SETS.filter(function(x){ return x.id===v; })[0];
@@ -22156,6 +22285,13 @@ html.pm .pet-strike{display:none!important}
       }
       if((v=b.getAttribute('data-mb-open'))){ MB.open=v; if(v==='me'){ markMailSeen(); mbLoadInbox(true); } else mbLoadPub(v); paintShop(); var tx=shop.querySelector('.mb-dlg #wsm-mb-txt'); if(tx) tx.focus(); return; }
       if(b.hasAttribute('data-mb-close')){ MB.open=''; paintShop(); return; }
+      if((v=b.getAttribute('data-mb-sz'))!==null&&v!==undefined&&b.hasAttribute('data-mb-sz')){
+        var dcZ=S.ranch.decor||(S.ranch.decor=blankDecor()), dz=+v||0;
+        if(!dz){ dcZ.mbPos=null; delete dcZ.mbS; save(); if(!(rcLive()&&rcMbSync())) paintShop(); toast('우체통 크기와 위치를 처음대로 돌렸어요'); return; }
+        var cz=+dcZ.mbS>0?+dcZ.mbS:1, nz=Math.round(Math.max(RC_PSZ[0],Math.min(RC_PSZ[1],cz+dz*RC_PSZ[2]))*100)/100;
+        if(Math.abs(nz-1)<.001) delete dcZ.mbS; else dcZ.mbS=nz;
+        save(); if(!(rcLive()&&rcMbSync())) paintShop(); return;
+      }
       if(b.hasAttribute('data-mb-pos-reset')){ var dcR=S.ranch.decor||(S.ranch.decor=blankDecor()); dcR.mbPos=null; save(); paintShop(); toast('우체통 위치를 기본으로 돌렸어요'); return; }
       if((v=b.getAttribute('data-lf'))){ var lfp=v.split('|'); LF[lfp[0]]=lfp[1]; paintShop(); return; }
       if((v=b.getAttribute('data-mb-heart'))){
@@ -22310,18 +22446,22 @@ html.pm .pet-strike{display:none!important}
           if(p.id!==pz[0]) return;
           var ns=Math.round(Math.max(RC_PSZ[0],Math.min(RC_PSZ[1],(p.s||1)+dir*RC_PSZ[2]))*100)/100;
           if(Math.abs(ns-1)<.001) delete p.s; else p.s=ns;
+          if(rcLive()) rcPropSync(p);
         });
-        save(); paintShop(); return;
+        save(); if(!rcLive()) paintShop(); return;
       }
       if((v=b.getAttribute('data-rc-pflip'))){
         var dcF=S.ranch.decor||(S.ranch.decor=blankDecor());
-        dcF.placed.forEach(function(p){ if(p.id===v) p.f=p.f?0:1; });
-        save(); paintShop(); return;
+        dcF.placed.forEach(function(p){ if(p.id===v){ p.f=p.f?0:1; if(rcLive()) rcPropSync(p); } });
+        save(); if(!rcLive()) paintShop(); return;
       }
       if((v=b.getAttribute('data-rc-pdel'))){
         var dc5=S.ranch.decor||(S.ranch.decor=blankDecor());
         dc5.placed=dc5.placed.filter(function(p){ return p.id!==v; });
-        save(); paintShop(); return;
+        save();
+        if(rcLive()){ var dEl=RC.stage.querySelector('.rc-prop[data-pid="'+v+'"]'); if(dEl) dEl.remove(); if(RC.previewId===v) RC.previewId=''; rcPanelSync(); }
+        else paintShop();
+        return;
       }
       if(b.hasAttribute('data-rc-pclear')){
         var dc6=S.ranch.decor||(S.ranch.decor=blankDecor());
