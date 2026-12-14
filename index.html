@@ -11098,7 +11098,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v110', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v111', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -13595,6 +13595,8 @@ html.pm .pet-strike{display:none!important}
 .rc-stage.is-deco .rc-prop-acts{display:flex}
 .rc-prop-f,.rc-prop-x{position:static;display:flex;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#1F2A37;color:#fff;font-size:12px;line-height:1;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.22)}
 .rc-prop-f{background:#0E2A47;font-size:11px}
+.rc-prop-f[data-rc-psz]{font-size:14px;font-weight:700}
+.rc-prop-f:disabled{opacity:.35;cursor:default}
 .rc-stage.is-deco{outline:2px dashed #F58220;outline-offset:-3px}
 .rc-prop{position:absolute;transform:translate(-50%,-82%);z-index:2;pointer-events:none;transition:filter .15s}
 .rc-prop svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(15,23,42,.12))}
@@ -13604,6 +13606,7 @@ html.pm .pet-strike{display:none!important}
 .rc-stage.is-deco .rc-prop:active{cursor:grabbing;z-index:20}
 .rc-prop-x{display:none;position:absolute;top:-8px;right:-8px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#1F2A37;color:#fff;font-size:13px;line-height:1;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.22)}
 .rc-stage.is-deco .rc-prop-x{display:flex}
+.rc-prop-acts .rc-prop-x{position:static}
 .rc-deco-panel{margin:10px 0 0;padding:12px;border:1px solid var(--pbd);border-radius:12px;background:#F8FAFC}
 .rc-deco-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .rc-deco-hd .ps-seg{margin:0}
@@ -13919,7 +13922,7 @@ html.pm .pet-strike{display:none!important}
   function itemOf(id){ for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i]; return null; }
   function motionOf(id){ for(var i=0;i<MOTIONS.length;i++) if(MOTIONS[i].id===id) return MOTIONS[i]; return null; }
   /* v108: 목장 꾸미기 v2 (테마 10종 · 소품 20종 · 최대 20개 배치) */
-  var MAX_PROPS=20;
+  var MAX_PROPS=20, RC_PSZ=[0.5,2.5,0.15]; /* v111: 소품 크기 배율 최소·최대·한 번에 */
   var RC_THEMES=[
     {id:'default',nm:'기본 들판',p:0,sw:'linear-gradient(180deg,#EEF2F6 50%,#E3E8EC 50%)'},
     {id:'meadow',nm:'봄 초원',p:80,sw:'linear-gradient(180deg,#C8EBFF 45%,#AEDB84 45%)'},
@@ -13970,7 +13973,9 @@ html.pm .pet-strike{display:none!important}
       if(!obj(p)||!rcPropOf(p.k)||pl.length>=MAX_PROPS) return;
       var pid=typeof p.id==='string'&&p.id?p.id.slice(0,16):('p'+i);
       var x=Math.max(0.06,Math.min(0.94,+p.x||0.5)), y=Math.max(0.32,Math.min(0.95,+p.y||0.65));
-      pl.push({id:pid,k:p.k,x:Math.round(x*1000)/1000,y:Math.round(y*1000)/1000,f:p.f?1:0});
+      var po={id:pid,k:p.k,x:Math.round(x*1000)/1000,y:Math.round(y*1000)/1000,f:p.f?1:0};
+      var sc=Math.round((+p.s||1)*100)/100; if(sc!==1&&sc>=RC_PSZ[0]&&sc<=RC_PSZ[1]) po.s=sc;
+      pl.push(po);
     });
     return {theme:th,ownedThemes:ot,ownedProps:op,placed:pl};
   }
@@ -15153,9 +15158,12 @@ html.pm .pet-strike{display:none!important}
       elp.className='rc-prop'+(pl.f?' is-flip':''); elp.setAttribute('data-pid',pl.id); elp.setAttribute('data-pk',pl.k);
       elp.style.left=(pl.x*100).toFixed(2)+'%'; elp.style.top=(pl.y*100).toFixed(2)+'%';
       elp.style.zIndex=String(Math.round(pl.y*100));
-      var psc=pd.id==='pond'?2:1.35;
+      var psc=(pd.id==='pond'?2:1.35)*(pl.s||1);
       elp.style.width=Math.round(pd.w*psc)+'px'; elp.style.height=Math.round(pd.h*psc)+'px';
-      elp.innerHTML=pd.svg+'<div class="rc-prop-acts"><button type="button" class="rc-prop-f" data-rc-pflip="'+pl.id+'" aria-label="좌우 반전" title="좌우 반전">⇄</button><button type="button" class="rc-prop-x" data-rc-pdel="'+pl.id+'" aria-label="치우기">×</button></div>';
+      elp.innerHTML=pd.svg+'<div class="rc-prop-acts">'+
+        '<button type="button" class="rc-prop-f" data-rc-psz="'+pl.id+'|-1" aria-label="작게" title="작게"'+((pl.s||1)<=RC_PSZ[0]+.001?' disabled':'')+'>−</button>'+
+        '<button type="button" class="rc-prop-f" data-rc-psz="'+pl.id+'|1" aria-label="크게" title="크게"'+((pl.s||1)>=RC_PSZ[1]-.001?' disabled':'')+'>+</button>'+
+        '<button type="button" class="rc-prop-f" data-rc-pflip="'+pl.id+'" aria-label="좌우 반전" title="좌우 반전">⇄</button><button type="button" class="rc-prop-x" data-rc-pdel="'+pl.id+'" aria-label="치우기">×</button></div>';
       stg.appendChild(elp);
       var pdg=null;
       function endP(e){
@@ -15479,7 +15487,7 @@ html.pm .pet-strike{display:none!important}
         '<div class="rc-deco-grid">'+grid+'</div>'+
       '</div>';
     }
-    return '<div class="rc-stage'+thCls+(RC.decoMode?' is-deco':'')+'" aria-label="미니 펫 목장"><div class="rc-sky"><span class="rc-cloud" style="left:12%;top:16px;width:54px;height:18px"></span><span class="rc-cloud" style="left:66%;top:22px;width:68px;height:20px"></span></div><div class="rc-fence"></div><div class="rc-hint">'+(RC.decoMode?'꾸미기 중: 소품을 끌어 원하는 위치로 옮기고, ×로 치울 수 있어요':'알을 누르면 멈춰·움직여, 문지르면 쓰다듬기, 끌어서 놓으면 던지기, 풀밭을 누르면 모여요')+'</div></div>'+
+    return '<div class="rc-stage'+thCls+(RC.decoMode?' is-deco':'')+'" aria-label="미니 펫 목장"><div class="rc-sky"><span class="rc-cloud" style="left:12%;top:16px;width:54px;height:18px"></span><span class="rc-cloud" style="left:66%;top:22px;width:68px;height:20px"></span></div><div class="rc-fence"></div><div class="rc-hint">'+(RC.decoMode?'꾸미기 중: 소품을 끌어 옮기고, −·+로 크기를 바꾸고, ×로 치울 수 있어요':'알을 누르면 멈춰·움직여, 문지르면 쓰다듬기, 끌어서 놓으면 던지기, 풀밭을 누르면 모여요')+'</div></div>'+
       '<div class="rc-bar">'+
         '<button type="button" class="ps-btn" data-rc-treat>간식 주기</button>'+
         '<button type="button" class="ps-btn" data-rc-call>불러 모으기</button>'+
@@ -17484,6 +17492,15 @@ html.pm .pet-strike{display:none!important}
         if(!pr2||(!isAdmin()&&dc4.ownedProps.indexOf(pr2.id)<0)) return;
         if(dc4.placed.length>=MAX_PROPS){ toast('소품은 최대 '+MAX_PROPS+'개까지 놓을 수 있어요'); return; }
         dc4.placed.push({id:'p'+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,4),k:pr2.id,x:Math.round((0.2+Math.random()*0.6)*1000)/1000,y:Math.round((0.46+Math.random()*0.38)*1000)/1000});
+        save(); paintShop(); return;
+      }
+      if((v=b.getAttribute('data-rc-psz'))){
+        var dcS=S.ranch.decor||(S.ranch.decor=blankDecor()), pz=v.split('|'), dir=+pz[1]||0;
+        dcS.placed.forEach(function(p){
+          if(p.id!==pz[0]) return;
+          var ns=Math.round(Math.max(RC_PSZ[0],Math.min(RC_PSZ[1],(p.s||1)+dir*RC_PSZ[2]))*100)/100;
+          if(Math.abs(ns-1)<.001) delete p.s; else p.s=ns;
+        });
         save(); paintShop(); return;
       }
       if((v=b.getAttribute('data-rc-pflip'))){
