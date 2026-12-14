@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v150', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v151', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -26832,6 +26832,13 @@ html.tool:not(.is-mob) .ins>button{
 @keyframes pa150Shim{0%,100%{opacity:.6}50%{opacity:1}}
 @keyframes pa150Steam{0%{opacity:0;transform:translateY(2px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.rc-prop svg *{animation:none!important}}
+</style>
+<style id="wsm-pm151">
+/* v151: 발표 중에는 위 메뉴 줄을 확실히 숨기고, 터치 기기에서 [발표 종료]가 늘 보이게 */
+html.pm .topbar,html.pm.tool .topbar,html.pm.tool.is-mob .topbar{display:none!important}
+html.pm .pm-exit{z-index:9000}
+html.pm.pm-touch .pm-exit{display:inline-flex!important;align-items:center;gap:6px;min-height:44px;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px!important;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html.pm.pm-touch .pm-exit::before{content:'';width:14px;height:14px;background:linear-gradient(45deg,transparent 44%,#fff 44%,#fff 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#fff 44%,#fff 56%,transparent 56%)}
 </style>
 </body>
 </html>
