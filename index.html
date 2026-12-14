@@ -11902,7 +11902,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v129', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v130', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -16370,9 +16370,9 @@ html.pm .pet-strike{display:none!important}
 
   /* ── v97: 알 뽑기 (일반 65% · 레어 27% · 에픽 8%) & 도감 ── */
   var gachaBusy=false, gachaLast=null;
-  /* v129: 전설 알 얻는 곳 — 오로라: 알 뽑기 0.2%·합성 / 무지개 갈기 말: 주간 1위 보상 / 적토마: 상점 3,000코인·알 뽑기 0.2% */
-  var GACHA_LEG={aurora:0.002,red_hare:0.002}, FUSE_LEG=['aurora'], SHOP_EGG={id:'red_hare',p:3000,until:Date.parse('2026-12-23T00:00:00+09:00')};
-  var LEG_HOW={aurora:'알 뽑기 0.2% · 합성에서 아주 드물게',rainbow_horse:'주간 1위 보상으로만 받아요',red_hare:'12월 22일(화)까지 상점 3,000코인 · 알 뽑기 0.2%'};
+  /* v129: 전설 알 얻는 곳 — 오로라: 알 뽑기 0.2%·합성 / 무지개 갈기 말: 주간 1위 보상 / 적토마: 상점 5,000코인·알 뽑기 0.2% */
+  var GACHA_LEG={aurora:0.002,red_hare:0.002}, FUSE_LEG=['aurora'], SHOP_EGG={id:'red_hare',p:5000,until:Date.parse('2027-01-01T00:00:00+09:00')};
+  var LEG_HOW={aurora:'알 뽑기 0.2% · 합성에서 아주 드물게',rainbow_horse:'주간 1위 보상으로만 받아요',red_hare:'2027년 1월 1일 0시까지 상점 5,000코인 · 알 뽑기 0.2%'};
   function rollEggKind(){
     var lu=Math.random(), lacc=0, lk=Object.keys(GACHA_LEG);
     for(var li=0;li<lk.length;li++){ lacc+=GACHA_LEG[lk[li]]; if(lu<lacc) return eggKind(lk[li]); }
@@ -16511,7 +16511,7 @@ html.pm .pet-strike{display:none!important}
   function gcShopHTML(){
     if(Date.now()>=SHOP_EGG.until) return '';
     var kd=eggKind(SHOP_EGG.id), full=S.ranch.eggs.length>=MAX_RANCH, can=canPay(SHOP_EGG.p)&&!full, own=S.ranch.eggs.filter(function(e){ return e.k===kd.id; }).length;
-    return '<div class="gc-shop"><span class="ps-pv pet-mini">'+svg('egg',{},kd.id)+'</span><div class="gc-shop-t">'+gradeBadge('l')+'<b>'+esc(kd.nm)+'</b><span class="gc-ltd">기간 한정</span><small>'+esc(kd.desc)+(own?' · 보유 '+own+'마리':'')+'</small><small class="gc-cdl">판매 종료까지 <b class="num" data-gc-cd>'+gcLeft()+'</b> · 12월 22일(화) 자정</small></div>'+
+    return '<div class="gc-shop"><span class="ps-pv pet-mini">'+svg('egg',{},kd.id)+'</span><div class="gc-shop-t">'+gradeBadge('l')+'<b>'+esc(kd.nm)+'</b><span class="gc-ltd">기간 한정</span><small>'+esc(kd.desc)+(own?' · 보유 '+own+'마리':'')+'</small><small class="gc-cdl">판매 종료까지 <b class="num" data-gc-cd>'+gcLeft()+'</b> · 1월 1일 0시까지</small></div>'+
       '<button type="button" class="ps-btn buy" data-gc-buy'+(can?'':' disabled title="'+(full?'목장이 가득 찼어요':'코인이 '+(SHOP_EGG.p-S.coins).toLocaleString('ko-KR')+' 모자라요')+'"')+'>'+(isAdmin()?'무료로 받기':SHOP_EGG.p.toLocaleString('ko-KR')+'코인 사기')+'</button></div>';
   }
   function buyShopEgg(){
