@@ -11902,7 +11902,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v128', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v129', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -14482,6 +14482,18 @@ html.pm .pet-strike{display:none!important}
 .gc-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .gc-cta{height:40px;padding:0 24px;border-radius:8px;box-shadow:none;transition:background-color .15s ease-out}
 .gc-sum{margin:16px 0 0;font-size:12.5px;color:var(--pt2);text-align:center}
+.gc-shop{display:flex;align-items:center;gap:12px;margin:18px auto 0;max-width:520px;padding:10px 14px;border:1px solid #F3C6B0;border-radius:12px;background:#FFF8F4;text-align:left}
+.gc-shop .pet-mini{flex:none;width:44px;height:48px}
+.gc-shop-t{flex:1;min-width:0}.gc-shop-t b{margin-left:4px;font-size:14px}
+.gc-shop-t small{display:block;margin-top:2px;font-size:12px;color:var(--pt2)}
+.gc-ltd{display:inline-block;white-space:nowrap;margin-left:6px;padding:1px 6px;border-radius:4px;background:rgba(228,87,46,.12);color:#B8321F;font-size:11px;font-weight:700}
+.gc-shop-t .gc-cdl{color:#B8321F}.gc-cdl b{margin:0;font-size:12px;font-variant-numeric:tabular-nums}
+.rk-prize{display:flex;align-items:center;gap:12px;margin:10px 0 12px;padding:10px 12px;border:1px solid #DCCBFF;border-radius:12px;background:#FAF7FF}
+.rk-prize .pet-mini{flex:none;width:52px;height:56px}
+.rk-prize b{display:block;font-size:12px;font-weight:600;color:#6D52A3}
+.rk-prize strong{display:block;font-size:15px;color:#111827}
+.rk-prize small{display:block;margin-top:2px;font-size:12px;color:var(--pt2)}
+@media (max-width:640px){.gc-shop{flex-wrap:wrap}.gc-shop-t{flex:1 1 60%}.gc-shop .ps-btn{flex:1 1 100%}}
 .gc-rt{width:100%;max-width:360px;margin:8px auto 0;text-align:left;font-size:13px}
 .gc-rt summary{cursor:pointer;text-align:center;font-size:12.5px;font-weight:600;color:var(--pn);padding:4px 0}
 /* 도감 */
@@ -14765,8 +14777,8 @@ html.pm .pet-strike{display:none!important}
     {id:'star',nm:'밤하늘 별 알',gr:'e',fill:'#27355C',ink:'#151D36',eye:'#FFF4D0',dot:'#FFD86B',pat:'star',dark:1,desc:'별빛이 반짝이는 밤하늘 알',lines:['별이 반짝여요✦','소원을 빌어봐요','밤하늘 산책 중']},
     {id:'sakura',nm:'벚꽃 알',gr:'e',fill:'#FFE2EC',ink:'#A84F72',eye:'#592439',dot:'#F79ABA',pat:'sakura',desc:'봄바람에 벚꽃잎이 흩날리는 알',lines:['꽃잎이 팔랑팔랑❀','봄이 왔어요','살랑살랑~']},
     {id:'gold',nm:'황금 알',gr:'e',fill:'#FFE47A',ink:'#9E6E14',eye:'#4F3506',dot:'#FFF8CC',pat:'gold',desc:'행운을 부르는 눈부신 황금 알',lines:['행운이 가득!★','번쩍번쩍해요','오늘 대박 예감!']},
-    {id:'aurora',nm:'오로라 왕관 알',gr:'l',fill:'#F8FAFC',ink:'#6B7C93',eye:'#1E293B',dot:'#7DD3FC',pat:'aurora',desc:'주간 1등에게만 주어지는 첫 번째 전설 알',lines:['1등의 빛이에요✦','오로라가 넘실거려요','전설이 깨어났어요!','왕관이 반짝여요']},
-    {id:'rainbow_horse',nm:'무지개 갈기 말 알',gr:'l',fill:'#E9DDFF',ink:'#6D52A3',eye:'#2A1F45',dot:'#FFFFFF',pat:'rhorse',ear:'#E4D4FF',desc:'2026 말의 해를 기념하는 전설 알. 무지개 갈기를 휘날려요',lines:['무지개 갈기 휘날리며!','히히힝~','2026은 말의 해예요','달려 볼까요?']},
+    {id:'aurora',nm:'오로라 왕관 알',gr:'l',fill:'#F8FAFC',ink:'#6B7C93',eye:'#1E293B',dot:'#7DD3FC',pat:'aurora',desc:'Webby의 첫 번째 전설 알. 오로라처럼 은은하게 빛나요',lines:['1등의 빛이에요✦','오로라가 넘실거려요','전설이 깨어났어요!','왕관이 반짝여요']},
+    {id:'rainbow_horse',nm:'무지개 갈기 말 알',gr:'l',fill:'#E9DDFF',ink:'#6D52A3',eye:'#2A1F45',dot:'#FFFFFF',pat:'rhorse',ear:'#E4D4FF',desc:'주간 1위에게만 주어지는 전설 알. 2026 말의 해, 무지개 갈기를 휘날려요',lines:['무지개 갈기 휘날리며!','히히힝~','2026은 말의 해예요','달려 볼까요?']},
     {id:'red_hare',nm:'적토마 알',gr:'l',fill:'#E4572E',ink:'#7A2414',eye:'#2B0F0A',dot:'#FFD27A',pat:'redhorse',ear:'#D94A24',dark:1,desc:'붉은 말의 해 2026, 하루에 천 리를 달린다는 그 알',lines:['하루에 천 리!','히히힝!','붉은 말의 해예요','당근 있어요?']}
   ];
   function eggKind(id){ for(var i=0;i<EGGS.length;i++) if(EGGS[i].id===id) return EGGS[i]; return EGGS[0]; }
@@ -16358,9 +16370,12 @@ html.pm .pet-strike{display:none!important}
 
   /* ── v97: 알 뽑기 (일반 65% · 레어 27% · 에픽 8%) & 도감 ── */
   var gachaBusy=false, gachaLast=null;
-  var GACHA_LEG_P=0.002, GACHA_LEG=['aurora']; /* v127: 알 뽑기 전설 0.2%는 주간 보상 알(오로라 왕관 알)만. 말 알은 주간 보상·합성에서만 */
+  /* v129: 전설 알 얻는 곳 — 오로라: 알 뽑기 0.2%·합성 / 무지개 갈기 말: 주간 1위 보상 / 적토마: 상점 3,000코인·알 뽑기 0.2% */
+  var GACHA_LEG={aurora:0.002,red_hare:0.002}, FUSE_LEG=['aurora'], SHOP_EGG={id:'red_hare',p:3000,until:Date.parse('2026-12-23T00:00:00+09:00')};
+  var LEG_HOW={aurora:'알 뽑기 0.2% · 합성에서 아주 드물게',rainbow_horse:'주간 1위 보상으로만 받아요',red_hare:'12월 22일(화)까지 상점 3,000코인 · 알 뽑기 0.2%'};
   function rollEggKind(){
-    if(Math.random()<GACHA_LEG_P){ var lp=EGGS.filter(function(x){ return GACHA_LEG.indexOf(x.id)>=0; }); if(lp.length) return lp[Math.floor(Math.random()*lp.length)]; }
+    var lu=Math.random(), lacc=0, lk=Object.keys(GACHA_LEG);
+    for(var li=0;li<lk.length;li++){ lacc+=GACHA_LEG[lk[li]]; if(lu<lacc) return eggKind(lk[li]); }
     var r=Math.random()*100, gr=r<GRADES.e.w?'e':r<(GRADES.e.w+GRADES.r.w)?'r':'c';
     var pool=EGGS.filter(function(x){ return x.gr===gr; });
     return pool[Math.floor(Math.random()*pool.length)]||EGGS[0];
@@ -16491,6 +16506,26 @@ html.pm .pet-strike{display:none!important}
       '<div class="ps-sec"><h4>상점 · 꾸미기</h4><div class="ps-seg sm" role="tablist" style="margin:6px 0 10px">'+sfBtns+'</div>'+(items?'<div>'+items+'</div>':'')+(motions?'<h4 style="margin-top:14px">합동 모션</h4><p class="ps-sub">동료 알 가까이 살살 놓으면 둘이 함께 움직여요.</p>'+motions:'')+'</div>'+
       (isAdmin()?'':'<div class="ps-sec"><h4>오늘 받을 수 있는 코인</h4><div class="ps-today">'+rows+'</div></div>');
   }
+  function gcLeft(){ var ms=Math.max(0,SHOP_EGG.until-Date.now()), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4), sec=Math.floor(ms%6e4/1e3); return (d?d+'일 ':'')+(d||h?h+'시간 ':'')+m+'분 '+(d?'':sec+'초'); }
+  setInterval(function(){ if(!shop) return; var el=shop.querySelector('[data-gc-cd]'); if(!el) return; if(Date.now()>=SHOP_EGG.until){ paintShop(); return; } el.textContent=gcLeft(); },1000);
+  function gcShopHTML(){
+    if(Date.now()>=SHOP_EGG.until) return '';
+    var kd=eggKind(SHOP_EGG.id), full=S.ranch.eggs.length>=MAX_RANCH, can=canPay(SHOP_EGG.p)&&!full, own=S.ranch.eggs.filter(function(e){ return e.k===kd.id; }).length;
+    return '<div class="gc-shop"><span class="ps-pv pet-mini">'+svg('egg',{},kd.id)+'</span><div class="gc-shop-t">'+gradeBadge('l')+'<b>'+esc(kd.nm)+'</b><span class="gc-ltd">기간 한정</span><small>'+esc(kd.desc)+(own?' · 보유 '+own+'마리':'')+'</small><small class="gc-cdl">판매 종료까지 <b class="num" data-gc-cd>'+gcLeft()+'</b> · 12월 22일(화) 자정</small></div>'+
+      '<button type="button" class="ps-btn buy" data-gc-buy'+(can?'':' disabled title="'+(full?'목장이 가득 찼어요':'코인이 '+(SHOP_EGG.p-S.coins).toLocaleString('ko-KR')+' 모자라요')+'"')+'>'+(isAdmin()?'무료로 받기':SHOP_EGG.p.toLocaleString('ko-KR')+'코인 사기')+'</button></div>';
+  }
+  function buyShopEgg(){
+    var kd=eggKind(SHOP_EGG.id);
+    if(Date.now()>=SHOP_EGG.until){ toast('판매가 끝났어요'); paintShop(); return; }
+    if(!canPay(SHOP_EGG.p)||S.ranch.eggs.length>=MAX_RANCH) return;
+    if(!isAdmin()&&!confirm(SHOP_EGG.p.toLocaleString('ko-KR')+'코인으로 '+kd.nm+'을(를) 살까요?')) return;
+    spend(SHOP_EGG.p);
+    var isNew=S.ranch.dex.indexOf(kd.id)<0; if(isNew) S.ranch.dex.push(kd.id);
+    var nid='e'+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,4);
+    S.ranch.eggs.push({id:nid,k:kd.id,n:''});
+    gachaLast={kd:kd,isNew:isNew,id:nid,hp:0,bought:1};
+    save(); paint(); paintShop(); toast(kd.nm+'을(를) 목장에 데려왔어요');
+  }
   function gachaHTML(){
     var full=S.ranch.eggs.length>=MAX_RANCH, dis=gachaBusy||!canPay(GACHA_COST)||full;
     var pv=gachaBusy?svg('crack',{},'cream'):gachaLast?svg('egg',{},gachaLast.kd.id):svg('ready',{},'gold');
@@ -16511,12 +16546,13 @@ html.pm .pet-strike{display:none!important}
         '<button type="button" class="gc-cta" data-gc-draw'+(dis?' disabled':'')+(full?' title="목장이 가득 찼어요. 보유 알에서 보내기로 자리를 비워 주세요"':'')+'>'+(full?'목장이 가득 찼어요':gachaBusy?'뽑는 중':'1회 뽑기 · '+cost)+'</button>'+
         (gachaLast?'<button type="button" class="ps-btn" data-ps-tab="ranch">목장에서 보기</button>':'')+
       '</div>'+
-      '<p class="gc-sum"><span class="num">1회 '+cost+'</span> · 일반 65% · 레어 27% · 에픽 8% · 하트 보너스 5% · 도감 <span class="num">'+got+' / '+EGGS.length+'</span></p>'+
+      gcShopHTML()+
+      '<p class="gc-sum"><span class="num">1회 '+cost+'</span> · 일반 65% · 레어 27% · 에픽 7.6% · 전설 0.4% · 하트 보너스 5% · 도감 <span class="num">'+got+' / '+EGGS.length+'</span></p>'+
       '<details class="gc-rt"><summary>확률표 보기</summary><table class="lb"><thead><tr><th>등급</th><th class="r">확률</th><th class="r">종류</th></tr></thead><tbody>'+
         '<tr><td>'+gradeBadge('c')+'</td><td class="r">65%</td><td class="r">'+cnt.c+'종</td></tr>'+
         '<tr><td>'+gradeBadge('r')+'</td><td class="r">27%</td><td class="r">'+cnt.r+'종</td></tr>'+
-        '<tr><td>'+gradeBadge('e')+'</td><td class="r">7.8%</td><td class="r">'+cnt.e+'종</td></tr>'+
-        '<tr><td>'+gradeBadge('l')+'</td><td class="r">0.2%</td><td class="r">'+GACHA_LEG.length+'종</td></tr>'+
+        '<tr><td>'+gradeBadge('e')+'</td><td class="r">7.6%</td><td class="r">'+cnt.e+'종</td></tr>'+
+        Object.keys(GACHA_LEG).map(function(id){ return '<tr><td>'+gradeBadge('l')+' '+esc(eggKind(id).nm)+'</td><td class="r">'+(GACHA_LEG[id]*100)+'%</td><td class="r">1종</td></tr>'; }).join('')+
       '</tbody></table><p class="ps-sub">같은 등급 안에서는 종류마다 확률이 같아요. 중복 알은 목장에 함께 지내고 경험치 5를 더 받아요. 뽑을 때마다 5% 확률로 미니게임 하트 1개를 함께 받아요(최대 6개).</p></details>'+
     '</div>';
   }
@@ -16542,7 +16578,7 @@ html.pm .pet-strike{display:none!important}
     var stg=shop&&shop.querySelector('.fz-slots'); if(stg) stg.classList.add('gc-shake');
     setTimeout(function(){
       var u=Math.random(), kd=null;
-      if(u<od.leg) kd=fzPick('l'); else if(u<od.leg+od.ok) kd=fzPick(FZ_RULE[gr].to);
+      if(u<od.leg) kd=eggKind(FUSE_LEG[Math.floor(Math.random()*FUSE_LEG.length)]); else if(u<od.leg+od.ok) kd=fzPick(FZ_RULE[gr].to);
       var keep=kd?null:ids[Math.floor(Math.random()*ids.length)];
       var gone=ids.filter(function(id){ return id!==keep; });
       S.ranch.eggs=S.ranch.eggs.filter(function(e){ return gone.indexOf(e.id)<0; });
@@ -16603,7 +16639,7 @@ html.pm .pet-strike{display:none!important}
         '<span class="ps-pv pet-mini">'+svg('egg',{},kd.id)+'</span>'+
         gradeBadge(kd.gr)+
         '<b>'+(has?esc(kd.nm):'???')+'</b>'+
-        '<small>'+(has?esc(kd.desc):kd.gr==='l'?(GACHA_LEG.indexOf(kd.id)>=0?'주간 1위 보상, 알 뽑기·합성에서 아주 드물게 만나요':'주간 1위 보상이나 알 합성에서만 만나요'):'알 뽑기에서 만나보세요')+'</small>'+
+        '<small>'+(has?esc(kd.desc):kd.gr==='l'?(LEG_HOW[kd.id]||'아주 드물게 만나요'):'알 뽑기에서 만나보세요')+'</small>'+
         (has?'<span class="dx-cnt">보유 '+(ownCnt[kd.id]||0)+'마리</span>':'')+
         (isAdmin()&&S.ranch.eggs.length<MAX_RANCH?'<button type="button" class="rc-mini" style="margin-top:5px" data-adm-egg="'+kd.id+'">목장에 추가</button>':'')+
       '</div>';
@@ -17781,7 +17817,7 @@ html.pm .pet-strike{display:none!important}
     },function(e){ RK.busy=false; RK.err=missing(e)?'missing':'fail'; paintShop(); });
   }
   /* v101: 주간 순위 — 한국 시간 월요일 0시에 새로 시작, 1위 첫 전설 알, 2·3위 큰 보상, 4·5위 작은 보상 */
-  var RK_WEEK_REW=[{c:500,g:'l'},{c:300,g:'e'},{c:200,g:'r'},{c:100},{c:50}];
+  var RK_WEEK_REW=[{c:500,g:'l',egg:'rainbow_horse'},{c:300,g:'e'},{c:200,g:'r'},{c:100},{c:50}];
   function weekKey(t){ var d=new Date((t||Date.now())+9*3600e3); d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7)); return d.toISOString().slice(0,10); }
   function weekLeft(){ var k=weekKey(), end=Date.parse(k+'T00:00:00+09:00')+7*864e5; return Math.max(0,end-Date.now()); }
   function weekLeftTxt(){ var ms=weekLeft(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), mi=Math.floor(ms%36e5/6e4); return d?d+'일 '+h+'시간':h?h+'시간 '+mi+'분':Math.max(1,mi)+'분'; }
@@ -17799,6 +17835,7 @@ html.pm .pet-strike{display:none!important}
     if(Array.isArray(w)&&w.length) last='<p class="rk-last"><b>지난주 1위</b> '+esc(String(w[0].name||'회원'))+'님'+(w[1]?' · 2위 '+esc(String(w[1].name||'회원'))+'님':'')+(w[2]?' · 3위 '+esc(String(w[2].name||'회원'))+'님':'')+'</p>';
     return '<div class="rk-week"><div class="rk-week-t"><strong>이번 주 순위</strong><span>월요일 0시에 새로 시작해요 · 마감까지 <b>'+weekLeftTxt()+'</b></span></div>'+
       '<p class="rk-wt">게임마다 점수 크기가 달라 배수로 환산해 더해요: '+mgWTxt()+'</p>'+
+      (RK_WEEK_REW[0].egg?'<div class="rk-prize"><span class="ps-pv pet-mini">'+svg('egg',{},RK_WEEK_REW[0].egg)+'</span><div><b>이번 주 1위 보상</b><strong>'+esc(eggKind(RK_WEEK_REW[0].egg).nm)+'</strong><small>'+esc(eggKind(RK_WEEK_REW[0].egg).desc)+' · '+RK_WEEK_REW[0].c.toLocaleString('ko-KR')+'코인 함께</small></div></div>':'')+
       '<ol class="rk-tiers">'+RK_WEEK_REW.map(function(r,i){ return '<li class="'+(i<3?'big':'')+'"><b class="num">'+(i+1)+'위</b><span>'+rkRewTxt(i)+'</span></li>'; }).join('')+'</ol>'+
       '<p class="rk-wt">이번 주 '+GW_PART.n+'판 이상 하면 다음 주 월요일에 모두 '+GW_PART.c+'코인 · 지금 '+Math.min(GW_PART.n,(S.gw&&S.gw.n)||0)+'/'+GW_PART.n+'판</p>'+last+'</div>';
   }
@@ -18461,6 +18498,7 @@ html.pm .pet-strike{display:none!important}
       var v;
       if(b.hasAttribute('data-ps-x')) return closeShop();
       if((v=b.getAttribute('data-ps-tab'))){ if(v!=='games') MG.cur=''; tab=v; if(b.getAttribute('data-rk-go')) RK.mode=b.getAttribute('data-rk-go'); paintShop(); if(v==='rank') rankLoad(); if(v==='market') marketLoad(); if(v==='visit'){ RV.cur=''; RV.data=null; RV.gone=false; rvLoad(); } return; }
+      if(b.hasAttribute('data-gc-buy')){ buyShopEgg(); return; }
       if((v=b.getAttribute('data-fz-gr'))){ if(FZ_RULE[v]&&!FZ.busy){ FZ.gr=v; FZ.pick=[]; FZ.last=null; paintShop(); } return; }
       if((v=b.getAttribute('data-fz-pick'))){ if(FZ.busy) return; var fi=FZ.pick.indexOf(v); if(fi>=0) FZ.pick.splice(fi,1); else if(FZ.pick.length<FZ_N) FZ.pick.push(v); FZ.last=null; paintShop(); return; }
       if(b.hasAttribute('data-fz-clear')){ FZ.pick=[]; paintShop(); return; }
