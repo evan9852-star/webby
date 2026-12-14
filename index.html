@@ -11945,7 +11945,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v139', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v140', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -18914,8 +18914,10 @@ html.pm .pet-strike{display:none!important}
   }
   function rkRows(m){
     var c=RK.cache[m]; if(!c) return null;
-    var top=[], me=null;
-    c.rows.forEach(function(r){ if(r.in_top===false) me=r; else { top.push(r); if(r.is_me) me=r; } });
+    var top=[], me=null, rows=c.rows;
+    /* v140: 관리자는 순위 경쟁에서 제외 — 내 줄을 빼고 아래 순위를 한 칸씩 올림(서버가 이미 빼면 그대로) */
+    if(isAdmin()){ var ar=0; rows.forEach(function(r){ if(r.is_me) ar=+r.rank||0; }); rows=rows.filter(function(r){ return !r.is_me; }).map(function(r){ return ar&&(+r.rank||0)>ar?Object.assign({},r,{rank:(+r.rank)-1}):r; }); }
+    rows.forEach(function(r){ if(r.in_top===false) me=r; else { top.push(r); if(r.is_me) me=r; } });
     top.sort(function(a,b){ return (+a.rank||999)-(+b.rank||999); });
     return {top:top,me:me};
   }
@@ -18931,6 +18933,7 @@ html.pm .pet-strike{display:none!important}
   }
   /* 내 위치 · 바로 위 사람까지 남은 점수 */
   function rkChase(m,md,R){
+    if(isAdmin()) return '<div class="rk-hero"><div class="rk-hero-t"><strong>관리자는 순위 경쟁에서 빠져 있어요</strong><span>기록은 추억 앨범에 남고, 순위표와 보상에는 들어가지 않아요.</span></div></div>';
     var me=R.me, myScore=m==='xp'?S.xp:m==='week'?myWeekTotal():m==='total'?myGameTotal():RKWG.off?(S.games[m]||0):((gwNorm(S.gw).s[m])||0);
     if(!me) return '<div class="rk-hero"><div class="rk-hero-n"><b>-</b><span>위</span></div><div class="rk-hero-t"><strong>아직 순위에 없어요</strong><span>내 기록 '+myScore.toLocaleString('ko-KR')+md.unit+' · 한 판만 해도 순위표에 올라가요</span></div><button type="button" class="ps-btn buy" data-ps-tab="games">게임 하러 가기</button></div>';
     var rk=+me.rank||0, mine=rkScore(m,me), above=null, below=null;
@@ -19033,6 +19036,7 @@ html.pm .pet-strike{display:none!important}
     return {top:top,me:me};
   }
   function rkSnapCheck(m,rows,detect){
+    if(isAdmin()) return null;
     var R=rkExtract(rows), me=R.me;
     if(!me||!(+me.rank>0)) return null;
     var map=rkSnapRead(), prev=map[m], wk=m==='week'?weekKey():'';
