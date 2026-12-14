@@ -11902,7 +11902,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v126', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v127', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -16351,9 +16351,9 @@ html.pm .pet-strike{display:none!important}
 
   /* ── v97: 알 뽑기 (일반 65% · 레어 27% · 에픽 8%) & 도감 ── */
   var gachaBusy=false, gachaLast=null;
-  var GACHA_LEG_P=0.002; /* v126: 알 뽑기 전설 0.2% (전설 3종 중 무작위) */
+  var GACHA_LEG_P=0.002, GACHA_LEG=['aurora']; /* v127: 알 뽑기 전설 0.2%는 주간 보상 알(오로라 왕관 알)만. 말 알은 주간 보상·합성에서만 */
   function rollEggKind(){
-    if(Math.random()<GACHA_LEG_P){ var lp=EGGS.filter(function(x){ return x.gr==='l'; }); if(lp.length) return lp[Math.floor(Math.random()*lp.length)]; }
+    if(Math.random()<GACHA_LEG_P){ var lp=EGGS.filter(function(x){ return GACHA_LEG.indexOf(x.id)>=0; }); if(lp.length) return lp[Math.floor(Math.random()*lp.length)]; }
     var r=Math.random()*100, gr=r<GRADES.e.w?'e':r<(GRADES.e.w+GRADES.r.w)?'r':'c';
     var pool=EGGS.filter(function(x){ return x.gr===gr; });
     return pool[Math.floor(Math.random()*pool.length)]||EGGS[0];
@@ -16509,7 +16509,7 @@ html.pm .pet-strike{display:none!important}
         '<tr><td>'+gradeBadge('c')+'</td><td class="r">65%</td><td class="r">'+cnt.c+'종</td></tr>'+
         '<tr><td>'+gradeBadge('r')+'</td><td class="r">27%</td><td class="r">'+cnt.r+'종</td></tr>'+
         '<tr><td>'+gradeBadge('e')+'</td><td class="r">7.8%</td><td class="r">'+cnt.e+'종</td></tr>'+
-        '<tr><td>'+gradeBadge('l')+'</td><td class="r">0.2%</td><td class="r">'+cnt.l+'종</td></tr>'+
+        '<tr><td>'+gradeBadge('l')+'</td><td class="r">0.2%</td><td class="r">'+GACHA_LEG.length+'종</td></tr>'+
       '</tbody></table><p class="ps-sub">같은 등급 안에서는 종류마다 확률이 같아요. 중복 알은 목장에 함께 지내고 경험치 5를 더 받아요. 뽑을 때마다 5% 확률로 미니게임 하트 1개를 함께 받아요(최대 6개).</p></details>'+
     '</div>';
   }
@@ -16582,7 +16582,7 @@ html.pm .pet-strike{display:none!important}
         '<span class="ps-pv pet-mini">'+svg('egg',{},kd.id)+'</span>'+
         gradeBadge(kd.gr)+
         '<b>'+(has?esc(kd.nm):'???')+'</b>'+
-        '<small>'+(has?esc(kd.desc):kd.gr==='l'?'알 뽑기·합성에서 아주 드물게, 또는 주간 1위 보상으로 만나요':'알 뽑기에서 만나보세요')+'</small>'+
+        '<small>'+(has?esc(kd.desc):kd.gr==='l'?(GACHA_LEG.indexOf(kd.id)>=0?'주간 1위 보상, 알 뽑기·합성에서 아주 드물게 만나요':'주간 1위 보상이나 알 합성에서만 만나요'):'알 뽑기에서 만나보세요')+'</small>'+
         (has?'<span class="dx-cnt">보유 '+(ownCnt[kd.id]||0)+'마리</span>':'')+
         (isAdmin()&&S.ranch.eggs.length<MAX_RANCH?'<button type="button" class="rc-mini" style="margin-top:5px" data-adm-egg="'+kd.id+'">목장에 추가</button>':'')+
       '</div>';
