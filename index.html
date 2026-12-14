@@ -11902,7 +11902,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v123', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v124', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20559,7 +20559,7 @@ html.tool:not(.is-mob) .ins>button{
     const s1 = getBaseSec("s1");
     if (s1) {
       const eb = s1.querySelector(".eyebrow");
-      if (eb) eb.textContent = prodInfo.full;
+      if (eb) { eb.textContent = " · " + prodInfo.full; const dk = document.createElement("span"); dk.setAttribute("data-k", "date"); eb.insertBefore(dk, eb.firstChild); }
       const h1 = s1.querySelector("h1");
       if (h1) {
         if (prodInfo.isVul) {
@@ -21069,8 +21069,9 @@ html.tool:not(.is-mob) .ins>button{
     addBase("s6", "", "PART 03 간지: 미래에셋생명 글로벌 MVP 펀드 운용 철학과 2026 Q3 전략·성과.");
     finalSlides.push(slideFunds72);
     if (slideRiskMap) finalSlides.push(slideRiskMap);
-    finalSlides.push(slideBrandTeam);
+    // v124: 지도(출렁임) 바로 뒤에 하락장 변동성 관리 비교 → 브랜드·전략·라인업 순
     addBase("s7", "MVP펀드", "급등·급락·국면 전환·장기 결과 4가지 상황별로 개인 직접투자(추격매수·공포매도·타이밍 실패)와 글로벌 MVP 일임(비중 조절·채권/골드 분산·분기+수시 리밸런싱)을 대비합니다. 손실 방지·수익 보장이 아님을 함께 고지.");
+    finalSlides.push(slideBrandTeam);
     addBase("s8", "MVP펀드", "2026 Q3 MVP 글로벌 분산 및 AI 인프라·방어 자산 전략.");
     // v122: 고객이 고른 펀드 → #s9 바로 뒤(PART 03 끝)에 상세 장 자동 삽입
     const FW = window.WSM_FUND;
@@ -21226,9 +21227,14 @@ html.tool:not(.is-mob) .ins>button{
       title = stage === "AP" ? "자산 섹터별 안내 (AP)" : "포트폴리오 최종 정리 (C)";
     }
 
+    const cfgL = { display: { title: title }, slides: slidesCfg };
+    if (stage === "PT") { // v124: 표지 상담일만 오늘 날짜(펀드 기준일은 공시 데이터 그대로)
+      const d = new Date(), z = n => ("0" + n).slice(-2);
+      cfgL.planner = { date: d.getFullYear() + ". " + z(d.getMonth() + 1) + ". " + z(d.getDate()) };
+    }
     window.WSM.load({
       html: wrapStageHtml(rawHtml),
-      cfg: { display: { title: title }, slides: slidesCfg }
+      cfg: cfgL
     });
     const titleInput = document.querySelector(".docbar .db-title");
     if (titleInput) titleInput.value = title;
@@ -21816,36 +21822,34 @@ html.tool:not(.is-mob) .ins>button{
     var max = Math.max.apply(null, p.top.map(function(t){ return t.v; }).concat([1]));
     var top = p.top.slice(0, 5);
     var bars = top.map(function(t, i){
-      return "<div style=\"margin:0 0 10px\"><div style=\"display:flex;justify-content:space-between;gap:10px;align-items:baseline\">" +
-        "<span style=\"font-size:15px;color:var(--n800,#1c2533);white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">" + esc(cleanHold(t.n)) + " <small style=\"color:var(--n500,#6B7585)\">" + esc(t.t) + "</small></span>" +
-        "<b style=\"font-size:15px;font-variant-numeric:tabular-nums;color:var(--navy,#0A3A78)\">" + t.v.toFixed(1) + "%</b></div>" +
-        "<i style=\"display:block;height:6px;margin-top:4px;border-radius:3px;background:var(--n100,#EEF1F5)\"><i style=\"display:block;height:6px;border-radius:3px;background:" + (i === 0 ? "var(--orange,#F58220)" : "var(--navy,#0A3A78)") + ";width:" + Math.max(3, t.v / max * 100).toFixed(1) + "%\"></i></i></div>";
+      return "<div class=\"h-row\" style=\"margin:0 0 8px\"><div style=\"display:flex;justify-content:space-between;gap:12px;align-items:baseline\">" +
+        "<span class=\"h-name\" style=\"font-size:16px;font-weight:700;color:var(--n800,#1c2533);white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">" + esc(cleanHold(t.n)) + " <small style=\"font-weight:500;color:var(--n500,#6B7585)\">" + esc(t.t) + "</small></span>" +
+        "<b class=\"h-pct\" style=\"font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy,#0A3A78)\">" + t.v.toFixed(1) + "%</b></div>" +
+        "<i class=\"h-bar\" style=\"display:block;height:9px;margin-top:5px;border-radius:999px;background:var(--n100,#EEF1F5)\"><i style=\"display:block;height:9px;border-radius:999px;background:" + (i === 0 ? "var(--orange,#F58220)" : "var(--navy,#0A3A78)") + ";width:" + Math.max(3, t.v / max * 100).toFixed(1) + "%\"></i></i></div>";
     }).join("");
-    var note = function(lab, arr){ var t = trimText(arr || [], 210); return t ? "<div style=\"" + CARD + ";padding:16px 20px\"><p style=\"font-size:15px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 6px\">" + lab + "</p><p style=\"font-size:15.5px;line-height:1.6;color:var(--n700,#2D3748);margin:0\">" + esc(t) + "</p></div>" : ""; };
+    var note = function(lab, arr){ var t = trimText(arr || [], 210); return t ? "<div class=\"fund-memo-card\" style=\"padding:12px 14px;background:#F8FAFC;border:1px solid var(--n200,#E3E7EE);border-radius:10px\"><p style=\"font-size:13px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 6px\">" + lab + "</p><p style=\"font-size:13px;line-height:1.5;color:var(--n600,#4A5568);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden\">" + esc(t) + "</p></div>" : ""; };
     var hedge = p.fx != null ? "외화 " + p.fx.toFixed(0) + "% 중 " + (p.hedge ? p.hedge.toFixed(1) + "%" : "없음") : (p.hedge != null ? (p.hedge ? p.hedge.toFixed(1) + "%" : "없음") : "-");
     var facts = [
-      ["총보수·비용", p.fee != null ? p.fee.toFixed(2) + "%" : "-"],
       ["환헤지", hedge],
-      ["투자 범위", "주식 " + esc(p.stock || rng(f.sMin, f.sMax)) + " · 채권 " + esc(p.bond || rng(f.bMin, f.bMax))],
-      ["순자산", p.size != null ? Math.round(p.size).toLocaleString("ko-KR") + "억원" : "-"]
+      ["투자 범위", "주식 " + esc(p.stock || rng(f.sMin, f.sMax)) + " · 채권 " + esc(p.bond || rng(f.bMin, f.bMax))]
     ];
     var strat = trimText([p.strategy || ""], 80);
     return "<section class=\"slide\" data-label=\"운용보고서 · " + esc(name) + "\" data-wf-report=\"" + esc(code) + "\">" +
       "<p class=\"sub r\" style=\"--i:0\">자산운용보고서 · 운용기간 " + esc(p.period || "-") + (p.shared ? " · 공시실 제공 " + esc(p.shared) + " 보고서 기준" : "") + "</p>" +
       "<div class=\"r\" style=\"--i:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap\"><h2 style=\"margin:0\">" + esc(name) + " <span class=\"hl\">" + esc(code) + "</span></h2>" + (p.risk ? riskBadge(p.risk) : "") + "</div>" +
       (strat ? "<p class=\"r\" style=\"--i:2;margin:8px 0 0;font-size:16px;color:var(--n600,#4A5568)\">" + esc(strat) + "</p>" : "") +
-      "<div class=\"r\" style=\"--i:3;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px\">" +
+      "<div class=\"r fund-detail-grid\" style=\"--i:3;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px\">" +
         "<div style=\"display:flex;flex-direction:column;gap:14px\">" +
           "<div style=\"display:grid;grid-template-columns:repeat(" + rets.length + ",1fr);gap:10px\">" + rets.map(function(r){
-            return "<div style=\"background:var(--navy-tint,#F2F5FA);border-radius:12px;padding:12px 14px\"><p style=\"" + LAB + ";margin:0 0 4px\">" + r[0] + "</p><p style=\"font-size:30px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.05;font-variant-numeric:tabular-nums;color:" + rc(r[1]) + "\">" + pct(r[1]) + "</p></div>"; }).join("") + "</div>" +
+            return "<div style=\"background:var(--navy-tint,#F2F5FA);border-radius:12px;padding:14px 18px\"><p style=\"" + LAB + ";margin:0 0 4px\">" + r[0] + "</p><p class=\"ret-val\" style=\"font-size:37px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.05;font-variant-numeric:tabular-nums;color:" + rc(r[1]) + "\">" + pct(r[1]) + "</p></div>"; }).join("") + "</div>" +
           "<p style=\"font-size:12.5px;color:var(--n500,#6B7585);margin:-6px 0 0\">기간수익률 · " + esc(p.retDate || "-") + " 기준" + (short && p.since ? " · 설정 " + esc(p.since) + "부터 운용, 일부 기간 수익률은 아직 없어요" : "") + "</p>" +
-          (bars ? "<div style=\"" + CARD + ";padding:16px 20px\"><p style=\"font-size:15px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 10px\">" + (top.length > 1 ? "보유 종목 TOP" + top.length : "주요 보유 종목") + " <small style=\"font-weight:500;color:var(--n500,#6B7585)\">비중</small></p>" + bars + "</div>" : "") +
+          (bars ? "<div class=\"fund-holdings\" style=\"" + CARD + ";padding:14px 22px 6px\"><p style=\"font-size:15px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 10px\">" + (top.length > 1 ? "보유 종목 TOP" + top.length : "주요 보유 종목") + " <small style=\"font-weight:500;color:var(--n500,#6B7585)\">비중</small></p>" + bars + "</div>" : "") +
         "</div>" +
-        "<div style=\"display:flex;flex-direction:column;gap:14px\">" + (p.past.length || p.plan.length ? note("운용경과", p.past) + note("향후 운용계획", p.plan) : note("투자포인트", p.point) + "<p style=\"font-size:13px;color:var(--n500,#6B7585);margin:0\">이번 보고서에는 운용경과·향후계획 서술이 없어요.</p>") + "</div>" +
+        "<div class=\"fund-memo-col\" style=\"display:flex;flex-direction:column;gap:10px\">" + (p.past.length || p.plan.length ? note("운용경과", p.past) + note("향후 운용계획", p.plan) : note("투자포인트", p.point) + "<p style=\"font-size:13px;color:var(--n500,#6B7585);margin:0\">이번 보고서에는 운용경과·향후계획 서술이 없어요.</p>") + "</div>" +
       "</div>" +
-      "<div class=\"r\" style=\"--i:4;display:grid;grid-template-columns:.8fr 1.1fr 1.5fr .8fr;gap:0;margin-top:18px;border-top:2px solid var(--navy,#0A3A78);padding-top:12px\">" +
+      "<div class=\"r fund-meta-strip\" style=\"--i:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:12px;border-top:2px solid var(--navy,#0A3A78);padding-top:10px\">" +
         facts.map(function(x, i){ return "<div style=\"padding:0 14px;" + (i ? "border-left:1px solid var(--n200,#E3E7EE)" : "padding-left:0") + "\"><p style=\"" + LAB + ";margin:0 0 3px\">" + x[0] + "</p><p style=\"font-size:16px;font-weight:800;color:var(--n800,#1c2533);margin:0;white-space:nowrap\">" + x[1] + "</p></div>"; }).join("") + "</div>" +
-      foot("출처: 미래에셋생명 변액보험 자산운용보고서(운용기간 " + esc(p.period || "-") + ", 수익률 " + esc(p.retDate || "-") + " 기준). 라인업 장(공시실 " + esc(fmtD(CAT.asOf)) + " 기준)과 기준일이 다릅니다.") +
+      foot("출처: 미래에셋생명 변액보험 자산운용보고서(운용기간 " + esc(p.period || "-") + ", 수익률 " + esc(p.retDate || "-") + " 기준). 라인업 장(공시실 " + esc(fmtD(CAT.asOf)) + " 기준)과 기준일이 다릅니다. 펀드별 총보수·위험등급은 부록 및 공시실 참조.") +
       "</section>";
   }
   function place(html, label, afterId, replaceEl){
