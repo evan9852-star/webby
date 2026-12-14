@@ -11902,7 +11902,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v127', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v128', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -14471,6 +14471,13 @@ html.pm .pet-strike{display:none!important}
 .fz-egg .pet-mini{width:36px;height:40px}
 .fz-egg.on{border-color:#F26522;box-shadow:0 0 0 1px #F26522 inset;background:#FFF7F1}
 .fz-egg:disabled,.fz .ps-btn:disabled{opacity:.45;cursor:default}
+.fz-odds .num{font-weight:700;color:var(--ptx)}
+.fz-res.is-fail{border-color:#E6E9EE;background:#F8FAFC}
+.fz-tbl{margin-top:12px;border-collapse:collapse;font-size:12.5px}
+.fz-tbl th,.fz-tbl td{padding:5px 10px;border-bottom:1px solid #EEF0F3;text-align:right;font-weight:500;color:var(--pt2)}
+.fz-tbl th:first-child,.fz-tbl td:first-child{text-align:left}
+.fz-tbl .num{font-variant-numeric:tabular-nums}
+.fz-tbl .on{color:#B9470F;font-weight:700}
 @media (max-width:640px){.fz-slot{width:40px;height:44px}.fz-slot .pet-mini{width:28px;height:31px}}
 .gc-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .gc-cta{height:40px;padding:0 24px;border-radius:8px;box-shadow:none;transition:background-color .15s ease-out}
@@ -16513,12 +16520,13 @@ html.pm .pet-strike{display:none!important}
       '</tbody></table><p class="ps-sub">같은 등급 안에서는 종류마다 확률이 같아요. 중복 알은 목장에 함께 지내고 경험치 5를 더 받아요. 뽑을 때마다 5% 확률로 미니게임 하트 1개를 함께 받아요(최대 6개).</p></details>'+
     '</div>';
   }
-  /* v126: 알 합성 — 같은 등급 5마리 → 다음 등급 1마리, 아주 낮은 확률로 전설 */
-  var FZ_RULE={c:{to:'r',leg:0.001},r:{to:'e',leg:0.01}}, FZ_N=5;
+  /* v128: 알 합성 — 같은 등급 2~5마리. 많이 넣을수록 성공 확률↑(100% 아님). 실패하면 넣은 알 중 1마리만 남음 */
+  var FZ_RULE={c:{to:'r',p:[0,0,.10,.20,.32,.45],leg:.0002},r:{to:'e',p:[0,0,.04,.09,.15,.22],leg:.002}}, FZ_N=5, FZ_MIN=2;
   var FZ={gr:'c',pick:[],last:null,busy:false};
   function fzPool(gr){ return S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main&&eggKind(e.k).gr===gr; }); }
-  function fzRoll(gr){
-    var rule=FZ_RULE[gr], to=Math.random()<rule.leg?'l':rule.to;
+  function fzOdds(gr,n){ var r=FZ_RULE[gr]; n=Math.max(0,Math.min(FZ_N,n)); return {ok:r.p[n]||0,leg:n>=FZ_MIN?r.leg*n:0}; }
+  function fzPct(x){ var v=x*100; return (v>=1?Math.round(v*10)/10:Math.round(v*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%'; }
+  function fzPick(to){
     var pool=EGGS.filter(function(x){ return x.gr===to; });
     var fresh=pool.filter(function(x){ return S.ranch.dex.indexOf(x.id)<0; });
     var arr=fresh.length?fresh:pool;
@@ -16527,25 +16535,33 @@ html.pm .pet-strike{display:none!important}
   function doFuse(){
     if(FZ.busy) return;
     var gr=FZ.gr, pool=fzPool(gr), ids=FZ.pick.filter(function(id){ return pool.some(function(e){ return e.id===id; }); });
-    if(ids.length!==FZ_N||!FZ_RULE[gr]) return;
-    if(!confirm(GRADES[gr].nm+' 알 '+FZ_N+'마리를 합성할까요? 넣은 알은 사라져요.')) return;
+    if(ids.length<FZ_MIN||ids.length>FZ_N||!FZ_RULE[gr]) return;
+    var od=fzOdds(gr,ids.length);
+    if(!confirm(GRADES[gr].nm+' 알 '+ids.length+'마리를 합성할까요?\n성공 '+fzPct(od.ok)+' · 실패하면 넣은 알 중 1마리만 남아요.')) return;
     FZ.busy=true; FZ.last=null; paintShop();
     var stg=shop&&shop.querySelector('.fz-slots'); if(stg) stg.classList.add('gc-shake');
     setTimeout(function(){
-      var kd=fzRoll(gr);
-      S.ranch.eggs=S.ranch.eggs.filter(function(e){ return ids.indexOf(e.id)<0; });
-      S.ranch.out=S.ranch.out.filter(function(id){ return ids.indexOf(id)<0; });
-      var isNew=S.ranch.dex.indexOf(kd.id)<0; if(isNew) S.ranch.dex.push(kd.id);
-      var nid='e'+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,4);
-      S.ranch.eggs.push({id:nid,k:kd.id,n:''});
-      FZ.pick=[]; FZ.busy=false; FZ.last={kd:kd,isNew:isNew,leg:kd.gr==='l'};
+      var u=Math.random(), kd=null;
+      if(u<od.leg) kd=fzPick('l'); else if(u<od.leg+od.ok) kd=fzPick(FZ_RULE[gr].to);
+      var keep=kd?null:ids[Math.floor(Math.random()*ids.length)];
+      var gone=ids.filter(function(id){ return id!==keep; });
+      S.ranch.eggs=S.ranch.eggs.filter(function(e){ return gone.indexOf(e.id)<0; });
+      S.ranch.out=S.ranch.out.filter(function(id){ return gone.indexOf(id)<0; });
+      var isNew=false;
+      if(kd){
+        isNew=S.ranch.dex.indexOf(kd.id)<0; if(isNew) S.ranch.dex.push(kd.id);
+        S.ranch.eggs.push({id:'e'+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,4),k:kd.id,n:''});
+      }
+      var kept=keep?eggById(keep):null;
+      FZ.pick=[]; FZ.busy=false; FZ.last=kd?{kd:kd,isNew:isNew,leg:kd.gr==='l'}:{fail:1,kd:kept?eggKind(kept.k):eggKind('cream'),n:ids.length};
       save(); paint(); paintShop();
-      toast(kd.gr==='l'?'전설 알이 나왔어요! '+kd.nm:kd.nm+'이(가) 태어났어요');
+      toast(kd?(kd.gr==='l'?'전설 알이 나왔어요! '+kd.nm:kd.nm+'이(가) 태어났어요'):'합성 실패 · 알 1마리만 남았어요');
     },760);
   }
   function fuseHTML(){
     var gr=FZ_RULE[FZ.gr]?FZ.gr:'c', rule=FZ_RULE[gr], pool=fzPool(gr);
     FZ.pick=FZ.pick.filter(function(id){ return pool.some(function(e){ return e.id===id; }); }).slice(0,FZ_N);
+    var n=FZ.pick.length, od=fzOdds(gr,n), toNm=GRADES[rule.to].nm;
     var seg='<div class="ps-seg sm" role="tablist">'+
       ['c','r'].map(function(g){ return '<button type="button" role="tab" data-fz-gr="'+g+'" aria-selected="'+(gr===g)+'">'+GRADES[g].nm+' → '+GRADES[FZ_RULE[g].to].nm+'</button>'; }).join('')+'</div>';
     var slots='';
@@ -16553,21 +16569,26 @@ html.pm .pet-strike{display:none!important}
       var e=FZ.pick[i]?eggById(FZ.pick[i]):null;
       slots+='<span class="fz-slot'+(e?' on':'')+'">'+(e?'<span class="ps-pv pet-mini">'+svg('egg',{},e.k)+'</span>':'<b class="num">'+(i+1)+'</b>')+'</span>';
     }
-    var odds=GRADES[rule.to].nm+' 알 확정 · '+(rule.leg*100).toLocaleString('ko-KR',{maximumFractionDigits:1})+'% 확률로 전설 알';
+    var tbl='<table class="fz-tbl"><thead><tr><th>넣는 수</th>'+[2,3,4,5].map(function(k){ return '<th class="'+(n===k?'on':'')+'">'+k+'마리</th>'; }).join('')+'</tr></thead><tbody>'+
+      '<tr><td>'+toNm+' 성공</td>'+[2,3,4,5].map(function(k){ return '<td class="num'+(n===k?' on':'')+'">'+fzPct(rule.p[k])+'</td>'; }).join('')+'</tr>'+
+      '<tr><td>전설</td>'+[2,3,4,5].map(function(k){ return '<td class="num'+(n===k?' on':'')+'">'+fzPct(rule.leg*k)+'</td>'; }).join('')+'</tr></tbody></table>';
     var res='';
-    if(FZ.last){ var L=FZ.last; res='<div class="fz-res'+(L.leg?' is-leg':'')+'"><span class="ps-pv pet-mini">'+svg('egg',{},L.kd.id)+'</span><div>'+gradeBadge(L.kd.gr)+'<b>'+esc(L.kd.nm)+'</b>'+(L.isNew?'<span class="gc-new">새 알</span>':'')+'<small>'+esc(L.kd.desc)+'</small></div></div>'; }
+    if(FZ.last){ var L=FZ.last;
+      res=L.fail?'<div class="fz-res is-fail"><span class="ps-pv pet-mini">'+svg('egg',{},L.kd.id)+'</span><div><b>합성 실패</b><small>넣은 '+L.n+'마리 중 '+esc(L.kd.nm)+' 1마리만 남았어요.</small></div></div>'
+        :'<div class="fz-res'+(L.leg?' is-leg':'')+'"><span class="ps-pv pet-mini">'+svg('egg',{},L.kd.id)+'</span><div>'+gradeBadge(L.kd.gr)+'<b>'+esc(L.kd.nm)+'</b>'+(L.isNew?'<span class="gc-new">새 알</span>':'')+'<small>'+esc(L.kd.desc)+'</small></div></div>'; }
     var list=pool.length?pool.map(function(e){
-      var on=FZ.pick.indexOf(e.id)>=0, full=!on&&FZ.pick.length>=FZ_N;
+      var on=FZ.pick.indexOf(e.id)>=0, full=!on&&n>=FZ_N;
       return '<button type="button" class="fz-egg'+(on?' on':'')+'" data-fz-pick="'+e.id+'" aria-pressed="'+on+'"'+(full?' disabled':'')+'><span class="ps-pv pet-mini">'+svg('egg',{},e.k)+'</span><span>'+esc(eggTitle(e))+'</span></button>';
     }).join(''):'<p class="ps-empty">합성할 수 있는 '+GRADES[gr].nm+' 알이 없어요. 대표 알은 넣을 수 없어요.</p>';
-    var can=FZ.pick.length===FZ_N&&!FZ.busy;
+    var can=n>=FZ_MIN&&!FZ.busy;
+    var now=n>=FZ_MIN?n+'마리 · '+toNm+' 성공 <b class="num">'+fzPct(od.ok)+'</b> · 전설 '+fzPct(od.leg):'알을 2마리 이상 넣어야 해요';
     return '<div class="fz">'+
-      '<div class="fz-top">'+seg+'<span class="fz-odds">'+odds+'</span></div>'+
+      '<div class="fz-top">'+seg+'<span class="fz-odds">'+now+'</span></div>'+
       '<div class="fz-row"><div class="fz-slots">'+slots+'</div>'+
-        '<button type="button" class="ps-btn buy" data-fz-go'+(can?'':' disabled')+'>'+(FZ.busy?'합성 중…':'합성하기 '+FZ.pick.length+'/'+FZ_N)+'</button>'+
-        (FZ.pick.length&&!FZ.busy?'<button type="button" class="ps-btn" data-fz-clear>비우기</button>':'')+
-      '</div>'+res+
-      '<p class="ps-sub">'+GRADES[gr].nm+' 알 '+FZ_N+'마리를 고르세요. 새 알은 아직 도감에 없는 종류가 먼저 나와요. 대표 알은 넣을 수 없어요.</p>'+
+        '<button type="button" class="ps-btn buy" data-fz-go'+(can?'':' disabled')+'>'+(FZ.busy?'합성 중…':'합성하기')+'</button>'+
+        (n&&!FZ.busy?'<button type="button" class="ps-btn" data-fz-clear>비우기</button>':'')+
+      '</div>'+res+tbl+
+      '<p class="ps-sub">'+GRADES[gr].nm+' 알을 2~5마리 고르세요. 많이 넣을수록 성공 확률이 오르지만 100%는 아니에요. 실패하면 넣은 알 중 1마리만 남아요. 대표 알은 넣을 수 없어요.</p>'+
       '<div class="fz-list">'+list+'</div>'+
     '</div>';
   }
