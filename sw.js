@@ -1,6 +1,6 @@
 /* Webby 서비스 워커: 온라인 우선(network-first).
    같은 사이트의 파일만 다룬다. supabase.co(로그인·DB·함수·실시간)와 다른 사이트 요청은 가로채지 않는다. */
-var CACHE='wsm-v125';
+var CACHE='wsm-v126';
 self.addEventListener('install',function(e){ self.skipWaiting(); });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k!==CACHE; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); }));
