@@ -2538,17 +2538,35 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
   var EDIT_K_PH={planner:'이름',branch:'소속',phone:'연락처',date:'기준일',studyLabel:'표기명'};
   var DEFAULT_BRANCH='미래에셋금융서비스';
   var editingK=null, kSyncT=0;
+  /* v132: 팀 덱(공동 수정)에 적힌 이름은 그 덱의 이름일 뿐 → 내 이름 저장소에 넣지 않고, 새 덱에 따라오지 않게 */
+  var ME={uid:'',name:''};
+  function inTeamDeck(){ try{ var ci=WSM_H.cloudInfo&&WSM_H.cloudInfo(); return !!(ci&&ci.cur&&ci.cur.team); }catch(_){ return false; } }
+  function readPlannerStore(){ try{ var sv=JSON.parse(localStorage.getItem('wsm-planner')||'{}'); return (sv&&typeof sv==='object')?sv:{}; }catch(_){ return {}; } }
+  function ownPlanner(){
+    var sv=readPlannerStore(), nm=typeof sv.name==='string'?sv.name:'';
+    if(ME.uid&&ME.name&&sv.uid!==ME.uid) nm=ME.name; /* 다른 계정·예전(섞였을 수 있는) 기록이면 계정 실명 */
+    return {name:nm||ME.name||'', branch:typeof sv.branch==='string'?sv.branch:'', phone:typeof sv.phone==='string'?sv.phone:''};
+  }
   function savePlannerStore(){
+    if(inTeamDeck()) return;
     try{
-      var pl=CFG.planner||{};
-      localStorage.setItem('wsm-planner',JSON.stringify({name:pl.name||'',branch:pl.branch||'',phone:pl.phone||''}));
+      var pl=CFG.planner||{}, o={name:pl.name||'',branch:pl.branch||'',phone:pl.phone||''};
+      if(ME.uid) o.uid=ME.uid;
+      localStorage.setItem('wsm-planner',JSON.stringify(o));
     }catch(_){}
   }
-  function applyPlannerStore(){
+  function paintPlanner(){ [['planner','name'],['branch','branch'],['phone','phone']].forEach(function(kp){ var v=(CFG.planner||{})[kp[1]]||''; [].forEach.call(document.querySelectorAll('[data-k="'+kp[0]+'"]'),function(n){ if(n.textContent!==v) n.textContent=v; }); }); }
+  function usePlannerOwn(){
+    var o=ownPlanner(); CFG.planner=CFG.planner||{};
+    CFG.planner.name=o.name; CFG.planner.branch=o.branch||DEFAULT_BRANCH; CFG.planner.phone=o.phone;
+  }
+  function applyPlannerStore(fresh){
     if(!document.getElementById('bEdit')) return;
+    if(fresh===true) return usePlannerOwn();
     try{
       var raw=localStorage.getItem('wsm-planner'); if(!raw) return;
       var sv=JSON.parse(raw); if(!sv||typeof sv!=='object') return;
+      if(ME.uid&&ME.name&&sv.uid!==ME.uid) sv.name=ME.name;
       CFG.planner=CFG.planner||{};
       if(!CFG.planner.name && typeof sv.name==='string' && sv.name) CFG.planner.name=sv.name;
       if((!CFG.planner.branch||CFG.planner.branch===DEFAULT_BRANCH) && typeof sv.branch==='string' && sv.branch) CFG.planner.branch=sv.branch;
@@ -5581,7 +5599,7 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
     deck.innerHTML=''; deck.appendChild(frag);
     CFG.display.title='재테크의 시작: 투자와 절세 가이드 (OT)';
     CFG.slides=JSON.parse(JSON.stringify(OT_SLIDES_CACHE)).filter(function(it){ return !!keepMap[it.id]; });
-    applyPlannerStore();
+    applyPlannerStore(true);
     [].forEach.call(deck.querySelectorAll('.slide'),wrap);
     refresh(); slides[0]&&slides[0].scrollIntoView(); cloudDetach(); recovHard();
     if(root.classList.contains('sp-open')) buildPanel();
@@ -5819,7 +5837,7 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
     deck.innerHTML=BLANK_DECK_HTML;
     CFG.display.title='새 상담 자료';
     CFG.slides=[{id:'b1',on:true},{id:'b2',on:true},{id:'b3',on:true}];
-    applyPlannerStore();
+    applyPlannerStore(true);
     [].forEach.call(deck.querySelectorAll('.slide'),wrap);
     refresh(); slides[0]&&slides[0].scrollIntoView(); cloudDetach(); recovHard();
     if(root.classList.contains('sp-open')) buildPanel();
@@ -10367,7 +10385,7 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
           else if(list[0] && list[0].label!=='표지') CFG.display.title=list[0].label;
         }
         if(tab==='file'){ RV.srcs=[]; RV.combo={}; RV.useCombo=true; RV.coverTitle=''; }
-        closeImport(); applyPlannerStore(); refresh(); recovHard(); if(mode==='replace') cloudDetach();
+        closeImport(); if(mode==='replace') cloudDetach(); applyPlannerStore(mode==='replace'); refresh(); recovHard();
         autoTidy(added.map(function(a){ return a.id; }));
         var first=document.getElementById(firstId);
         if(first){ first.classList.add('in'); first.scrollIntoView(); }
@@ -11326,12 +11344,21 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
       if(root.scrollTop!==rsc) root.scrollTop=rsc; if(scrollX!==sx||scrollY!==sy) scrollTo(sx,sy);
       return {deferred:deferred, skipped:skipped};
     },
-    plannerDefault:function(nm){
+    plannerDefault:function(nm,uid){
       nm=String(nm||'').trim(); if(!nm) return;
-      try{ var sv=JSON.parse(localStorage.getItem('wsm-planner')||'{}')||{}; if(!sv.name){ sv.name=nm; localStorage.setItem('wsm-planner',JSON.stringify(sv)); } }catch(_){}
+      var old=ownPlanner().name; ME.name=nm; if(uid) ME.uid=String(uid);
+      try{ var sv=readPlannerStore(); if(!sv.name||(ME.uid&&sv.uid!==ME.uid)){ var keep=sv.uid===ME.uid; sv={name:keep&&sv.name?sv.name:nm, branch:sv.branch||'', phone:sv.phone||''}; if(ME.uid) sv.uid=ME.uid; localStorage.setItem('wsm-planner',JSON.stringify(sv)); } }catch(_){}
       CFG.planner=CFG.planner||{};
-      if(!CFG.planner.name){ CFG.planner.name=nm; [].forEach.call(document.querySelectorAll('[data-k="planner"]'),function(n){ n.textContent=nm; }); schedThumbs(); }
+      if(inTeamDeck()) return;
+      var own=ownPlanner().name;
+      if(!CFG.planner.name||(old&&CFG.planner.name===old&&own!==old)){ CFG.planner.name=own; paintPlanner(); schedThumbs(); }
     },
+    me:function(uid,nm){ ME.uid=uid?String(uid):''; ME.name=uid?String(nm||'').trim():''; },
+    plannerOwn:function(){
+      var o=ownPlanner(), pl=CFG.planner||{}; if(!o.name||pl.name===o.name) return false;
+      usePlannerOwn(); paintPlanner(); schedThumbs(); return true;
+    },
+    ownPlanner:function(){ return ownPlanner(); },
     extractPdf:function(buf){ return extractPdfFile(buf); },
     getCurrentSlide:function(){ return slides[docIndex()] || slides[cur] || null; },
     commitChange:function(){ try{ commit(); }catch(_){ } },
@@ -11342,7 +11369,15 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
       WSM_H.loading=true;
       try{
         var nc=JSON.parse(JSON.stringify(p.cfg||{})); delete nc.final;
-        ['client','planner','compliance','display'].forEach(function(k){ var base=CFG[k]||{}; nc[k]=nc[k]||{}; for(var x in base){ if(!(x in nc[k])) nc[k][x]=base[x]; } });
+        if(p.fresh) cloudDetach();
+        var ownP=ownPlanner();
+        ['client','planner','compliance','display'].forEach(function(k){ var base=CFG[k]||{}; nc[k]=nc[k]||{};
+          if(k==='planner'){ /* v132: 지금 화면(팀 덱일 수도)의 이름 대신 내 이름으로 채움 */
+            if(!('name' in nc.planner)||(p.fresh&&!nc.planner.name)) nc.planner.name=ownP.name;
+            if(!('branch' in nc.planner)) nc.planner.branch=ownP.branch||DEFAULT_BRANCH;
+            if(!('phone' in nc.planner)) nc.planner.phone=ownP.phone;
+          }
+          for(var x in base){ if(!(x in nc[k])) nc[k][x]=base[x]; } });
         if(!nc.slides) nc.slides=[];
         selectBlk(null); clearTimeout(typingT); typingT=null;
         document.getElementById('userfont').textContent=p.userFont||'';
@@ -11529,6 +11564,13 @@ html.pm .wc-notice{display:none}
 .wc-cv{min-width:84px;font-size:17px;font-weight:800;letter-spacing:.14em;color:var(--n900);font-variant-numeric:tabular-nums}
 .wc-code-r button{font:inherit;font-size:13px;font-weight:700;height:34px;padding:0 12px;border:1px solid var(--n200);border-radius:8px;background:#fff;color:var(--n700);cursor:pointer;white-space:nowrap}
 .wc-code-r button:hover{background:var(--n050)}
+.wc-code-r button.del{color:var(--danger,#B42318)}
+.wc-sqo{margin-left:auto}
+.wc-sqx{margin:-4px 0 14px;padding:12px 14px;border:1px solid var(--n200);border-radius:8px;background:var(--n050,#F4F6F9)}
+.wc-sqx-d{border-color:#F1C9C9;background:#FDF6F5}
+.wc-sqx .wc-note{margin:0 0 10px}
+.wc-sqx .wc-in{flex:0 1 240px}
+.wc-sqx .wc-row{margin-bottom:0}
 .wc-ed{font-size:13px;font-weight:700;color:var(--orange-ink)}
 .wc-h4s{margin-left:6px;font-size:13px;font-weight:600;color:var(--n500)}
 .wc-under{margin-top:4px}
@@ -11902,7 +11944,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v131', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v132', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -12077,7 +12119,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(C.user&&C.sb){ saveCurrentNew(); return; }
     C.afterLogin='save'; open();
   };
-  function detach(){ rtLeave(); if(C.cur&&C.cur.team) releaseTeam(C.cur); C.peek=null; C.conflict=false; clearTimeout(C.t); clearTimeout(C.retryT); C.cur=null; C.err=false; try{ localStorage.removeItem('wsm-cloud-cur'); }catch(_){} hideBar(); W.setCloud(null); }
+  function detach(){ rtLeave(); var wasTeam=!!(C.cur&&C.cur.team); if(wasTeam) releaseTeam(C.cur); C.peek=null; C.conflict=false; clearTimeout(C.t); clearTimeout(C.retryT); C.cur=null; C.err=false; try{ localStorage.removeItem('wsm-cloud-cur'); }catch(_){} hideBar(); W.setCloud(null); if(wasTeam&&W.plannerOwn) W.plannerOwn(); }
   function attach(id,title,updated){ C.cur={id:id,title:title||'제목 없는 덱',updated:updated,savedAt:Date.now()}; C.err=false; try{ localStorage.setItem('wsm-cloud-cur',id); }catch(_){} badge('ok'); }
 
   /* ── 목록 · 열기 · 복제 · 삭제 ── */
@@ -12588,7 +12630,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       var d=r.data, hadName=!!C.name;
       C.name=d.display_name||''; C.profLoaded=true;
       if(needName()&&d.status==='active'){ popYield(); if(!C.modal) open(); else if(!C.busy&&!C.deferRender) render(); }
-      if(C.name&&W.plannerDefault) W.plannerDefault(C.name);
+      if(C.name&&W.plannerDefault) W.plannerDefault(C.name,uid);
       if(C.modal&&C.tab==='mine'&&hadName!==!!C.name&&!C.busy&&!C.deferRender) render();
       if(d.signout_at) return C.sb.auth.getSession().then(function(s){
         var ses=s&&s.data&&s.data.session;
@@ -12605,7 +12647,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     var p=C.sb?C.sb.auth.signOut():Promise.resolve();
     return Promise.resolve(p).catch(function(){}).then(function(){
       clearKeysIn(localStorage); clearKeysIn(sessionStorage);
-      C.user=null; C.list=[]; C.view='login'; C.msgText=''; C.msgKind=''; C.admin=false; C.trusted=false; C.adminFor='';
+      C.user=null; if(W.me) W.me('',''); C.list=[]; C.view='login'; C.msgText=''; C.msgKind=''; C.admin=false; C.trusted=false; C.adminFor='';
       petCall('onAdmin',false);
       C.status='active'; C.profAt=0; C.name=''; C.profLoaded=false; C.nameDraft=''; C.nameMsg='';
       C.adm.tpl=null; C.adm.stats=null; C.adm.msg=''; C.adm.tl=null; C.adm.tsel=''; C.adm.tdecks=null; C.adm.mem=null; C.adm.appr=null; C.adm.old=false;
@@ -12628,7 +12670,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
 
   /* ══ v74 팀 자료 (소그룹 팀 · 초대코드 · 공동 수정) ══ */
   var LOCK_MS=15*60000;
-  function sqInit(){ return {teams:null,sel:'',decks:null,loading:false,err:'',msg:'',kind:'',busy:false,form:'',name:'',code:'',see:''}; }
+  function sqInit(){ return {teams:null,sel:'',decks:null,loading:false,err:'',msg:'',kind:'',busy:false,form:'',name:'',code:'',see:'',delname:''}; }
   C.sq=sqInit();
   function sqMsg(t,k){ C.sq.msg=t||''; C.sq.kind=k||''; if(C.modal&&C.tab==='squad') render(); }
   function sqTeam(){ var S=C.sq; return (S.teams||[]).filter(function(t){ return t.id===S.sel; })[0]; }
@@ -12682,7 +12724,9 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     h+='<div class="wc-sqh"><div class="wc-sqn"><b>'+esc(t.name)+'</b><span>멤버 '+(t.member_count||1)+'명 · 덱 '+(S.decks?S.decks.length:(t.deck_count||0))+'개</span></div>'+
       (t.is_owner&&t.invite_code?'<div class="wc-code-r"><span class="wc-cl">초대코드</span><span class="wc-cv">'+(S.see===t.id?esc(t.invite_code):'••••••')+'</span>'+
         '<button type="button" data-wc="sq-see">'+(S.see===t.id?'숨기기':'보기')+'</button><button type="button" data-wc="sq-copy">복사</button><button type="button" data-wc="sq-regen">재발급</button></div>':'')+
-      '</div>'+
+      '<div class="wc-code-r wc-sqo">'+(t.is_owner?'<button type="button" class="del" data-wc="sq-delask"'+(S.form==='del'?' aria-expanded="true"':'')+'>팀 없애기</button>'
+        :'<button type="button" class="del" data-wc="sq-leaveask"'+(S.form==='leave'?' aria-expanded="true"':'')+'>팀 나가기</button>')+'</div>'+
+      '</div>'+sqOutHTML(t)+
       '<div class="wc-row"><button type="button" data-wc="sq-up"'+(S.busy?' disabled':'')+'>+ 지금 덱을 팀에 올리기</button></div>';
     if(S.decks===null) return h+'<p class="wc-load">불러오는 중…</p>';
     if(!S.decks.length) return h+'<p class="wc-empty">이 팀에 올린 덱이 아직 없어요. 지금 열린 덱을 올려 보세요.</p>';
@@ -12695,6 +12739,51 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
         '<div class="wc-acts"><button type="button" class="'+(curOn?'':'pri')+'" data-so="'+esc(x.id)+'">열기(공동 수정)</button>'+
           '<button type="button" data-sc="'+esc(x.id)+'">내 덱으로 복사</button></div></div>';
     }).join('')+'</div>';
+  }
+  function sqOutHTML(t){
+    var S=C.sq, nm=esc(t.name), bz=S.busy?' disabled':'';
+    if(S.form==='leave'&&!t.is_owner) return '<div class="wc-sqx" role="region" aria-label="팀 나가기">'+
+      '<p class="wc-note">「'+nm+'」 팀에서 나가면 이 팀의 덱을 더 이상 열 수 없어요. 필요한 덱은 먼저 [내 덱으로 복사]해 두세요. 다시 들어오려면 초대코드가 있어야 해요.</p>'+
+      '<div class="wc-row"><button type="button" class="del" data-wc="sq-leave"'+bz+'>나가기</button><button type="button" data-wc="sq-cancel">취소</button></div></div>';
+    if(S.form==='del'&&t.is_owner){
+      var ok=String(S.delname||'').trim()===String(t.name||'').trim(), dc=S.decks?S.decks.length:(t.deck_count||0), mc=Math.max(0,(t.member_count||1)-1);
+      return '<div class="wc-sqx wc-sqx-d" role="region" aria-label="팀 없애기">'+
+        '<p class="wc-note">팀을 없애면 '+(mc?'팀원 '+mc+'명이 모두 팀에서 빠지고, ':'')+'팀 덱 '+dc+'개가 함께 지워져요. 되돌릴 수 없어요. 남길 덱은 먼저 [내 덱으로 복사]해 두세요. 확인을 위해 팀 이름 「<b>'+nm+'</b>」을 그대로 입력해 주세요.</p>'+
+        '<div class="wc-row"><label class="wc-vh" for="wcSqD">팀 이름 확인</label><input id="wcSqD" class="wc-in" name="sq-delname" maxlength="40" autocomplete="off" spellcheck="false" value="'+esc(S.delname||'')+'" aria-label="팀 이름 확인">'+
+        '<button type="button" class="del" data-wc="sq-del"'+(S.busy||!ok?' disabled':'')+'>팀 없애기</button><button type="button" data-wc="sq-cancel">취소</button></div></div>';
+    }
+    return '';
+  }
+  function sqGone(t,txt){
+    var S=C.sq;
+    if(C.cur&&C.cur.team===t.id){ detach(); toast('지금 화면의 팀 덱은 이제 저장되지 않아요. 남기려면 [저장]으로 내 덱에 저장해 주세요.',3600); }
+    S.form=''; S.delname=''; S.sel=''; S.decks=null; S.see=''; S.msg=txt; S.kind='ok';
+    sqLoad();
+  }
+  function sqLeave(){
+    var S=C.sq, t=sqTeam(); if(!t||S.busy) return;
+    S.busy=true; sqMsg('나가는 중…','help');
+    C.sb.rpc('team_leave',{p_team:t.id}).then(function(r){
+      S.busy=false; var d=r.data, m=rpcErr(r)+' '+((d&&d.error)||'');
+      if(r.error&&srvMissing(rpcErr(r))) return sqMsg('팀 나가기 기능을 서버에 준비하고 있어요. 서버 설정이 끝나면 바로 쓸 수 있어요.','err');
+      if(/owner/.test(m)) return sqMsg('팀을 만든 사람은 나갈 수 없어요. 팀을 없애 주세요.','err');
+      if(/not_member/.test(m)) return sqGone(t,'이미 「'+t.name+'」 팀에서 나와 있어요.');
+      if(r.error||(d&&d.error)) return sqMsg('팀에서 나가지 못했어요. 잠시 뒤 다시 시도해 주세요.','err');
+      sqGone(t,'「'+t.name+'」 팀에서 나왔어요.');
+    },function(){ S.busy=false; sqMsg('연결하지 못했어요. 인터넷을 확인해 주세요.','err'); });
+  }
+  function sqDelete(){
+    var S=C.sq, t=sqTeam(); if(!t||S.busy||!t.is_owner) return;
+    if(String(S.delname||'').trim()!==String(t.name||'').trim()) return sqMsg('팀 이름을 그대로 입력해 주세요.','err');
+    S.busy=true; sqMsg('팀을 없애는 중…','help');
+    C.sb.rpc('team_delete',{p_team:t.id}).then(function(r){
+      S.busy=false; var d=r.data, m=rpcErr(r)+' '+((d&&d.error)||'');
+      if(r.error&&srvMissing(rpcErr(r))) return sqMsg('팀 없애기 기능을 서버에 준비하고 있어요. 서버 설정이 끝나면 바로 쓸 수 있어요.','err');
+      if(/forbidden/.test(m)) return sqMsg('팀을 만든 사람만 팀을 없앨 수 있어요.','err');
+      if(/not_found/.test(m)) return sqGone(t,'이미 없어진 팀이에요.');
+      if(r.error||(d&&d.error)) return sqMsg('팀을 없애지 못했어요. 잠시 뒤 다시 시도해 주세요.','err');
+      sqGone(t,'「'+t.name+'」 팀을 없앴어요.');
+    },function(){ S.busy=false; sqMsg('연결하지 못했어요. 인터넷을 확인해 주세요.','err'); });
   }
   function sqCreate(){
     var S=C.sq, name=String(S.name||'').trim();
@@ -12771,7 +12860,13 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       toast('팀 덱 「'+r.data.title+'」을 열었어요. 고칠 때마다 팀 자료에 자동으로 저장돼요.',3400);
     }).catch(function(e){ toast('팀 덱을 불러오지 못했어요. 인터넷을 확인해 주세요.',3400); try{ console.warn(e); }catch(_){} });
   }
+  function minePayload(p){ /* v132: 팀 덱을 내 덱으로 복사하면 표지·연락처 이름은 내 이름으로 */
+    try{ var o=W.ownPlanner&&W.ownPlanner(); if(!o||!o.name||!p||!p.cfg) return p;
+      var q=JSON.parse(JSON.stringify(p)); q.cfg.planner=q.cfg.planner||{}; q.cfg.planner.name=o.name;
+      if(o.branch) q.cfg.planner.branch=o.branch; if(o.phone) q.cfg.planner.phone=o.phone; return q; }catch(_){ return p; }
+  }
   function toMine(title,slides,p){
+    p=minePayload(p);
     return C.sb.from('decks').insert({user_id:C.user.id,title:title||'제목 없는 덱',slide_count:slides||0,payload:p}).select('id,title,updated_at').single().then(function(r){ if(r.error) throw r.error; return r.data; });
   }
   function sqCopyMine(id){
@@ -12808,6 +12903,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     var title=(W.title()||'제목 없는 덱')+' (내 사본)', p=payload(), hi=W.hi();
     toMine(title,W.slideCount(),p).then(function(d){
       detach(); attach(d.id,d.title,d.updated_at); W.markCloud(hi);
+      if(W.plannerOwn&&W.plannerOwn()&&W.hooks.change) W.hooks.change();
       toast('지금 화면을 내 덱 「'+d.title+'」으로 저장했어요. 이제 내 덱에 자동 저장돼요.',3600);
     }).catch(function(){ toast('내 덱으로 복사하지 못했어요. 인터넷을 확인해 주세요.',3200); });
   }
@@ -13028,7 +13124,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     C.nameMsg='저장 중…'; render();
     C.sb.rpc('my_profile_update',{p_name:nm}).then(function(r){
       if(r.error){ var m=rpcErr(r); C.nameMsg=/name_locked/.test(m)?'이미 등록된 이름은 직접 바꿀 수 없어요. 수정이 필요하면 관리자에게 요청해 주세요.':/reserved/.test(m)?'사용할 수 없는 이름이에요.':(/bad_input|bad_name/.test(m)?'이름은 2~20자 한글·영문·공백만 입력할 수 있어요.':(/blocked/.test(m)?'이용이 제한된 계정이에요.':'저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return render(); }
-      var gate=needName(); C.name=(r.data&&r.data.display_name)||nm; C.nameMsg=''; C.nameDraft=''; W.plannerDefault&&W.plannerDefault(C.name); toast('이름을 등록했어요.',1600); if(gate&&C.modal){ fetchList().then(render,render); } else render(); if(C.cur) sched();
+      var gate=needName(); C.name=(r.data&&r.data.display_name)||nm; C.nameMsg=''; C.nameDraft=''; W.plannerDefault&&W.plannerDefault(C.name,C.user&&C.user.id); toast('이름을 등록했어요.',1600); if(gate&&C.modal){ fetchList().then(render,render); } else render(); if(C.cur) sched();
     },function(){ C.nameMsg='연결하지 못했어요. 인터넷을 확인해 주세요.'; render(); });
   }
 
@@ -13327,6 +13423,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(an==='adm-mtime'){ C.adm.mtime=e.target.value; return; }
     if(an==='adm-mwhy'){ C.adm.mwhy=e.target.value; return; }
     if(an==='sq-name'){ C.sq.name=e.target.value; return; }
+    if(an==='sq-delname'){ C.sq.delname=e.target.value; var tq=sqTeam(), bq=C.modal&&C.modal.querySelector('[data-wc="sq-del"]'); if(bq&&tq) bq.disabled=C.sq.busy||String(e.target.value).trim()!==String(tq.name||'').trim(); return; }
     if(an==='sq-code'){ var cv=e.target.value, cu=cv.replace(/\s+/g,'').toUpperCase(); if(cu!==cv){ var cp=e.target.selectionStart; e.target.value=cu; try{ var d=cv.length-cu.length; e.target.setSelectionRange(Math.max(0,cp-d),Math.max(0,cp-d)); }catch(_){} } C.sq.code=cu; return; }
     if(e.target.name==='email'){ C.draftEmail=e.target.value; }
     if(e.target.name==='dname'){ C.draftName=e.target.value; }
@@ -13340,7 +13437,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(e.target&&e.target.name==='adm-non'){ C.adm.non=!!e.target.checked; return; }
     if(e.target&&e.target.name==='adm-mon'){ C.adm.mon=!!e.target.checked; return; }
     if(e.target&&e.target.name==='adm-appr'){ admAppr(!!e.target.checked); return; }
-    if(e.target&&e.target.name==='sq-sel'){ C.sq.sel=e.target.value; C.sq.decks=null; C.sq.msg=''; render(); sqDecks(); return; }
+    if(e.target&&e.target.name==='sq-sel'){ C.sq.sel=e.target.value; C.sq.decks=null; C.sq.msg=''; if(C.sq.form==='leave'||C.sq.form==='del'){ C.sq.form=''; C.sq.delname=''; } render(); sqDecks(); return; }
     if(e.target&&e.target.name==='adm-tsel'){ C.adm.tsel=e.target.value; C.adm.tdecks=null; render(); admTeamDecks(); return; }
     if(e.target&&e.target.id==='wcRem'){
       C.remember=!!e.target.checked;
@@ -13494,7 +13591,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(a==='recheck'){ checkProfile(true).then(function(){ if(C.status!=='active') toast(C.status==='pending'?'아직 승인 대기 중이에요.':'아직 이용 정지 상태예요.',2200); }); return; }
     if(a==='sq-new'){ C.sq.form=C.sq.form==='new'?'':'new'; C.sq.msg=''; render(); var i1=C.modal.querySelector('#wcSqN'); if(i1) i1.focus(); return; }
     if(a==='sq-join'){ C.sq.form=C.sq.form==='join'?'':'join'; C.sq.msg=''; render(); var i2=C.modal.querySelector('#wcSqC'); if(i2) i2.focus(); return; }
-    if(a==='sq-cancel'){ C.sq.form=''; C.sq.msg=''; render(); return; }
+    if(a==='sq-cancel'){ C.sq.form=''; C.sq.delname=''; C.sq.msg=''; render(); return; }
+    if(a==='sq-leaveask'){ C.sq.form=C.sq.form==='leave'?'':'leave'; C.sq.msg=''; render(); return; }
+    if(a==='sq-delask'){ C.sq.form=C.sq.form==='del'?'':'del'; C.sq.delname=''; C.sq.msg=''; render(); var i3=C.modal.querySelector('#wcSqD'); if(i3) i3.focus(); return; }
+    if(a==='sq-leave') return sqLeave();
+    if(a==='sq-del') return sqDelete();
     if(a==='sq-see'){ var tt=sqTeam(); C.sq.see=(tt&&C.sq.see!==tt.id)?tt.id:''; render(); return; }
     if(a==='sq-copy') return sqCopyCode();
     if(a==='sq-regen') return sqRegen();
@@ -22033,7 +22134,8 @@ html.tool:not(.is-mob) .ins>button{
     }
     window.WSM.load({
       html: wrapStageHtml(rawHtml),
-      cfg: cfgL
+      cfg: cfgL,
+      fresh: true
     });
     const titleInput = document.querySelector(".docbar .db-title");
     if (titleInput) titleInput.value = title;
