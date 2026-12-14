@@ -11902,7 +11902,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v122', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v123', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20920,10 +20920,63 @@ html.tool:not(.is-mob) .ins>button{
           <div><p class="item">글로벌 MVP 시리즈</p><p class="cap">글로벌MVP 주식형<br>글로벌MVP 60<br>글로벌MVP 30<br>ETF글로벌MVP 주식형<br>ETF글로벌MVP 60<br>ETF글로벌MVP 30</p></div>
           <div><p class="item accent">+ 50여 종 더</p><p class="cap">ETF AI MVP (적극·중립)<br>국가·지역별 주식형<br>채권형 · 혼합형<br>…<br>매 분기 시장이 바뀔 때마다<br>무엇을 사고팔지 다시 판단</p></div>
         </div>
-        <div class="keyline r" style="--i:3">고르기도 어렵고, 타이밍은 더 어렵습니다 → <b>전문가가 대신 고르고 리밸런싱하는 일임형 MVP</b>가 해답입니다</div>
+        <div class="keyline r" style="--i:3">고르기도 어렵고, 타이밍은 더 어렵습니다 → 다음 장에서 <b>수익률과 변동성</b>으로 한눈에 비교해 봅니다</div>
         <p class="fineprint r" style="--i:4">* 변액연금 72종·미담 65종 기준 대표 예시(명칭·구성은 공시 확인) · 펀드 변경 연 12회 무료 · 원금 손실 가능</p>
       </section>`
     };
+
+    /* 수익률 대 변동성 지도: 공시실 펀드 데이터(연평균 수익률 · 3년 변동성)로 SVG 산점도 */
+    function buildRiskMapSlide() {
+      const FWm = window.WSM_FUND;
+      const all = FWm && FWm.catalog && Array.isArray(FWm.catalog.funds) ? FWm.catalog.funds : [];
+      const ok = f => f && /^N/.test(f.code) && f.vol != null && f.avg != null && !(f.avg === 0 && !f.r3y);
+      const pts = all.filter(ok);
+      if (pts.length < 10) return null;
+      const MARK = [
+        ["N450", "글로벌 MVP 30", "mvp", 1], ["N440", "글로벌 MVP 60", "mvp", 1], ["N370", "글로벌MVP 주식형", "mvp", 1], ["N670", "글로벌MVP 채권형", "mvp", 1],
+        ["N4I0", "미국 S&P 500", "idx", 1], ["N4H0", "미국 나스닥 100", "idx", 1], ["N300", "선진마켓 주식", "idx", -1],
+        ["N770", "미국 국채", "idx", 1], ["N650", "하이일드", "idx", 1, -12], ["N920", "골드", "idx", 1],
+        ["N390", "글로벌 AI테크", "idx", 1], ["N470", "글로벌 헬스케어", "idx", 1], ["N130", "국내 인덱스주식", "idx", -1]
+      ].filter(m => FWm.byCode[m[0]] && ok(FWm.byCode[m[0]]));
+      const marked = {}; MARK.forEach(m => { marked[m[0]] = 1; });
+      const W = 1120, H = 330, L = 56, R = 24, T = 12, B = 40;
+      const xMax = 40, yMin = -4, yMax = 28;
+      const X = v => L + Math.max(0, Math.min(xMax, v)) / xMax * (W - L - R);
+      const Y = v => T + (yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin) * (H - T - B);
+      const ax = [];
+      for (let v = 0; v <= xMax; v += 10) ax.push(`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${H - B}" stroke="#E6EAF0"/><text x="${X(v)}" y="${H - B + 22}" text-anchor="middle" font-size="13" fill="#6B7585">${v}%</text>`);
+      for (let v = 0; v <= yMax; v += 5) ax.push(`<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="${v === 0 ? "#B8C2D0" : "#E6EAF0"}"/><text x="${L - 10}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="#6B7585">${v}%</text>`);
+      const bg = pts.filter(f => !marked[f.code]).map(f => `<circle cx="${X(f.vol).toFixed(1)}" cy="${Y(f.avg).toFixed(1)}" r="4.5" fill="#C9D1DC" opacity=".75"/>`).join("");
+      const fg = MARK.map(m => {
+        const f = FWm.byCode[m[0]], cx = X(f.vol), cy = Y(f.avg), mvp = m[2] === "mvp", right = m[3] > 0, dy = m[4] || 0;
+        const col = mvp ? "#F58220" : "#0A3A78";
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${mvp ? 8 : 6.5}" fill="${col}" stroke="#fff" stroke-width="2"/>` +
+          `<text x="${(cx + (right ? 12 : -12)).toFixed(1)}" y="${(cy + 5 + dy).toFixed(1)}" text-anchor="${right ? "start" : "end"}" font-size="${mvp ? 15 : 14}" font-weight="${mvp ? 800 : 600}" fill="${mvp ? "#B85A0C" : "#0A3A78"}">${m[1]}</text>`;
+      }).join("");
+      const svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="펀드별 연평균 수익률과 3년 변동성 산점도" style="display:block;font-family:inherit">` +
+        ax.join("") +
+        `<text x="${W - R}" y="${H - 4}" text-anchor="end" font-size="13" font-weight="700" fill="#4A5568">변동성(3년) → 클수록 많이 출렁임</text>` +
+        `<text x="${L - 46}" y="${T + 2}" font-size="13" font-weight="700" fill="#4A5568" transform="rotate(-90 ${L - 46} ${T + 2})" text-anchor="end">연평균 수익률 →</text>` +
+        bg + fg + `</svg>`;
+      const asOf = FWm.asOf ? FWm.asOf() : "";
+      return {
+        id: "s_risk_map", on: true, step: "MVP펀드",
+        note: "앞 장의 펀드들을 수익률과 변동성 한 장의 지도로 보여 줍니다. 오른쪽 위로 갈수록 수익도 크지만 출렁임도 큽니다(나스닥·국내 인덱스·테마). 왼쪽 아래는 덜 출렁이지만 기대수익도 낮습니다(채권·국채). MVP 30·60·주식형은 위험 수준을 단계별로 고를 수 있게 놓여 있고, 그 안에서 전문가가 리밸런싱합니다. 과거 수치이며 미래 수익을 보장하지 않는다는 점을 함께 고지합니다.",
+        html: `<section class="slide" id="s_risk_map" data-label="수익률 대 변동성 지도">
+        <p class="sub r" style="--i:0">미래에셋생명 변액 펀드 · 공시실 ${asOf} 기준</p>
+        <h2 class="r" style="--i:1">수익이 클수록 <span class="hl">출렁임도 큽니다</span></h2>
+        <div class="r" style="--i:2;display:flex;gap:18px;align-items:center;margin:4px 0 6px;font-size:14px;color:#4A5568">
+          <span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#F58220;vertical-align:-1px;margin-right:6px"></i><b style="color:#B85A0C">글로벌 MVP</b></span>
+          <span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#0A3A78;vertical-align:-1px;margin-right:6px"></i>앞 장의 대표 지수·테마</span>
+          <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9D1DC;vertical-align:0;margin-right:6px"></i>그 밖의 변액 펀드 ${pts.length - MARK.length}종</span>
+        </div>
+        <div class="r" style="--i:3">${svg}</div>
+        <div class="keyline r" style="--i:4;margin-top:8px">감당할 출렁임에 맞춰 <b>MVP 30 · 60 · 주식형</b>을 고르면, 리밸런싱은 <b>전문가가 대신</b>합니다</div>
+        <p class="fineprint r" style="--i:5">* 출처: 미래에셋생명 변액보험 공시실 펀드 자료(${asOf} 기준) · 연평균 수익률과 3년 변동성(표준편차) 공시값 · 회색 점은 N계열 변액 펀드(설정 후 기간이 짧아 수치가 없는 펀드 제외) · 실적배당형으로 원금 손실이 발생할 수 있으며, 과거 수익률은 미래 수익을 보장하지 않습니다.</p>
+      </section>`
+      };
+    }
+    const slideRiskMap = buildRiskMapSlide();
 
     const slideBrandTeam = {
       id: "s_brand_team", on: true, step: "MVP펀드",
@@ -21015,6 +21068,7 @@ html.tool:not(.is-mob) .ins>button{
     // PART 03: 글로벌 MVP 펀드 운용
     addBase("s6", "", "PART 03 간지: 미래에셋생명 글로벌 MVP 펀드 운용 철학과 2026 Q3 전략·성과.");
     finalSlides.push(slideFunds72);
+    if (slideRiskMap) finalSlides.push(slideRiskMap);
     finalSlides.push(slideBrandTeam);
     addBase("s7", "MVP펀드", "급등·급락·국면 전환·장기 결과 4가지 상황별로 개인 직접투자(추격매수·공포매도·타이밍 실패)와 글로벌 MVP 일임(비중 조절·채권/골드 분산·분기+수시 리밸런싱)을 대비합니다. 손실 방지·수익 보장이 아님을 함께 고지.");
     addBase("s8", "MVP펀드", "2026 Q3 MVP 글로벌 분산 및 AI 인프라·방어 자산 전략.");
