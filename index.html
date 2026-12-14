@@ -11964,7 +11964,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v143', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v144', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -14238,8 +14238,8 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
 .pet[hidden]{display:none}
 html.is-mob.edit .pet{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body:has(.pw-inst) .pet{bottom:56px}
-html.pm .pet,html.pm .pet-toast,html.pm .pet-overtake,html.pm .pet-shop-back,html.pm .mb-arr-pop,html.pm .duel-pop,html.pm .duel-ov{display:none!important}
-@media print{.pet,.pet-toast,.pet-overtake,.pet-shop-back,.mb-arr-pop,.duel-pop,.duel-ov{display:none!important}}
+html.pm .pet,html.pm .pet-toast,html.pm .pet-overtake,html.pm .pet-shop-back,html.pm .mb-arr-pop,html.pm .duel-pop,html.pm .duel-ov,html.pm .du-fx-ov{display:none!important}
+@media print{.pet,.pet-toast,.pet-overtake,.pet-shop-back,.mb-arr-pop,.duel-pop,.duel-ov,.du-fx-ov{display:none!important}}
 .pet-art{display:block;width:72px;height:78px;padding:0;margin:0;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .pet.pet-lift .pet-art{cursor:grabbing}
 .pet-art:focus-visible{outline:2px solid var(--orange,#F58220);outline-offset:3px;border-radius:14px}
@@ -15410,7 +15410,7 @@ html.pm .pet-strike{display:none!important}
 .du-steal-prob{font-size:11px;font-weight:700;color:var(--po,#F26522);font-variant-numeric:tabular-nums}
 .du-steal-new{position:absolute;top:4px;right:4px;padding:1px 4px;border-radius:4px;background:#0E2A47;color:#fff;font-size:9.5px;font-weight:800;line-height:1.3}
 /* v143: 강탈 성공/실패 극적 연출 팝업 & 도감 관리자 바 */
-.du-fx-ov{position:fixed;inset:0;z-index:9200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.56);backdrop-filter:blur(2px)}
+.du-fx-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.56);backdrop-filter:blur(2px)}
 .du-fx-card{position:relative;width:min(340px,92vw);padding:24px 20px 18px;border-radius:16px;background:#fff;border:1px solid #E5E8EE;box-shadow:0 24px 60px rgba(15,23,42,.38);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:duFxPop .34s cubic-bezier(.22,1.28,.45,1)}
 .du-fx-card.is-ok{border-color:#FDBA74;box-shadow:0 0 0 4px rgba(245,158,11,.24),0 24px 60px rgba(15,23,42,.4)}
 .du-fx-card.is-miss{animation:duFxShake .38s ease}
@@ -15440,6 +15440,40 @@ html.pm .pet-strike{display:none!important}
 .du-fx-card.is-miss .du-fx-badge{background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE}
 .du-fx-card strong{font-size:20px;font-weight:800;color:#0E2A47}
 .du-fx-card p{margin:0;font-size:13px;line-height:1.5;color:#475569;word-break:keep-all}
+/* v144: 포켓몬 GO 스타일 새총 타이밍 포획 게임 */
+.du-sg-card{width:min(380px,94vw);padding:18px 18px 16px;border-radius:16px;background:#fff;border:1px solid #E5E8EE;box-shadow:0 24px 60px rgba(15,23,42,.42);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.du-sg-hd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.du-sg-hd strong{font-size:16px;font-weight:800;color:#0E2A47}
+.du-sg-tm{font-size:12.5px;font-weight:800;color:#F26522;font-variant-numeric:tabular-nums}
+.du-sg-stage{position:relative;width:100%;height:230px;border-radius:14px;background:radial-gradient(circle at 50% 42%,#EFF6FF 0%,#DBEAFE 52%,#BFDBFE 100%);border:1px solid #CBD5E1;overflow:hidden;cursor:crosshair;touch-action:manipulation;user-select:none}
+.du-sg-ground{position:absolute;left:-10%;right:-10%;bottom:-24px;height:76px;border-radius:50%;background:linear-gradient(180deg,#BBF7D0,#86EFAC)}
+.du-sg-target{position:absolute;left:50%;top:42%;width:124px;height:124px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.du-sg-ref{position:absolute;inset:6px;border-radius:999px;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(15,23,42,.08)}
+.du-sg-ring{position:absolute;inset:6px;border-radius:999px;border:3.5px solid #22C55E;box-shadow:0 0 12px rgba(34,197,94,.45);transform:scale(1);will-change:transform}
+.du-sg-ring.t-ex{border-color:#F59E0B;box-shadow:0 0 16px rgba(245,158,11,.75)}
+.du-sg-ring.t-gr{border-color:#10B981;box-shadow:0 0 14px rgba(16,185,129,.55)}
+.du-sg-ring.t-gd{border-color:#F97316;box-shadow:0 0 10px rgba(249,115,22,.4)}
+.du-sg-egg{position:relative;width:68px;height:74px;display:flex;align-items:center;justify-content:center;animation:duSgBob 1.3s ease-in-out infinite}
+.du-sg-egg svg{width:64px;height:70px;display:block;overflow:visible}
+.du-sg-egg.is-shake{animation:duSgShake .48s ease-in-out 3}
+.du-sg-egg.is-caught{animation:duEggCaught .75s cubic-bezier(.22,1.28,.45,1) forwards}
+.du-sg-egg.is-flee{animation:duEggFlee .88s cubic-bezier(.35,0,.85,.4) forwards}
+.du-sg-sling{position:absolute;left:50%;bottom:4px;width:54px;height:60px;transform:translateX(-50%);pointer-events:none;transform-origin:50% 90%}
+.du-sg-sling.is-pull{animation:duSgPull .26s ease-out}
+.du-sg-ball{position:absolute;left:50%;bottom:42px;width:24px;height:24px;margin-left:-12px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#FEF08A 0%,#F58220 55%,#C2410C 100%);border:2px solid #fff;box-shadow:0 4px 14px rgba(242,101,34,.55);pointer-events:none;transition:transform .34s cubic-bezier(.2,.75,.3,1),opacity .25s ease}
+.du-sg-ball.is-fire{transform:translateY(-94px) scale(.9)}
+.du-sg-call{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(14,42,71,.9);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.du-sg-call.on{opacity:1}
+.du-sg-call.ex{background:#D97706}.du-sg-call.gr{background:#059669}
+.du-sg-sub{font-size:12.5px;color:#475569;margin:0;line-height:1.45;word-break:keep-all}
+.du-sg-acts{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.du-sg-acts .du-sg-btn,.du-fx-card .du-fx-btn{height:38px;padding:0 24px;border:0;border-radius:10px;background:#F26522;color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.du-sg-acts .du-sg-btn:hover:not(:disabled),.du-fx-card .du-fx-btn:hover{background:#EA580C}
+.du-sg-acts .du-sg-btn:disabled{opacity:.5;cursor:default}
+@keyframes duSgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes duSgPull{0%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(.88)}100%{transform:translateX(-50%) scaleY(1)}}
+@keyframes duSgShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){.du-sg-egg,.du-sg-ring,.du-sg-sling{animation:none!important;transition:none!important}}
 .dx-adm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#0E2A47;color:#fff;font-size:12px}
 .dx-adm-bar b{margin-right:4px;font-weight:700}
 .dx-adm-bar .rc-mini{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
@@ -18158,8 +18192,16 @@ html.pm .pet-strike{display:none!important}
   }
   function hpNextMs(){ var h=hpSync(); return h.n>=HP_MAX?0:Math.max(0,HP_MS-(Date.now()-h.at)); }
   function hpClock(ms){ var x=Math.ceil(ms/1000); return Math.floor(x/60)+':'+('0'+x%60).slice(-2); }
+  /* v144: 직장인 퇴근 후·출근 전(한국 시간 16:30 ~ 다음날 09:00) 하트 무제한 */
+  function kstMin(){ var d=new Date(Date.now()+9*3600e3); return d.getUTCHours()*60+d.getUTCMinutes(); }
+  function isHpFreeTime(){ var m=kstMin(); return m>=16*60+30||m<9*60; }
+  function hpFreeLeftTxt(){
+    var m=kstMin(), left=m>=16*60+30?(24*60-m+9*60):(9*60-m);
+    var h=Math.floor(left/60), mi=left%60;
+    return h?(h+'시간'+(mi?' '+mi+'분':'')):(Math.max(1,mi)+'분');
+  }
   function hpUse(){
-    if(isAdmin()) return true;
+    if(isAdmin()||isHpFreeTime()) return true;
     var h=hpSync(); if(h.n<=0) return false;
     if(h.n>=HP_MAX) h.at=Date.now();
     h.n--; save(); return true;
@@ -18176,6 +18218,7 @@ html.pm .pet-strike{display:none!important}
   function hpEmptyMsg(){ return '하트가 없어요. '+hpClock(hpNextMs())+' 뒤에 1개가 차요. 자료로 덱을 만들면 바로 2개를 받아요.'; }
   function hpHTML(){
     if(isAdmin()) return '<span class="mg-hp">'+HEART+'하트 <b>무제한</b></span>';
+    if(isHpFreeTime()) return '<span class="mg-hp" aria-label="퇴근 후 하트 무제한">'+HEART+'하트 <b>무제한</b><span class="mg-hp-nx">16:30~09:00 · '+hpFreeLeftTxt()+' 남음</span></span>';
     var h=hpSync(), icons='';
     for(var i=0;i<HP_MAX;i++) icons+='<i class="'+(i<h.n?'on':'')+'">'+HEART+'</i>';
     var extra=h.n>HP_MAX?' (+'+(h.n-HP_MAX)+')':'';
@@ -18185,7 +18228,7 @@ html.pm .pet-strike{display:none!important}
   }
   function hpHowHTML(){
     var d=S.daily[dayK()]||{};
-    return '<p class="mg-how">한 판에 하트 1개를 써요. 하트는 5분마다 1개씩 최대 '+HP_MAX+'개까지 차요. 더 빨리 채우려면 '+
+    return '<p class="mg-how"><b>매일 오후 4시 30분 ~ 다음날 오전 9시는 하트 무제한!</b> (평소 한 판에 하트 1개 · 5분마다 1개, 최대 '+HP_MAX+'개) · '+
       '자료로 덱 만들기 +2 (오늘 '+(d.hp_imp||0)+'/3번) · 덱 내보내기 +1 (오늘 '+(d.hp_exp||0)+'/2번)</p>';
   }
   setInterval(function(){
@@ -18353,14 +18396,14 @@ html.pm .pet-strike{display:none!important}
     } else if(o.eggCapped){
       rew='<p style="color:#CBD5E1">오늘 받을 수 있는 알 보상('+MG_EGG_DAILY+'회)을 모두 받았어요.</p>';
     }
-    var hpL=isAdmin()?'무제한':hpSync().n+' / '+HP_MAX;
+    var hpL=(isAdmin()||isHpFreeTime())?'무제한':hpSync().n+' / '+HP_MAX;
     rew+='<p style="color:#CBD5E1">남은 하트 '+hpL+' · 스페이스바를 누르면 다시 시작해요</p>';
     var div=document.createElement('div'); div.className='mg-ov';
     div.innerHTML='<h4>게임 종료</h4>'+
       '<p>기록 <b style="font-size:18px;color:#fff">'+o.score.toLocaleString('ko-KR')+gDef.unit+'</b>'+(o.isBest?' <span class="gc-new">최고 기록</span>':'')+(o.coinGot?' · +'+o.coinGot+' 코인':'')+'</p>'+
       rew+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+
-        '<button type="button" class="gc-cta" style="height:36px;font-size:13px;padding:0 16px" data-mg-retry>다시 하기 (하트 1)</button>'+
+        '<button type="button" class="gc-cta" style="height:36px;font-size:13px;padding:0 16px" data-mg-retry>다시 하기 ('+((isAdmin()||isHpFreeTime())?'무제한':'하트 1')+')</button>'+
         '<button type="button" class="ps-btn" data-mg-back>게임 목록</button>'+
       '</div>';
     stg.appendChild(div);
@@ -18409,7 +18452,7 @@ html.pm .pet-strike{display:none!important}
           '<h4>'+g.nm+'</h4>'+
           '<p>'+g.desc+'</p>'+
           '<div class="mg-meta"><span>최고 기록 <b>'+best.toLocaleString('ko-KR')+g.unit+'</b></span>'+
-          '<button type="button" class="ps-btn" data-mg-play="'+g.id+'">'+(bb?'이어하기 '+(+bb.score||0)+'점':'시작 · 하트 1')+'</button></div>'+
+          '<button type="button" class="ps-btn" data-mg-play="'+g.id+'">'+(bb?'이어하기 '+(+bb.score||0)+'점':((isAdmin()||isHpFreeTime())?'시작 · 무제한':'시작 · 하트 1'))+'</button></div>'+
         '</div>';
       }).join('');
       var duelCard='<div class="mg-card">'+
@@ -21256,7 +21299,7 @@ html.pm .pet-strike{display:none!important}
       duelOnStealPool(p);
     } else if(p.act==='steal_pick'){
       if(p.winnerUid===uid||DUEL.state!=='STEAL_WAIT') return;
-      duelResolveSteal(p.eggId||'',p.eggK||'','');
+      duelResolveSteal(p.eggId||'',p.eggK||'','',p.aimTier||'good',+p.bonus||0);
     } else if(p.act==='steal_skip'){
       if(DUEL.state!=='STEAL_WAIT') return;
       duelResolveSteal('','',p.reason||'skip');
@@ -21275,16 +21318,21 @@ html.pm .pet-strike{display:none!important}
       }
     }
   }
-  /* v143: 강탈은 경기당 1회, 승자가 패자의 알(대표 알 제외) 중 1마리 선택 — 일반 45%, 레어 30%, 에픽 10%, 전설 1% */
+  /* v143/v144: 강탈은 경기당 1회, 승자가 패자의 알 선택 후 새총 타이밍 맞추기 — 일반 45%, 레어 30%, 에픽 10%, 전설 1% (+GREAT/EXCELLENT 보너스) */
   function duelStealProb(gr){ return gr==='l'?0.01:gr==='e'?0.10:gr==='r'?0.30:0.45; }
+  function duelStealBonus(gr,tier){
+    if(tier==='excellent') return gr==='l'?0.04:0.20;
+    if(tier==='great') return gr==='l'?0.02:0.10;
+    return 0;
+  }
   function duelStealPctTxt(gr){ var p=duelStealProb(gr); return (p*100).toFixed(0)+'%'; }
   function duelClearStealTimer(){ if(DUEL.resT){ clearInterval(DUEL.resT); DUEL.resT=0; } if(DUEL.waitT){ clearTimeout(DUEL.waitT); DUEL.waitT=0; } }
-  function duelResolveSteal(eggId,eggK,skipReason){
+  function duelResolveSteal(eggId,eggK,skipReason,aimTier,bonusIn){
     if(DUEL.settled||DUEL.stealResolved) return;
     DUEL.stealResolved=true;
     duelClearStealTimer();
     var outcome=DUEL.stealOutcome||(DUEL.role==='host'?'guest':'host');
-    var pkt={act:'settle',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,stealId:'',stealK:'',triedK:'',gr:'',prob:0,reason:skipReason||'miss'};
+    var pkt={act:'settle',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,stealId:'',stealK:'',triedK:'',gr:'',prob:0,aimTier:aimTier||'good',reason:skipReason||'miss'};
     if(!skipReason){
       var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; });
       var pick=null;
@@ -21292,14 +21340,77 @@ html.pm .pet-strike{display:none!important}
       if(!pick&&eggK){ for(var j=0;j<pool.length;j++) if(pool[j].k===eggK){ pick=pool[j]; break; } }
       if(!pick){ pkt.reason='none'; }
       else {
-        var gr=eggKind(pick.k).gr, prob=duelStealProb(gr), hit=Math.random()<prob;
-        pkt.triedK=pick.k; pkt.gr=gr; pkt.prob=prob; pkt.reason=hit?'ok':'miss';
+        var gr=eggKind(pick.k).gr, bonus=duelStealBonus(gr,aimTier);
+        var prob=Math.min(0.95,duelStealProb(gr)+bonus), hit=Math.random()<prob;
+        pkt.triedK=pick.k; pkt.gr=gr; pkt.prob=prob; pkt.aimTier=aimTier||'good'; pkt.reason=hit?'ok':'miss';
         if(hit){ pkt.stealId=pick.id; pkt.stealK=pick.k; }
       }
     }
     duelSend(Object.assign({},pkt,{to:DUEL.peerUid}));
     if(DUEL.role==='host') duelSendSpecs(pkt);
     duelApplySettlement(pkt);
+  }
+  function duelPlayStealSling(eid,ek,onDone){
+    var old=document.querySelector('.du-fx-ov'); if(old) old.remove();
+    var kd=eggKind(ek||'cream'), basePct=Math.round(duelStealProb(kd.gr)*100);
+    var ov=document.createElement('div'); ov.className='du-fx-ov'; ov.setAttribute('data-gen','');
+    var slingSvg='<svg class="du-sg-sling" viewBox="0 0 54 60" aria-hidden="true"><path d="M27 56V32M27 32L11 10M27 32L43 10" stroke="#78350F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 12Q27 25 43 12" stroke="#F26522" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>';
+    ov.innerHTML='<div class="du-sg-card" role="dialog" aria-label="새총 타이밍 맞추기">'+
+      '<div class="du-sg-hd"><strong>새총으로 '+esc(kd.nm)+' 맞추기</strong><span class="du-sg-tm" data-sg-tm>12초</span></div>'+
+      '<div class="du-sg-stage" data-sg-stage role="button" tabindex="0" aria-label="화면을 누르거나 스페이스바로 발사">'+
+        '<div class="du-sg-ground"></div>'+
+        '<div class="du-sg-call" data-sg-call></div>'+
+        '<div class="du-sg-target"><i class="du-sg-ref"></i><i class="du-sg-ring t-gd" data-sg-ring></i><div class="du-sg-egg pet-mini" data-sg-egg>'+svg('egg',{},ek||'cream')+'</div></div>'+
+        '<i class="du-sg-ball" data-sg-ball></i>'+slingSvg+
+      '</div>'+
+      '<p class="du-sg-sub" data-sg-sub>링이 알 가까이 줄어들 때 누르거나 <b>Space</b>를 눌러 발사하세요!<br>기본 <b>'+basePct+'%</b> · GREAT <b>+'+(kd.gr==='l'?2:10)+'%</b> · EXCELLENT <b>+'+(kd.gr==='l'?4:20)+'%</b></p>'+
+      '<div class="du-sg-acts"><button type="button" class="du-sg-btn" data-sg-fire>발사!</button></div>'+
+    '</div>';
+    document.body.appendChild(ov);
+    var stage=ov.querySelector('[data-sg-stage]'), ring=ov.querySelector('[data-sg-ring]'), ball=ov.querySelector('[data-sg-ball]');
+    var sling=ov.querySelector('.du-sg-sling'), eggEl=ov.querySelector('[data-sg-egg]'), call=ov.querySelector('[data-sg-call]');
+    var tmEl=ov.querySelector('[data-sg-tm]'), fireBtn=ov.querySelector('[data-sg-fire]');
+    var raf=0, fired=false, t0=performance.now(), curScale=1, left=12, iv=0;
+    function tierOf(s){ return s<=0.42?'excellent':s<=0.68?'great':'good'; }
+    function step(now){
+      if(fired) return;
+      var cyc=((now-t0)%1600)/1600;
+      curScale=1.18-cyc*0.96;
+      var tr=tierOf(curScale);
+      if(ring){
+        ring.style.transform='scale('+curScale.toFixed(3)+')';
+        ring.className='du-sg-ring '+(tr==='excellent'?'t-ex':tr==='great'?'t-gr':'t-gd');
+      }
+      raf=requestAnimationFrame(step);
+    }
+    raf=requestAnimationFrame(step);
+    function onKey(e){ if(e.code==='Space'||e.key===' '){ e.preventDefault(); e.stopPropagation(); fire(); } }
+    addEventListener('keydown',onKey,true);
+    function cleanup(){ if(raf) cancelAnimationFrame(raf); if(iv) clearInterval(iv); removeEventListener('keydown',onKey,true); }
+    function fire(){
+      if(fired) return;
+      fired=true; cleanup();
+      if(fireBtn) fireBtn.disabled=true;
+      var tr=tierOf(curScale), bonus=duelStealBonus(kd.gr,tr), pct=Math.round((duelStealProb(kd.gr)+bonus)*100);
+      if(sling) sling.classList.add('is-pull');
+      if(ball) ball.classList.add('is-fire');
+      if(call){
+        call.textContent=(tr==='excellent'?'EXCELLENT! ':tr==='great'?'GREAT! ':'GOOD! ')+pct+'% 도전';
+        call.className='du-sg-call on '+(tr==='excellent'?'ex':tr==='great'?'gr':'');
+      }
+      var subEl=ov.querySelector('[data-sg-sub]');
+      if(subEl) subEl.textContent='명중! 알이 흔들리고 있어요… 결과를 기다리는 중';
+      setTimeout(function(){ if(eggEl) eggEl.classList.add('is-shake'); },360);
+      setTimeout(function(){ if(onDone) onDone(tr,bonus,ov); },420);
+    }
+    if(stage) stage.addEventListener('click',fire);
+    if(fireBtn) fireBtn.addEventListener('click',function(e){ e.stopPropagation(); fire(); });
+    iv=setInterval(function(){
+      left--;
+      if(tmEl) tmEl.textContent=Math.max(0,left)+'초';
+      if(left<=0) fire();
+    },1000);
+    return {close:function(){ cleanup(); if(ov&&ov.parentNode) ov.remove(); }};
   }
   function duelOnStealPool(p){
     if(DUEL.settled) return;
@@ -21367,14 +21478,16 @@ html.pm .pet-strike{display:none!important}
             if(picked||DUEL.settled) return;
             picked=true; lockAll(); duelClearStealTimer();
             var eid=btn.getAttribute('data-dl-pick-id'), ek=btn.getAttribute('data-dl-pick-k');
-            var m=card.querySelector('.du-res-meta'); if(m) m.textContent=eggKind(ek).nm+' 강탈 판정 중…';
-            duelSend({act:'steal_pick',duelId:DUEL.id,to:DUEL.peerUid,eggId:eid,eggK:ek});
-            DUEL.waitT=setTimeout(function(){
-              DUEL.waitT=0;
-              var pk={act:'settle',duelId:DUEL.id,outcome:p.outcome,winnerUid:uid,loserUid:DUEL.peerUid,stealK:'',triedK:ek,reason:'timeout'};
-              if(DUEL.role==='host') duelSendSpecs(pk);
-              duelApplySettlement(pk);
-            },3500);
+            var m=card.querySelector('.du-res-meta'); if(m) m.textContent='새총으로 '+eggKind(ek).nm+'을(를) 겨누고 있어요…';
+            duelPlayStealSling(eid,ek,function(aimTier,bonus){
+              duelSend({act:'steal_pick',duelId:DUEL.id,to:DUEL.peerUid,eggId:eid,eggK:ek,aimTier:aimTier,bonus:bonus});
+              DUEL.waitT=setTimeout(function(){
+                DUEL.waitT=0;
+                var pk={act:'settle',duelId:DUEL.id,outcome:p.outcome,winnerUid:uid,loserUid:DUEL.peerUid,stealK:'',triedK:ek,aimTier:aimTier,reason:'timeout'};
+                if(DUEL.role==='host') duelSendSpecs(pk);
+                duelApplySettlement(pk);
+              },5000);
+            });
           });
         });
         if(skipBtn) skipBtn.addEventListener('click',function(){ lockAll(); sendSkip('skip'); });
@@ -21419,7 +21532,7 @@ html.pm .pet-strike{display:none!important}
           }
         });
       }
-      DUEL.waitT=setTimeout(function(){ duelResolveSteal('','','skip'); },18000);
+      DUEL.waitT=setTimeout(function(){ duelResolveSteal('','','skip'); },32000);
     } else {
       DUEL.waitT=setTimeout(function(){
         DUEL.waitT=0;
@@ -21439,7 +21552,7 @@ html.pm .pet-strike{display:none!important}
     var stealK=p.stealK||'', stealId=p.stealId||'', triedK=p.triedK||'', reason=p.reason||'';
     var isSpec=DUEL.state==='SPECTATING';
     DUEL.state='RESULT';
-    var probTxt=triedK?' ('+duelStealPctTxt(eggKind(triedK).gr)+')':'';
+    var probTxt=p.prob?(' ('+Math.round(+p.prob*100)+'%)'):(triedK?' ('+duelStealPctTxt(eggKind(triedK).gr)+')':'');
     var title='무승부', coinTxt='코인 · 알 변동 없음', stealHtml='';
     if(isSpec){
       if(outcome==='draw'){
@@ -21456,6 +21569,8 @@ html.pm .pet-strike{display:none!important}
       if(DUEL.flash) DUEL.flash(title);
     if(outcome!=='draw'&&(reason==='ok'||reason==='miss')&&triedK){
       duelShowStealFx({ok:reason==='ok',iWon:p.winnerUid===uid,isSpec:isSpec,eggK:triedK,probTxt:probTxt});
+    } else {
+      var staleFx=document.querySelector('.du-fx-ov'); if(staleFx) staleFx.remove();
     }
       if(DUEL.showResult){
         DUEL.showResult({
@@ -21525,6 +21640,8 @@ html.pm .pet-strike{display:none!important}
     if(DUEL.flash) DUEL.flash(title);
     if(outcome!=='draw'&&(reason==='ok'||reason==='miss')&&triedK){
       duelShowStealFx({ok:reason==='ok',iWon:p.winnerUid===uid,isSpec:isSpec,eggK:triedK,probTxt:probTxt});
+    } else {
+      var staleFx=document.querySelector('.du-fx-ov'); if(staleFx) staleFx.remove();
     }
     var joinChk=duelCanJoin();
     DUEL.resLeft=15; DUEL.rematchMe=false; DUEL.rematchOp=false;
@@ -21566,7 +21683,7 @@ html.pm .pet-strike{display:none!important}
       '<div class="du-fx-stage">'+slingSvg+'<i class="du-fx-shot"></i><i class="du-fx-dust"></i><i class="du-fx-net"></i><div class="du-fx-egg pet-mini">'+svg('egg',{},o.eggK||'cream')+'</div></div>'+
       '<strong>'+esc(head)+'</strong>'+
       '<p>'+esc(sub)+'</p>'+
-      '<button type="button" class="ps-btn buy" data-fx-x>확인</button></div>';
+      '<button type="button" class="du-fx-btn" data-fx-x>확인</button></div>';
     document.body.appendChild(ov);
     var close=function(){ if(ov&&ov.parentNode) ov.remove(); };
     ov.addEventListener('click',close);
