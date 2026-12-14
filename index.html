@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v153', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v154', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -12692,7 +12692,17 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
           var secs=Array.isArray(o.secs)?o.secs.filter(function(x){ return x&&(String(x.h||'').trim()||String(x.b||'').trim()); }).map(function(x){ return {h:String(x.h||'').trim(),b:String(x.b||'').trim()}; }):[];
           return {v2:true,cat:String(o.cat||'공지'),tag:String(o.tag||''),title:String(o.title||'공지'),sum:String(o.sum||''),secs:secs};
         }
-      }catch(_){}
+      }catch(_){
+        /* v154: 서버가 길이를 넘겨 잘라 저장한 공지 — 깨진 JSON 글자를 그대로 보여 주지 않고 읽을 수 있는 앞부분만 살림 */
+        var gv=function(k){ var m=new RegExp('"'+k+'":"((?:[^"\\\\]|\\\\.)*)"').exec(s); if(!m) return ''; try{ return JSON.parse('"'+m[1]+'"'); }catch(_e){ return m[1]; } };
+        var tt=gv('title');
+        if(tt){
+          var cut=[], hr=/"h":"((?:[^"\\]|\\.)*)","b":"((?:[^"\\]|\\.)*)"/g, mm;
+          while((mm=hr.exec(s))){ try{ cut.push({h:JSON.parse('"'+mm[1]+'"'),b:JSON.parse('"'+mm[2]+'"')}); }catch(_e2){} }
+          return {v2:true,cat:gv('cat')||'공지',tag:gv('tag'),title:tt,sum:gv('sum'),secs:cut,cutoff:true};
+        }
+        return {v2:false,cat:'공지',tag:'',title:'공지를 불러오지 못했어요',sum:'',detail:'',secs:[]};
+      }
     }
     var L=s.replace(/\r/g,'').split('\n');
     return {v2:false,cat:'공지',tag:'',title:(L[0]||'공지').trim(),sum:(L[1]||'').trim(),detail:L.slice(2).join('\n').trim(),secs:[]};
@@ -12756,6 +12766,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     admBusy(true); admMsg(alsoBump?'공지 저장 및 업데이트 알림 발송 중…':'저장 중…','help');
     adm('notice_set',{on:on,text:text}).then(function(j){
       if(!j.ok){ admBusy(false); admMsg(admErr(j),'err'); return; }
+      /* v154: 서버가 글자 수 제한으로 잘라 저장했는지 다시 읽어 확인 */
+      fetch(SB_URL+'/rest/v1/app_config?key=eq.notice&select=value',{headers:{apikey:SB_ANON_KEY},cache:'no-store'}).then(function(r){ return r.ok?r.json():[]; }).then(function(a){
+        var sv=a&&a[0]&&a[0].value, st=sv&&typeof sv.text==='string'?sv.text:null;
+        if(on&&st!==null&&st!==text){ admBusy(false); admMsg('서버가 공지를 '+st.length+'자까지만 저장해서 내용이 잘렸어요(보낸 글자 '+text.length+'자). 공지를 짧게 줄이거나 서버 글자 수 제한을 늘려야 해요.','err'); }
+      }).catch(function(){});
       if(on&&text) ssSet(NSES_KEY,hash(text));
       noticeApply({on:on,text:text});
       if(!alsoBump){ admBusy(false); admMsg(on?'공지를 저장하고 켰어요.':'공지를 껐어요.','ok'); return; }
