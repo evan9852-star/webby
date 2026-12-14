@@ -11945,7 +11945,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v134', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v135', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -15075,11 +15075,11 @@ html.pm .pet-strike{display:none!important}
     {id:'porcelain',nm:'청화백자 알',gr:'r',fill:'#F8FAFC',ink:'#1D4ED8',eye:'#1E3A8A',dot:'#3B82F6',pat:'porcelain',desc:'고고한 푸른 문양이 새겨진 청화백자 알',lines:['우아한 멋이죠','조심히 다뤄주세요','천 년의 품격']},
     {id:'pixel',nm:'픽셀 알',gr:'r',fill:'#A7F3D0',ink:'#065F46',eye:'#064E3B',dot:'#34D399',pat:'pixel',desc:'8비트 레트로 감성으로 빚은 픽셀 알',lines:['삐빅! 게임 시작','레트로 감성 최고','8비트 파워!']},
     {id:'lava',nm:'용암 알',gr:'r',fill:'#292524',ink:'#7C2D12',eye:'#FDE047',dot:'#F97316',pat:'lava',dark:1,desc:'붉은 마그마가 흐르는 뜨거운 용암 알',lines:['열정이 활활!🔥','화끈하게 가봅시다','뜨거우니 조심!']},
-    {id:'snowball',nm:'스노우볼 알',gr:'r',fill:'#E0F2FE',ink:'#0284C7',eye:'#0C4A6E',dot:'#FFFFFF',pat:'snowball',desc:'흔들면 하얀 눈이 흩날리는 스노우볼 알',lines:['살짝 흔들어 보세요❄️','겨울 동화 속으로','반짝이는 눈꽃']},
+    {id:'snowball',nm:'스노우볼 알',gr:'e',fill:'#DBEAFE',ink:'#0284C7',eye:'#0C4A6E',dot:'#FFFFFF',pat:'snowball',desc:'작은 겨울 마을이 담긴 반짝이는 스노우볼 알',lines:['살짝 흔들어 보세요❄️','겨울 동화 속으로','반짝이는 눈꽃']},
     /* v132 신규 에픽 알 4종 (중복 오로라 → 네뷸라 교체) */
     {id:'galaxy',nm:'은하수 알',gr:'e',fill:'#1E1B4B',ink:'#0F172A',eye:'#FEF08A',dot:'#C084FC',pat:'galaxy',dark:1,desc:'우주 은하가 소용돌이치는 신비한 은하수 알',lines:['우주를 품었어요🌌','별빛 여행 떠나요','무한한 가능성!']},
-    {id:'opal',nm:'오팔 알',gr:'e',fill:'#FDF2F8',ink:'#7E22CE',eye:'#3B0764',dot:'#67E8F9',pat:'opal',desc:'각도에 따라 영롱한 빛이 도는 보석 오팔 알',lines:['영롱하게 빛나요💎','무지갯빛 광채','보물 같은 하루']},
-    {id:'clockwork',nm:'태엽 알',gr:'e',fill:'#FDE68A',ink:'#78350F',eye:'#451A03',dot:'#B45309',pat:'clockwork',desc:'정교한 황금 톱니바퀴가 맞물린 태엽 알',lines:['째깍째깍~⚙️','정확한 타이밍!','태엽을 감아주세요']},
+    {id:'opal',nm:'오팔 알',gr:'r',fill:'#FDF2F8',ink:'#7E22CE',eye:'#3B0764',dot:'#67E8F9',pat:'opal',desc:'각도에 따라 영롱한 빛이 도는 보석 오팔 알',lines:['영롱하게 빛나요💎','무지갯빛 광채','보물 같은 하루']},
+    {id:'clockwork',nm:'태엽 알',gr:'e',fill:'#F6D47A',ink:'#78350F',eye:'#451A03',dot:'#B45309',pat:'clockwork',desc:'정교한 황금 톱니바퀴가 맞물린 태엽 알',lines:['째깍째깍~⚙️','정확한 타이밍!','태엽을 감아주세요']},
     {id:'nebula',nm:'네뷸라 알',gr:'e',fill:'#17153B',ink:'#09081F',eye:'#F0ABFC',dot:'#38BDF8',pat:'nebula',dark:1,desc:'보라와 시안 성운이 피어오르는 심우주 네뷸라 알',lines:['성운의 빛깔✦','우주 정거장 친구!','신비로운 우주 에너지']},
     /* v132 크리스마스 이벤트 한정 알 2종 */
     {id:'santa',nm:'산타 알',gr:'l',fill:'#DC2626',ink:'#7F1D1D',eye:'#1F2937',dot:'#FFFFFF',pat:'santa',dark:1,desc:'크리스마스 1위 한정 산타 알. 선물을 가득 싣고 달려와요',lines:['메리 크리스마스!🎅','호호호~ 선물 왔어요','올해도 수고했어요!']},
@@ -15367,7 +15367,8 @@ html.pm .pet-strike{display:none!important}
     if(w&&w.head) return '';
     if(kd.pat==='tangerine') return '<path d="M36 9.5V4.5" stroke="#7C4A1E" stroke-width="1.8" stroke-linecap="round"/><path d="M36.5 6c3.5-4.5 9.5-4.8 12-1.6-3.6 3.6-8.6 3.8-12 1.6z" fill="#22A355" stroke="#15803D" stroke-width="1.2" stroke-linejoin="round"/>';
     if(kd.pat==='rudolph') return '<g fill="none" stroke="#6B3A12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 12.5L20 1.5M22.6 6.6L15.5 5M21.2 3.8L23.8-1"/><path d="M46 12.5L52 1.5M49.4 6.6L56.5 5M50.8 3.8L48.2-1"/></g><g fill="#A16207" stroke="'+ink+'" stroke-width="1.2" stroke-linejoin="round"><path d="M17 19q-7-1-8.5 4 5 2 9.6-.6z"/><path d="M55 19q7-1 8.5 4-5 2-9.6-.6z"/></g>';
-    if(kd.pat==='santa') return '<circle cx="36" cy="6.4" r="3.6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>';
+    if(kd.pat==='santa') return '<path d="M18 16C20 4 30-2 42 0c8 1.4 14 7 16 15l-4 2c-2-5-5-8-9-9 1 5-1 9-4 11z" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.2" stroke-linejoin="round"/><path d="M45 8c6 1 11 5 13 10" stroke="#F87171" stroke-width="1.4" fill="none" opacity=".7"/><circle cx="57.5" cy="18.5" r="4.4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><path d="M15 16q21-6 42 0" stroke="#FFFFFF" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M15 16q21-6 42 0" stroke="#E2E8F0" stroke-width=".8" fill="none" stroke-dasharray="1.4 2.2"/>';
+    if(kd.pat==='clockwork') return '<g transform="translate(36 6)"><rect x="-1.4" y="0" width="2.8" height="5" fill="#8A5A12"/><path d="M0 1c-3-5-10-6-11-1s7 5 11 1zM0 1c3-5 10-6 11-1s-7 5-11 1z" fill="#E9B949" stroke="#7C4A0E" stroke-width="1.2" stroke-linejoin="round"/><circle r="2" cy="1" fill="#F6D47A" stroke="#7C4A0E" stroke-width="1"/></g>';
     return '';
   }
   var EGG_PATH='M36 7C21 7 7 27 6.2 47C5.6 63 18.5 74 36 74C53.5 74 66.4 63 65.8 47C65 27 51 7 36 7Z';
@@ -15405,12 +15406,35 @@ html.pm .pet-strike{display:none!important}
     if(kd.pat==='porcelain') return '<g fill="none" stroke="#2563EB" stroke-width="1.8" opacity=".8"><path d="M12 24q12-7 24 0t24 0"/><path d="M10 62q13 6 26 0t26 0"/><circle cx="36" cy="24" r="3.5"/></g>';
     if(kd.pat==='pixel') return '<g fill="#10B981" opacity=".55"><rect x="16" y="20" width="6" height="6"/><rect x="22" y="26" width="6" height="6"/><rect x="44" y="20" width="6" height="6"/><rect x="50" y="26" width="6" height="6"/><rect x="14" y="58" width="6" height="6"/><rect x="52" y="58" width="6" height="6"/></g>';
     if(kd.pat==='lava') return '<g fill="none" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"><path d="M14 20l10 10-4 8"/><path d="M54 22l-8 10 6 6"/><path d="M18 64l12-6 12 6 12-5" stroke="#EF4444"/></g>';
-    if(kd.pat==='snowball') return '<path d="M6 60q15-4 30 0t30 0v18H6z" fill="#FFFFFF"/><g fill="#FFFFFF"><circle cx="20" cy="22" r="2.2"/><circle cx="48" cy="18" r="2.5"/><circle cx="54" cy="34" r="1.8"/><circle cx="16" cy="36" r="1.8"/><circle cx="36" cy="28" r="2"/></g>';
+    if(kd.pat==='snowball') return '<defs><radialGradient id="sbG'+n+'" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#F0F9FF"/><stop offset=".6" stop-color="#BFDBFE"/><stop offset="1" stop-color="#7DA6E8"/></radialGradient><linearGradient id="sbB'+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C0262D"/><stop offset="1" stop-color="#7F1D1D"/></linearGradient></defs>'+
+      '<rect width="72" height="78" fill="url(#sbG'+n+')"/>'+
+      '<path d="M4 63q10-5 20-2t18-1 26 1v17H4z" fill="#FFFFFF"/>'+
+      '<path d="M24 65l3.6-8 3.6 8z" fill="#15803D"/><path d="M25.2 61.4l2.4-5.6 2.4 5.6z" fill="#22C55E"/><circle cx="27.6" cy="55.2" r="1" fill="#FDE047"/>'+
+      '<rect x="39" y="59.6" width="9" height="6.4" fill="#FEF3C7" stroke="#92400E" stroke-width=".8"/><path d="M37.8 60L43.5 55l5.7 5z" fill="#FFFFFF" stroke="#94A3B8" stroke-width=".7"/><rect x="42.4" y="62" width="2.4" height="4" fill="#B45309"/><rect x="40.2" y="61" width="1.8" height="1.8" fill="#FDE047"/>'+
+      '<g fill="#FFFFFF"><circle cx="12" cy="20" r="1.5"/><circle cx="26" cy="15" r="1.1"/><circle cx="44" cy="13" r="1.6"/><circle cx="58" cy="24" r="1.2"/><circle cx="34" cy="34" r="1.3"/><circle cx="60" cy="38" r="1.5"/><circle cx="10" cy="40" r="1.1"/><circle cx="40" cy="42" r="1"/></g>'+
+      '<g stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"><path d="M50 26v6M47 29h6M47.9 26.9l4.2 4.2M52.1 26.9l-4.2 4.2"/><path d="M20 28v5M17.5 30.5h5"/></g>'+
+      '<path d="M4 68h64v10H4z" fill="url(#sbB'+n+')"/><path d="M4 68h64" stroke="#FCD34D" stroke-width="2"/><g fill="#FCD34D"><circle cx="24" cy="72.6" r="1.3"/><circle cx="36" cy="73" r="1.3"/><circle cx="48" cy="72.6" r="1.3"/></g>'+
+      '<path d="M15 16q6-7 15-8" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/><path d="M57 30q3 6 2 12" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>';
     if(kd.pat==='galaxy') return '<ellipse cx="36" cy="32" rx="22" ry="7" transform="rotate(-22 36 32)" fill="#A855F7" opacity=".45"/><ellipse cx="36" cy="32" rx="14" ry="4" transform="rotate(-22 36 32)" fill="#38BDF8" opacity=".55"/><circle cx="20" cy="22" r="1.6" fill="#FEF08A"/><circle cx="52" cy="28" r="1.8" fill="#fff"/><circle cx="18" cy="60" r="1.5" fill="#F472B6"/>';
     if(kd.pat==='opal') return '<path d="M8 28q20-12 36 0t24-4v14q-20 10-36-2T8 40z" fill="#67E8F9" opacity=".35"/><path d="M8 56q20-10 36 2t24-4v14H8z" fill="#F0ABFC" opacity=".35"/><path d="M49 19l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#fff"/>';
-    if(kd.pat==='clockwork') return '<g opacity=".8"><g fill="none" stroke="#B45309" stroke-width="3" stroke-dasharray="2.3 2.1"><circle cx="21" cy="26" r="7"/><circle cx="31.5" cy="17" r="4.6"/><circle cx="53" cy="62" r="6"/></g><g fill="#FDE68A" stroke="#92400E" stroke-width="1.4"><circle cx="21" cy="26" r="5.2"/><circle cx="31.5" cy="17" r="3.2"/><circle cx="53" cy="62" r="4.4"/></g><g fill="#92400E"><circle cx="21" cy="26" r="1.6"/><circle cx="31.5" cy="17" r="1.1"/><circle cx="53" cy="62" r="1.4"/></g><path d="M50 30q4 4 0 8" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/></g>';
-    if(kd.pat==='nebula') return '<ellipse cx="26" cy="28" rx="18" ry="11" fill="#EC4899" opacity=".35"/><ellipse cx="48" cy="34" rx="16" ry="10" fill="#06B6D4" opacity=".35"/><circle cx="20" cy="20" r="1.5" fill="#fff"/><circle cx="52" cy="22" r="1.8" fill="#FDE047"/><circle cx="48" cy="60" r="1.6" fill="#fff"/>';
-    if(kd.pat==='santa') return '<g fill="#FFFFFF"><circle cx="36" cy="40" r="1.6"/><circle cx="36" cy="72" r="1.6"/></g><rect x="4" y="60" width="64" height="8" fill="#1F2937"/><rect x="30" y="59" width="12" height="10" rx="2" fill="#FACC15" stroke="#92400E" stroke-width="1.2"/><path d="M12 18q24 8 48 0v7q-24 8-48 0z" fill="#FFFFFF"/>';
+    if(kd.pat==='clockwork') return '<defs><linearGradient id="ckG'+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1BF"/><stop offset=".5" stop-color="#F2C14E"/><stop offset="1" stop-color="#B7791F"/></linearGradient></defs><rect width="72" height="78" fill="url(#ckG'+n+')"/>'+
+      '<g fill="none" stroke="#8A5A12" stroke-width="3.4" stroke-dasharray="2.4 2.2"><circle cx="19" cy="27" r="8"/><circle cx="31" cy="16" r="5"/><circle cx="55" cy="61" r="7"/><circle cx="16" cy="64" r="4.4"/></g>'+
+      '<g fill="#E9B949" stroke="#7C4A0E" stroke-width="1.3"><circle cx="19" cy="27" r="6"/><circle cx="31" cy="16" r="3.4"/><circle cx="55" cy="61" r="5.2"/><circle cx="16" cy="64" r="2.8"/></g>'+
+      '<g stroke="#7C4A0E" stroke-width="1.1"><path d="M19 21.6v10.8M13.6 27h10.8M15.2 23.2l7.6 7.6M22.8 23.2l-7.6 7.6"/><path d="M55 56.6v8.8M50.6 61h8.8"/></g><g fill="#5B3509"><circle cx="19" cy="27" r="1.8"/><circle cx="31" cy="16" r="1.2"/><circle cx="55" cy="61" r="1.6"/><circle cx="16" cy="64" r="1"/></g>'+
+      '<g transform="translate(50 26)"><circle r="7.2" fill="#FFFBEB" stroke="#7C4A0E" stroke-width="1.5"/><g stroke="#7C4A0E" stroke-width=".9"><path d="M0-6v1.6M0 6V4.4M-6 0h1.6M6 0H4.4"/></g><path d="M0 0V-4.4M0 0l3 1.6" stroke="#5B3509" stroke-width="1.3" stroke-linecap="round"/><circle r=".9" fill="#5B3509"/></g>'+
+      '<g fill="#FFF7D6" stroke="#8A5A12" stroke-width=".6"><circle cx="9" cy="44" r="1.2"/><circle cx="63" cy="44" r="1.2"/><circle cx="36" cy="73" r="1.2"/></g>'+
+      '<path d="M6 44h8M58 44h8" stroke="#8A5A12" stroke-width="1"/>';
+    if(kd.pat==='nebula') return '<defs><radialGradient id="nbA'+n+'" cx="30%" cy="35%" r="45%"><stop offset="0" stop-color="#F472B6" stop-opacity=".85"/><stop offset=".55" stop-color="#A21CAF" stop-opacity=".45"/><stop offset="1" stop-color="#A21CAF" stop-opacity="0"/></radialGradient><radialGradient id="nbB'+n+'" cx="68%" cy="55%" r="45%"><stop offset="0" stop-color="#67E8F9" stop-opacity=".8"/><stop offset=".6" stop-color="#0E7490" stop-opacity=".4"/><stop offset="1" stop-color="#0E7490" stop-opacity="0"/></radialGradient><radialGradient id="nbC'+n+'" cx="45%" cy="78%" r="35%"><stop offset="0" stop-color="#A78BFA" stop-opacity=".7"/><stop offset="1" stop-color="#6D28D9" stop-opacity="0"/></radialGradient></defs>'+
+      '<rect width="72" height="78" fill="url(#nbA'+n+')"/><rect width="72" height="78" fill="url(#nbB'+n+')"/><rect width="72" height="78" fill="url(#nbC'+n+')"/>'+
+      '<path d="M8 34q14-10 26-2t30-4" stroke="#FBCFE8" stroke-width="1.2" fill="none" opacity=".45"/><path d="M10 52q18 6 30-2t26 2" stroke="#A5F3FC" stroke-width="1.1" fill="none" opacity=".4"/>'+
+      '<g fill="#FFFFFF"><circle cx="14" cy="24" r=".9"/><circle cx="22" cy="40" r=".7"/><circle cx="40" cy="20" r="1"/><circle cx="58" cy="30" r=".8"/><circle cx="12" cy="58" r=".8"/><circle cx="30" cy="68" r=".9"/><circle cx="62" cy="52" r=".7"/><circle cx="46" cy="66" r="1"/><circle cx="34" cy="14" r=".7"/></g>'+
+      '<g transform="translate(52 18)"><circle r="4.2" fill="#FCD34D"/><circle cx="-1.2" cy="-1.2" r="1.6" fill="#FEF3C7" opacity=".8"/><ellipse rx="8.4" ry="2.2" transform="rotate(-18)" fill="none" stroke="#F0ABFC" stroke-width="1.3"/></g>'+
+      '<g fill="#FFFFFF"><path d="M20 16l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M58 62l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/><path d="M14 44l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></g>';
+    if(kd.pat==='santa') return '<defs><linearGradient id="stG'+n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F43F5E"/><stop offset=".55" stop-color="#DC2626"/><stop offset="1" stop-color="#991B1B"/></linearGradient></defs><rect width="72" height="78" fill="url(#stG'+n+')"/>'+
+      '<path d="M8 58q4-4 9-2 2-4 7-3 4-3 8 0 4-3 8 0 4-3 8 0 5-1 7 3 5-2 9 2l2 6q-2 6-8 9-3 5-9 5-4 3-9 2-5 3-10 0-5 1-9-2-6 0-9-5-6-3-8-9z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width=".9"/>'+
+      '<g fill="none" stroke="#E5E7EB" stroke-width=".9" stroke-linecap="round"><path d="M18 64q2 4 0 8M28 66q2 4 0 7M44 66q-2 4 0 7M54 64q-2 4 0 8M36 67v6"/></g>'+
+      '<path d="M36 55.2q-4.6-3.6-9.6-1.4-3 1.4-4.6-.4.2 4.4 5 5 4.6.6 9.2-1.8 4.6 2.4 9.2 1.8 4.8-.6 5-5-1.6 1.8-4.6.4-5-2.2-9.6 1.4z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width=".9" stroke-linejoin="round"/>'+
+      '<g fill="#FDE68A"><path d="M12 38l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M60 36l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></g>';
     if(kd.pat==='rudolph') return '<ellipse cx="36" cy="56" rx="13" ry="9" fill="#D9A066" opacity=".75"/><circle cx="36" cy="50.6" r="3.8" fill="#EF4444" stroke="#B91C1C" stroke-width=".9"/><circle cx="34.8" cy="49.4" r="1.1" fill="#FECACA"/><g fill="#FFF7ED" opacity=".55"><circle cx="16" cy="34" r="1.6"/><circle cx="55" cy="30" r="1.3"/><circle cx="52" cy="66" r="1.5"/></g>';
 
     return '';
@@ -19874,12 +19898,12 @@ html.pm .pet-strike{display:none!important}
       if(b.hasAttribute('data-rc-treat')){ rcDropTreat(); return; }
       if(b.hasAttribute('data-rc-call')){ rcCallAll(); return; }
       /* v104: 목장 꾸미기 버튼 */
-      if(b.hasAttribute('data-rc-deco')){ RC.decoMode=!RC.decoMode; paintShop(); return; }
+      if(b.hasAttribute('data-rc-deco')){ RC.decoMode=!RC.decoMode; if(!RC.decoMode){ RC.prevTheme=''; RC.prevProp=null; } paintShop(); return; }
       if((v=b.getAttribute('data-rc-dtab'))){ RC.decoTab=v; paintShop(); return; }
       if((v=b.getAttribute('data-rc-th'))){
         var th=rcThemeOf(v), dc=S.ranch.decor||(S.ranch.decor=blankDecor());
         if(!isAdmin()&&th.p>0&&dc.ownedThemes.indexOf(th.id)<0) return;
-        dc.theme=th.id; save(); paintShop(); toast(th.nm+' 테마를 적용했어요'); return;
+        dc.theme=th.id; RC.prevTheme=''; RC.prevProp=null; save(); paintShop(); toast(th.nm+' 테마를 적용했어요'); return;
       }
       if((v=b.getAttribute('data-rc-thbuy'))){
         var th2=rcThemeOf(v), dc2=S.ranch.decor||(S.ranch.decor=blankDecor());
@@ -19983,7 +20007,7 @@ html.pm .pet-strike{display:none!important}
     var x=Math.max(80-box.offsetWidth,Math.min(innerWidth-80,shopPos.x)), y=Math.max(0,Math.min(innerHeight-56,shopPos.y));
     box.style.position='fixed'; box.style.left=x+'px'; box.style.top=y+'px'; box.style.margin='0';
   }
-  function closeShop(){ if(!shop) return; ranchStop(); RC.posCache={}; mgStop(); mkStop(); MG.cur=''; shop.remove(); shop=null; removeEventListener('keydown',shopKeyGuard,true); removeEventListener('keyup',shopKeyGuard,true); try{ art.focus({preventScroll:true}); }catch(_){ } }
+  function closeShop(){ if(!shop) return; RC.prevTheme=''; RC.prevProp=null; ranchStop(); RC.posCache={}; mgStop(); mkStop(); MG.cur=''; shop.remove(); shop=null; removeEventListener('keydown',shopKeyGuard,true); removeEventListener('keyup',shopKeyGuard,true); try{ art.focus({preventScroll:true}); }catch(_){ } }
   document.addEventListener('keydown',function(e){ if(shop&&e.key==='Escape'){ e.stopPropagation(); e.preventDefault(); closeShop(); } },true);
   /* 편집 경험치: 편집 중 슬라이드 글을 고칠 때 */
   document.addEventListener('input',function(e){
