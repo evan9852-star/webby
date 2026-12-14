@@ -11785,6 +11785,25 @@ html.pm .pw-inst,html.pm .wc-tops{display:none!important}
 .pw-pop.pw-wide .pw-pt{font-size:21px}
 .pw-pop.pw-wide .pw-meta{flex:0 0 auto}
 .pw-dbody{flex:1 1 auto;min-height:0;overflow-y:auto;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.75;color:#33404F;padding:4px 4px 8px 0}
+/* v143: 통합 공지 · 업데이트 구조화 모달 & 관리자 입력 틀 */
+.pw-pop.pw-n2{width:min(620px,94vw);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.pw-n2-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.pw-n2-cat{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#EEF2FF;color:#3730A3}
+.pw-n2-cat.c-upd{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.pw-n2-cat.c-evt{background:#FDF2F8;color:#BE185D;border:1px solid #FBCFE8}
+.pw-n2-cat.c-mnt{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.pw-n2-tag{font-size:12px;font-weight:600;color:#64748B;font-variant-numeric:tabular-nums}
+.pw-n2-secs{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:2px 4px 4px 0}
+.pw-n2-sec{padding:12px 14px;border:1px solid #E5E8EE;border-radius:10px;background:#F8FAFC}
+.pw-n2-sec h4{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--navy,#0E2A47)}
+.pw-n2-list{margin:0;padding-left:18px;font-size:13.5px;line-height:1.65;color:#334155;word-break:keep-all}
+.pw-n2-list li{margin:2px 0}
+.wc-n2-box{display:flex;flex-direction:column;gap:8px}
+.wc-n2-row{display:grid;grid-template-columns:120px 1fr;gap:8px}
+.wc-n2-sec{padding:10px;border:1px solid #E5E8EE;border-radius:9px;background:#F8FAFC;display:flex;flex-direction:column;gap:6px}
+.wc-n2-sh{display:flex;align-items:center;gap:6px}
+.wc-n2-sh input{flex:1}
+@media (max-width:560px){.wc-n2-row{grid-template-columns:1fr}}
 .pw-pf .pw-sec{border:1px solid #CBD5E1;background:#fff;color:var(--navy,#0E2A47)}
 .pw-pf .pw-sec:hover{border-color:var(--navy,#0E2A47)}
 .wc-apr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -11945,7 +11964,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v142', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v143', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -12436,11 +12455,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   /* v101: 관리자 보상 지급 (전체 또는 한 명) — 서버: Edge Function admin 의 reward_send / reward_list */
   function rwHTML(){
-    var A=C.adm, R=A.rw||(A.rw={to:'all',coins:'50',egg:'',note:''});
+    var A=C.adm, R=A.rw||(A.rw={to:'all',coins:'50',hearts:'0',egg:'',note:''});
     var M=(A.mem||[]).filter(function(x){ return x.status!=='pending'; });
     var P=window.WSM_PET&&WSM_PET.eggKinds?WSM_PET.eggKinds():[];
     var h='<section class="wc-sec"><h4>보상 지급</h4>'+
-      '<p class="wc-note">점검·오류 보상이나 이벤트 보상을 코인과 알로 보내요. 받는 사람이 다음에 앱을 열면 미니 펫에 바로 들어가요. 보낸 보상은 되돌릴 수 없어요.</p>';
+      '<p class="wc-note">점검·오류 보상이나 이벤트 보상을 코인·하트·알로 보내요. 받는 사람이 다음에 앱을 열면 미니 펫에 바로 들어가요. 보낸 보상은 되돌릴 수 없어요.</p>';
     if(A.rwList==='old') return h+'<p class="wc-empty">서버에 보상 기능을 추가해야 쓸 수 있어요. (admin/보상지급_주간순위_서버_크롬클로드용.md)</p></section>';
     h+='<div class="wc-rwf">'+
       '<label>받는 사람<select class="wc-sel" name="adm-rwto">'+
@@ -12448,6 +12467,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
         M.map(function(x){ return '<option value="'+esc(x.user_id)+'"'+(R.to===x.user_id?' selected':'')+'>'+esc(x.display_name||'(이름 없음)')+' · '+esc(String(x.email||'').slice(0,4))+'…</option>'; }).join('')+
       '</select></label>'+
       '<label>코인<input class="wc-in" name="adm-rwcoin" type="number" min="0" max="10000" step="10" value="'+esc(R.coins)+'"></label>'+
+      '<label>하트 (선택)<input class="wc-in" name="adm-rwheart" type="number" min="0" max="50" step="1" value="'+esc(R.hearts||'0')+'"></label>'+
       '<label>알 (선택)<select class="wc-sel" name="adm-rwegg"><option value="">없음</option>'+P.map(function(k){ return '<option value="'+esc(k.id)+'"'+(R.egg===k.id?' selected':'')+'>'+esc(k.nm)+' ('+esc(k.grn)+')</option>'; }).join('')+'</select></label>'+
       '<label class="wide">보상 사유<input class="wc-in" name="adm-rwnote" maxlength="60" placeholder="예: 12월 9일 서버 점검 보상" value="'+esc(R.note)+'"></label>'+
     '</div><div class="wc-row"><button type="button" class="pri" data-wc="adm-reward"'+(A.busy?' disabled':'')+'>보상 보내기</button></div>';
@@ -12456,7 +12476,9 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     else if(!L.length) h+='<p class="wc-empty">아직 보낸 보상이 없어요.</p>';
     else h+='<ul class="wc-list">'+L.slice(0,20).map(function(x){
       var who=x.target?(x.target_name||'회원 한 명'):'전체 회원';
-      var what=[(+x.coins?(+x.coins).toLocaleString('ko-KR')+'코인':''),(x.egg_kind?(x.egg_name||(P.filter(function(k){ return k.id===x.egg_kind; })[0]||{}).nm||x.egg_kind):'')].filter(Boolean).join(' + ');
+      var hMatch=String(x.item||'').match(/^heart:(\d+)$/);
+      var hCnt=+(x.hearts||(hMatch&&hMatch[1])||0);
+      var what=[(+x.coins?(+x.coins).toLocaleString('ko-KR')+'코인':''),(hCnt?'하트 '+hCnt+'개':''),(x.egg_kind?(x.egg_name||(P.filter(function(k){ return k.id===x.egg_kind; })[0]||{}).nm||x.egg_kind):'')].filter(Boolean).join(' + ');
       return '<li><div><b>'+esc(x.note||'보상')+'</b><span>'+esc(who)+' · '+esc(what)+' · '+when(x.created_at)+(typeof x.claimed==='number'?' · '+x.claimed+'명 받음':'')+'</span></div></li>';
     }).join('')+'</ul>';
     return h+'</section>';
@@ -12470,20 +12492,21 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   function admReward(){
     var A=C.adm, R=A.rw||{};
     if(!C.admin||!C.trusted||A.busy) return;
-    var coins=Math.floor(+R.coins||0), egg=R.egg||'', note=String(R.note||'').trim();
+    var coins=Math.floor(+R.coins||0), hearts=Math.floor(+R.hearts||0), egg=R.egg||'', note=String(R.note||'').trim();
     if(coins<0||coins>10000){ admMsg('코인은 0부터 10,000까지 보낼 수 있어요.','err'); render(); return; }
-    if(!coins&&!egg){ admMsg('코인이나 알 중 하나는 정해 주세요.','err'); render(); return; }
+    if(hearts<0||hearts>50){ admMsg('하트는 0부터 50개까지 보낼 수 있어요.','err'); render(); return; }
+    if(!coins&&!hearts&&!egg){ admMsg('코인, 하트, 알 중 하나는 정해 주세요.','err'); render(); return; }
     if(!note){ admMsg('보상 사유를 적어 주세요. 받는 사람에게 그대로 보여요.','err'); render(); return; }
     var to=R.to||'all', mem=(A.mem||[]).filter(function(x){ return x.user_id===to; })[0];
     var who=to==='all'?'전체 회원':((mem&&mem.display_name)||'선택한 회원');
     var P=window.WSM_PET&&WSM_PET.eggKinds?WSM_PET.eggKinds():[], ek=P.filter(function(k){ return k.id===egg; })[0];
-    var what=[coins?coins.toLocaleString('ko-KR')+'코인':'',ek?ek.nm:''].filter(Boolean).join(' + ');
+    var what=[coins?coins.toLocaleString('ko-KR')+'코인':'',hearts?'하트 '+hearts+'개':'',ek?ek.nm:''].filter(Boolean).join(' + ');
     if(!confirm(who+'에게 '+what+'을(를) 보낼까요?\n사유: '+note+'\n보낸 뒤에는 되돌릴 수 없어요.')) return;
     A.busy=true; render();
-    adm('reward_send',{target:to==='all'?null:to,coins:coins,egg_kind:egg||null,note:note}).then(function(j){
+    adm('reward_send',{target:to==='all'?null:to,coins:coins,hearts:hearts||null,item:hearts>0?'heart:'+hearts:null,egg_kind:egg||null,note:note}).then(function(j){
       A.busy=false;
       if(j&&j.error==='unknown_action'){ A.rwList='old'; render(); return; }
-      if(j&&(j.ok||j.id)){ admMsg(who+'에게 보상을 보냈어요.','ok'); A.rw={to:'all',coins:'50',egg:'',note:''}; rwLoad(); }
+      if(j&&(j.ok||j.id)){ admMsg(who+'에게 보상을 보냈어요.','ok'); A.rw={to:'all',coins:'50',hearts:'0',egg:'',note:''}; rwLoad(); }
       else admMsg(admErr(j||{}),'err');
       render();
     });
@@ -12512,13 +12535,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
             '<button type="button" data-tu="'+esc(x.id)+'">현재 덱으로 바꾸기</button><button type="button" class="del" data-tx="'+esc(x.id)+'">삭제</button></li>'; }).join('')+'</ul>'))+
       '</section>'+
       admUpdHTML()+
-      '<section class="wc-sec"><h4>공지 팝업</h4>'+
-        '<p class="wc-note">켜 두면 모든 사용자에게 팝업으로 보여요. 첫 줄은 제목, 둘째 줄은 요약, 셋째 줄부터는 [자세히 보기]에 들어가요.</p>'+
-        '<textarea class="wc-in wc-ta" name="adm-ntext" maxlength="200" rows="4" placeholder="공지 내용" aria-label="공지 내용">'+esc(ntext)+'</textarea>'+
-        '<div class="wc-row"><span class="wc-cnt" aria-live="polite">'+String(ntext).length+'/200</span>'+
-        '<label class="wc-chk"><input type="checkbox" name="adm-non"'+(A.non?' checked':'')+'> 공지 켜기</label>'+
-        '<button type="button" class="pri" data-wc="adm-notice"'+(A.busy?' disabled':'')+'>저장</button></div>'+
-      '</section>'+
+      admNoticeUnifiedHTML()+
       '<section class="wc-sec"><h4>사용 현황</h4>'+
         (stats?'<dl class="wc-stats"><div><dt>전체 덱</dt><dd>'+stats.decks+'</dd></div><div><dt>최근 7일 수정</dt><dd>'+stats.decks_7d+'</dd></div><div><dt>공용 템플릿</dt><dd>'+stats.templates+'</dd></div></dl>':'<p class="wc-load">불러오는 중…</p>')+
         '<p class="wc-note">숫자만 보여요. 동료의 덱 내용은 관리자도 볼 수 없어요.</p>'+
@@ -12589,11 +12606,89 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     admBusy(true);
     adm('template_delete',{id:id}).then(function(j){ admBusy(false); if(j.ok){ C.team.loaded=false; admMsg('템플릿을 지웠어요.','ok'); admLoad(); return; } admMsg(admErr(j),'err'); });
   }
-  function admNotice(){
-    var text=String(C.adm.ntext||'').trim(), on=!!C.adm.non;
-    if(on&&!text) return admMsg('공지 문구를 넣어 주세요.','err');
-    admBusy(true);
-    adm('notice_set',{on:on,text:text}).then(function(j){ admBusy(false); if(j.ok){ admMsg(on?'공지를 켰어요. 다른 사용자는 다음에 열 때부터 보여요.':'공지를 껐어요.','ok'); if(on&&text) ssSet(NSES_KEY,hash(text)); noticeApply({on:on,text:text}); return; } admMsg(admErr(j),'err'); });
+  var N2_PFX='__WSM_N2__';
+  function noticeParse(t){
+    var s=String(t||'').trim();
+    if(s.indexOf(N2_PFX)===0){
+      try{
+        var o=JSON.parse(s.slice(N2_PFX.length));
+        if(o&&typeof o==='object'){
+          var secs=Array.isArray(o.secs)?o.secs.filter(function(x){ return x&&(String(x.h||'').trim()||String(x.b||'').trim()); }).map(function(x){ return {h:String(x.h||'').trim(),b:String(x.b||'').trim()}; }):[];
+          return {v2:true,cat:String(o.cat||'공지'),tag:String(o.tag||''),title:String(o.title||'공지'),sum:String(o.sum||''),secs:secs};
+        }
+      }catch(_){}
+    }
+    var L=s.replace(/\r/g,'').split('\n');
+    return {v2:false,cat:'공지',tag:'',title:(L[0]||'공지').trim(),sum:(L[1]||'').trim(),detail:L.slice(2).join('\n').trim(),secs:[]};
+  }
+  function noticePack(o){
+    var secs=(o.secs||[]).map(function(x){ return {h:String(x.h||'').trim(),b:String(x.b||'').trim()}; }).filter(function(x){ return x.h||x.b; });
+    return N2_PFX+JSON.stringify({cat:String(o.cat||'공지'),tag:String(o.tag||'').trim(),title:String(o.title||'').trim(),sum:String(o.sum||'').trim(),secs:secs});
+  }
+  function admNoticeEnsure(){
+    var A=C.adm;
+    if(!A.n2){
+      var p=noticeParse(A.ntext||'');
+      A.n2={
+        cat:p.cat||'업데이트',
+        tag:p.tag||'',
+        title:p.v2?p.title:(p.title==='공지'?'':p.title),
+        sum:p.sum||'',
+        secs:p.secs&&p.secs.length?p.secs:[{h:'',b:''},{h:'',b:''}]
+      };
+    }
+    return A.n2;
+  }
+  function admNoticeUnifiedHTML(){
+    var A=C.adm, d=admNoticeEnsure();
+    var secHTML=d.secs.map(function(sc,i){
+      return '<div class="wc-n2-sec">'+
+        '<div class="wc-n2-sh"><input class="wc-in" name="adm-n2sh-'+i+'" maxlength="60" placeholder="소제목 (예: 주요 변경 사항)" value="'+esc(sc.h||'')+'">'+
+        (d.secs.length>1?'<button type="button" class="del" data-wc="adm-n2del" data-i="'+i+'">삭제</button>':'')+'</div>'+
+        '<textarea class="wc-in wc-ta" name="adm-n2sb-'+i+'" rows="3" maxlength="500" placeholder="세부 내용을 줄바꿈으로 적어 주세요 (예: - 크아 강탈 직접 선택 추가)">'+esc(sc.b||'')+'</textarea>'+
+      '</div>';
+    }).join('');
+    return '<section class="wc-sec"><h4>공지 · 업데이트 통합 관리</h4>'+
+      '<p class="wc-note">제목·소제목·세부 내용을 칸에 맞춰 적으면 사용자에게 깔끔한 카드형 모달로 표시돼요. 아래 버튼으로 업데이트 알림([지금 반영] 배너)도 한 번에 같이 보낼 수 있어요. 지금 서버 버전: '+(PW.ver==null?'확인 전':PW.ver)+'</p>'+
+      '<div class="wc-n2-box">'+
+        '<div class="wc-n2-row">'+
+          '<select class="wc-sel" name="adm-n2cat" aria-label="구분">'+['업데이트','공지','이벤트','점검'].map(function(c){ return '<option value="'+c+'"'+(d.cat===c?' selected':'')+'>'+c+'</option>'; }).join('')+'</select>'+
+          '<input class="wc-in" name="adm-n2tag" maxlength="40" placeholder="버전 · 날짜 (예: v143 · 2026.12.14)" value="'+esc(d.tag||'')+'" aria-label="버전 또는 날짜">'+
+        '</div>'+
+        '<input class="wc-in" name="adm-n2title" maxlength="80" placeholder="제목 (예: Webby v143 업데이트 안내)" value="'+esc(d.title||'')+'" aria-label="제목">'+
+        '<input class="wc-in" name="adm-n2sum" maxlength="160" placeholder="한 줄 요약 (예: 크아 강탈 선택제 · 도감 및 관리자 기능 개편)" value="'+esc(d.sum||'')+'" aria-label="한 줄 요약">'+
+        secHTML+
+        '<div class="wc-row">'+
+          (d.secs.length<4?'<button type="button" data-wc="adm-n2add">+ 항목 추가</button>':'')+
+          '<button type="button" data-wc="adm-n2tpl">예시 틀 채우기</button>'+
+          '<button type="button" data-wc="adm-n2prev">미리보기</button>'+
+        '</div>'+
+        '<div class="wc-row">'+
+          '<label class="wc-chk"><input type="checkbox" name="adm-non"'+(A.non?' checked':'')+'> 공지 팝업 켜기</label>'+
+          '<button type="button" data-wc="adm-notice"'+(A.busy?' disabled':'')+'>공지 저장</button>'+
+          '<button type="button" class="pri" data-wc="adm-notice-bump"'+(A.busy?' disabled':'')+'>저장 + 업데이트 알림 발송</button>'+
+        '</div>'+
+      '</div>'+
+    '</section>';
+  }
+  function admNotice(alsoBump){
+    var d=admNoticeEnsure(), on=!!C.adm.non;
+    var text=noticePack(d);
+    if(on&&!String(d.title||'').trim()) return admMsg('공지 제목을 입력해 주세요.','err');
+    C.adm.ntext=text;
+    admBusy(true); admMsg(alsoBump?'공지 저장 및 업데이트 알림 발송 중…':'저장 중…','help');
+    adm('notice_set',{on:on,text:text}).then(function(j){
+      if(!j.ok){ admBusy(false); admMsg(admErr(j),'err'); return; }
+      if(on&&text) ssSet(NSES_KEY,hash(text));
+      noticeApply({on:on,text:text});
+      if(!alsoBump){ admBusy(false); admMsg(on?'공지를 저장하고 켰어요.':'공지를 껐어요.','ok'); return; }
+      var note=(d.title+(d.sum?' · '+d.sum:'')).slice(0,120);
+      adm('app_version_bump',{note:note}).then(function(j2){
+        admBusy(false);
+        if(j2.ok||j2.version!=null){ var v=verOf(j2.version!=null?j2:(j2.value||null)); if(v!=null&&v>0){ PW.ver=v; setLocalVer(v); } PW.note=note; admMsg('공지 저장 + 전 팀원 업데이트 알림 발송 완료!','ok'); hideUpd(); return; }
+        admMsg('공지는 저장됐지만 업데이트 알림을 보내지 못했어요: '+admErr(j2),'err');
+      });
+    });
   }
   function admRevoke(){
     if(!confirm('인증한 모든 기기의 관리자 상태를 풀까요? 이 기기도 인증코드를 다시 받아야 해요.')) return;
@@ -13440,11 +13535,12 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   function showNotice(v,force){
     if(noticeEl&&noticeEl.parentNode) noticeEl.parentNode.removeChild(noticeEl); noticeEl=null;
     if(!v||!v.on||!v.text) return;
-    var t=String(v.text);
-    if(!force){ try{ if(sessionStorage.getItem('wsm-notice-x')===t) return; }catch(_){} }
+    var raw=String(v.text), np=typeof noticeParse==='function'?noticeParse(raw):{title:raw,sum:''};
+    var t=np.v2?(np.title+(np.sum?' · '+np.sum:'')):raw;
+    if(!force){ try{ if(sessionStorage.getItem('wsm-notice-x')===raw) return; }catch(_){} }
     noticeEl=document.createElement('div'); noticeEl.className='wc-notice'; noticeEl.setAttribute('data-gen',''); noticeEl.setAttribute('role','status');
     noticeEl.innerHTML='<p>'+esc(t)+'</p><button type="button" aria-label="공지 닫기">×</button>';
-    noticeEl.querySelector('button').addEventListener('click',function(){ try{ sessionStorage.setItem('wsm-notice-x',t); }catch(_){} if(noticeEl&&noticeEl.parentNode) noticeEl.parentNode.removeChild(noticeEl); noticeEl=null; });
+    noticeEl.querySelector('button').addEventListener('click',function(){ try{ sessionStorage.setItem('wsm-notice-x',raw); }catch(_){} if(noticeEl&&noticeEl.parentNode) noticeEl.parentNode.removeChild(noticeEl); noticeEl=null; });
     topsEl().appendChild(noticeEl);
   }
   function loadNotice(){
@@ -13479,9 +13575,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     var an=e.target.name||'';
     if(an==='adm-code'){ C.adm.code=e.target.value; return; }
     if(an==='adm-ttitle'){ C.adm.ttitle=e.target.value; return; }
-    if(an==='adm-rwto'||an==='adm-rwcoin'||an==='adm-rwegg'||an==='adm-rwnote'){ var rw=C.adm.rw||(C.adm.rw={to:'all',coins:'50',egg:'',note:''}); rw[{'adm-rwto':'to','adm-rwcoin':'coins','adm-rwegg':'egg','adm-rwnote':'note'}[an]]=e.target.value; return; }
+    if(an==='adm-rwto'||an==='adm-rwcoin'||an==='adm-rwheart'||an==='adm-rwegg'||an==='adm-rwnote'){ var rw=C.adm.rw||(C.adm.rw={to:'all',coins:'50',hearts:'0',egg:'',note:''}); rw[{'adm-rwto':'to','adm-rwcoin':'coins','adm-rwheart':'hearts','adm-rwegg':'egg','adm-rwnote':'note'}[an]]=e.target.value; return; }
     if(an==='adm-tcat'){ C.adm.tcat=e.target.value; return; }
-    if(an==='adm-ntext'){ C.adm.ntext=e.target.value; var cn=C.modal&&C.modal.querySelector('.wc-cnt'); if(cn) cn.textContent=e.target.value.length+'/200'; return; }
+    if(an==='adm-n2cat'||an==='adm-n2tag'||an==='adm-n2title'||an==='adm-n2sum'){ var dN=admNoticeEnsure(); dN[{'adm-n2cat':'cat','adm-n2tag':'tag','adm-n2title':'title','adm-n2sum':'sum'}[an]]=e.target.value; return; }
+    if(/^adm-n2sh-(\d+)$/.test(an)){ var dS=admNoticeEnsure(), si=+an.split('-')[2]; if(dS.secs[si]) dS.secs[si].h=e.target.value; return; }
+    if(/^adm-n2sb-(\d+)$/.test(an)){ var dB=admNoticeEnsure(), bi=+an.split('-')[2]; if(dB.secs[bi]) dB.secs[bi].b=e.target.value; return; }
     if(an==='adm-unote'){ C.adm.unote=e.target.value; return; }
     if(an==='adm-mtime'){ C.adm.mtime=e.target.value; return; }
     if(an==='adm-mwhy'){ C.adm.mwhy=e.target.value; return; }
@@ -13497,6 +13595,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   function onChange(e){
     e.stopPropagation();
+    if(e.target&&e.target.name==='adm-n2cat'){ admNoticeEnsure().cat=e.target.value; return; }
     if(e.target&&e.target.name==='adm-non'){ C.adm.non=!!e.target.checked; return; }
     if(e.target&&e.target.name==='adm-mon'){ C.adm.mon=!!e.target.checked; return; }
     if(e.target&&e.target.name==='adm-appr'){ admAppr(!!e.target.checked); return; }
@@ -13665,7 +13764,15 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(a==='sq-up') return sqUpload();
     if(a==='adm-send') return admSend();
     if(a==='adm-pub') return admPublish('');
-    if(a==='adm-notice') return admNotice();
+    if(a==='adm-notice') return admNotice(false);
+    if(a==='adm-notice-bump') return admNotice(true);
+    if(a==='adm-n2add'){ var dn=admNoticeEnsure(); if(dn.secs.length<4){ dn.secs.push({h:'',b:''}); render(); } return; }
+    if(a==='adm-n2del'){ var dn2=admNoticeEnsure(), di=+b.getAttribute('data-i'); if(dn2.secs.length>1){ dn2.secs.splice(di,1); render(); } return; }
+    if(a==='adm-n2tpl'){
+      C.adm.n2={cat:'업데이트',tag:'v143 · '+new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'.'),title:'Webby 업데이트 안내',sum:'새로운 기능과 디자인 개선 내용을 확인해 보세요',secs:[{h:'주요 기능',b:'- 크아 물풍선 대전 강탈 알 직접 선택 (일반 45% · 레어 30% · 에픽 10% · 전설 1%)\n- 강탈 성공/실패 연출 팝업 추가'},{h:'개선 사항',b:'- 순위표·도감 알 디자인 통일 및 에픽/레어 알 업그레이드\n- 관리자 하트 지급 및 도감 진행도·보유 상태 제어 추가'}]};
+      render(); return;
+    }
+    if(a==='adm-n2prev'){ var dn3=admNoticeEnsure(); noticePopStructured(Object.assign({v2:true},dn3),noticePack(dn3),true); return; }
     if(a==='adm-reward') return admReward();
     if(a==='adm-bump') return admBump();
     if(a==='adm-maint') return admMaint();
@@ -13814,17 +13921,38 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   function popReady(){ if(POP.ready) return; POP.ready=true; queueInstall(); popNext(); }
 
-  /* ── 공지 팝업 (첫 줄 제목 · 둘째 줄 요약 · 나머지 [자세히 보기]) ── */
-  function noticeParts(t){ var L=String(t||'').replace(/\r/g,'').split('\n'); return {title:(L[0]||'').trim(), sum:(L[1]||'').trim(), detail:L.slice(2).join('\n').trim()}; }
+  /* ── 공지 팝업 (통합 구조화 카드 + 기존 줄바꿈 공지 호환) ── */
+  function noticeParts(t){ var p=noticeParse(t); return {title:p.title,sum:p.sum,detail:p.detail||'',v2:p.v2,cat:p.cat,tag:p.tag,secs:p.secs}; }
   function noticeHidden(t){
     if(ssGet(NSES_KEY)===hash(t)) return true;
     try{ var d=JSON.parse(lsGet(NDAY_KEY)||'null'); if(d&&d.h===hash(t)&&d.until>Date.now()) return true; }catch(_){}
     return false;
   }
   function ymdK(t){ var d=t?new Date(t):new Date(); if(isNaN(d)) d=new Date(); return (d.getMonth()+1)+'월 '+d.getDate()+'일'; }
+  function noticePopStructured(p,rawT,force){
+    var catCls=p.cat==='업데이트'?' c-upd':p.cat==='이벤트'?' c-evt':p.cat==='점검'?' c-mnt':'';
+    var secsHtml=(p.secs||[]).map(function(sc){
+      var lines=String(sc.b||'').split('\n').map(function(l){ return l.replace(/^\s*[-•·*]\s*/,'').trim(); }).filter(Boolean);
+      return '<section class="pw-n2-sec">'+(sc.h?'<h4>'+esc(sc.h)+'</h4>':'')+(lines.length?'<ul class="pw-n2-list">'+lines.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul>':'')+'</section>';
+    }).join('');
+    var raw='<div class="pw-ph"><div class="pw-n2-head" style="margin:0"><span class="pw-n2-cat'+catCls+'">'+esc(p.cat||'공지')+'</span><span class="pw-n2-tag">'+esc(p.tag||ymdK(PW.noticeAt))+'</span></div><button type="button" class="pw-px" data-pp="x" aria-label="닫기">'+SVG('<path d="M5 5l10 10M15 5 5 15"/>')+'</button></div>'+
+      '<h3 id="pwPopT" class="pw-pt" style="font-size:21px;margin:2px 0 6px;color:var(--navy,#0E2A47)">'+esc(p.title||'공지')+'</h3>'+
+      (p.sum?'<p class="pw-sum">'+esc(p.sum)+'</p>':'')+
+      (secsHtml?'<div class="pw-n2-secs" tabindex="0">'+secsHtml+'</div>':'')+
+      '<div class="pw-pf" style="margin-top:16px;padding-top:14px;border-top:1px solid #E6EAF0"><button type="button" class="pw-tx" data-pp="f0">오늘 하루 보지 않기</button><button type="button" class="pw-pri" data-pp="f1">확인</button></div>';
+    var run=function(){
+      popShow({kind:'notice pw-n2',raw:raw,
+        foot:[['오늘 하루 보지 않기','pw-tx',function(){ if(rawT) lsSet(NDAY_KEY,JSON.stringify({h:hash(rawT),until:Date.now()+86400000})); }],
+              ['확인','pw-pri',function(){ if(rawT) ssSet(NSES_KEY,hash(rawT)); }]],
+        onX:function(){ if(rawT) ssSet(NSES_KEY,hash(rawT)); }});
+    };
+    if(force){ if(POP.cur) popClose(); POP.cur='notice'; run(); return; }
+    popWant('notice',run);
+  }
   function noticePop(force){
     var v=PW.notice; if(!v||!v.on||!v.text) return;
     var t=v.text, p=noticeParts(t);
+    if(p.v2){ noticePopStructured(p,t,force); return; }
     var run=function(){
       popShow({kind:'notice', kick:'Webby 공지 · '+ymdK(PW.noticeAt), title:p.title||'공지',
         body:p.sum?'<p class="pw-sum">'+esc(p.sum)+'</p>':'',
@@ -14051,12 +14179,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(A.mon===null||A.mon===undefined) A.mon=!!m.on;
     if(A.mtime===null||A.mtime===undefined) A.mtime=mp.time;
     if(A.mwhy===null||A.mwhy===undefined) A.mwhy=mp.why;
-    return '<section class="wc-sec"><h4>앱 업데이트 알림</h4>'+
-        '<p class="wc-note">새 기능을 배포한 뒤 누르면, 사용자 화면 위에 [지금 반영] 한 줄이 떠요. 지금 서버 버전: '+(PW.ver==null?'확인 전':PW.ver)+'</p>'+
-        '<div class="wc-row"><input class="wc-in" name="adm-unote" maxlength="120" placeholder="변경 내용" value="'+esc(A.unote||'')+'" aria-label="변경 내용">'+
-        '<button type="button" class="pri" data-wc="adm-bump"'+(A.busy?' disabled':'')+'>전 팀원에게 업데이트 알림 보내기</button></div>'+
-      '</section>'+
-      '<section class="wc-sec"><h4>긴급 점검 모드</h4>'+
+    return '<section class="wc-sec"><h4>긴급 점검 모드</h4>'+
         '<p class="wc-note">켜면 다른 사용자는 편집·발표를 그대로 하되 기기에만 저장되고, 클라우드 저장과 팀 실시간 동기화가 멈춰요. 끄면 자동으로 클라우드에 올라가요. 1분 안에 모두에게 반영돼요.</p>'+
         '<label class="wc-chk wc-chk-l"><input type="checkbox" name="adm-mon"'+(A.mon?' checked':'')+'> 긴급 점검 모드 켜기</label>'+
         '<div class="wc-row"><input class="wc-in wc-in-s" name="adm-mtime" maxlength="40" placeholder="예상 시간" value="'+esc(A.mtime)+'" aria-label="예상 시간">'+
@@ -15276,6 +15399,56 @@ html.pm .pet-strike{display:none!important}
 .du-res-steal .ps-pv{width:32px;height:36px;flex:none}
 .du-res-steal .ps-pv svg{width:30px;height:34px}
 .du-res-acts{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:2px}
+/* v143: 강탈 알 직접 선택 그리드 */
+.du-steal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;max-height:196px;overflow-y:auto;padding:2px}
+.du-steal-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 5px;border:1px solid var(--pbd,#E5E8EE);border-radius:10px;background:#fff;cursor:pointer;font:inherit;color:var(--ptx,#111827);transition:border-color .15s,background .15s}
+.du-steal-btn:hover:not(:disabled){border-color:var(--po,#F26522);background:#FFF8F4}
+.du-steal-btn:disabled{opacity:.55;cursor:default}
+.du-steal-btn .ps-pv{width:38px;height:42px;display:flex;align-items:center;justify-content:center}
+.du-steal-btn .ps-pv svg{width:34px;height:38px;display:block;overflow:visible}
+.du-steal-nm{font-size:11.5px;font-weight:700;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-steal-prob{font-size:11px;font-weight:700;color:var(--po,#F26522);font-variant-numeric:tabular-nums}
+.du-steal-new{position:absolute;top:4px;right:4px;padding:1px 4px;border-radius:4px;background:#0E2A47;color:#fff;font-size:9.5px;font-weight:800;line-height:1.3}
+/* v143: 강탈 성공/실패 극적 연출 팝업 & 도감 관리자 바 */
+.du-fx-ov{position:fixed;inset:0;z-index:9200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.56);backdrop-filter:blur(2px)}
+.du-fx-card{position:relative;width:min(340px,92vw);padding:24px 20px 18px;border-radius:16px;background:#fff;border:1px solid #E5E8EE;box-shadow:0 24px 60px rgba(15,23,42,.38);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:duFxPop .34s cubic-bezier(.22,1.28,.45,1)}
+.du-fx-card.is-ok{border-color:#FDBA74;box-shadow:0 0 0 4px rgba(245,158,11,.24),0 24px 60px rgba(15,23,42,.4)}
+.du-fx-card.is-miss{animation:duFxShake .38s ease}
+.du-fx-ring{position:relative;width:96px;height:102px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#F8FAFC}
+.du-fx-stage{position:relative;width:100%;height:126px;border-radius:12px;background:linear-gradient(180deg,#F1F5F9 0%,#E2E8F0 72%,#CBD5E1 100%);border:1px solid #E2E8F0;overflow:hidden;margin:2px 0 4px}
+.du-fx-sling{position:absolute;left:18px;bottom:14px;width:44px;height:58px;transform-origin:50% 90%;animation:duSlingPull .55s ease-out both}
+.du-fx-shot{position:absolute;left:46px;bottom:52px;width:16px;height:16px;border-radius:999px;background:radial-gradient(circle at 35% 35%,#FEF08A,#F26522);box-shadow:0 0 12px rgba(242,101,34,.7);opacity:0;animation:duShotFly .5s cubic-bezier(.2,.7,.3,1) .36s forwards}
+.du-fx-egg{position:absolute;right:46px;bottom:16px;width:62px;height:68px;display:flex;align-items:center;justify-content:center;transform-origin:50% 80%}
+.du-fx-egg svg{width:58px;height:64px;display:block;overflow:visible}
+.du-fx-card.is-ok .du-fx-egg{animation:duEggCaught .85s cubic-bezier(.22,1.25,.45,1) .82s forwards}
+.du-fx-card.is-miss .du-fx-egg{animation:duEggFlee .95s cubic-bezier(.35,0,.85,.4) .82s forwards}
+.du-fx-net{position:absolute;right:38px;bottom:10px;width:78px;height:78px;border-radius:999px;border:3px dashed #F59E0B;background:radial-gradient(circle,rgba(253,230,138,.42),rgba(253,230,138,0) 70%);opacity:0;transform:scale(1.6);pointer-events:none}
+.du-fx-card.is-ok .du-fx-net{animation:duNetSnap .42s cubic-bezier(.2,1.2,.4,1) .82s forwards}
+.du-fx-dust{position:absolute;right:78px;bottom:20px;width:28px;height:18px;border-radius:999px;background:rgba(148,163,184,.55);opacity:0;pointer-events:none}
+.du-fx-card.is-miss .du-fx-dust{animation:duDustPuff .75s ease-out .82s forwards}
+@keyframes duSlingPull{0%{transform:rotate(0)}45%{transform:rotate(-16deg) scaleX(.95)}70%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+@keyframes duShotFly{0%{opacity:1;transform:translate(0,0) scale(1)}50%{opacity:1;transform:translate(88px,-22px) scale(1.1)}95%{opacity:1;transform:translate(174px,2px) scale(.9)}100%{opacity:0;transform:translate(182px,4px) scale(.4)}}
+@keyframes duNetSnap{0%{opacity:0;transform:scale(1.7) rotate(-18deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes duEggCaught{0%{transform:translate(0,0) scale(1)}30%{transform:translate(0,-14px) scale(1.12)}65%{transform:translate(0,2px) scale(.94)}100%{transform:translate(0,-4px) scale(1.04)}}
+@keyframes duEggFlee{0%{transform:translate(0,0) rotate(0)}18%{transform:translate(-8px,-18px) rotate(-14deg)}45%{transform:translate(22px,-26px) rotate(16deg)}100%{transform:translate(150px,-10px) rotate(32deg);opacity:0}}
+@keyframes duDustPuff{0%{opacity:0;transform:scale(.4) translateX(0)}30%{opacity:.85;transform:scale(1.05) translateX(-6px)}100%{opacity:0;transform:scale(1.55) translateX(-26px)}}
+.du-fx-card.is-ok .du-fx-ring{background:radial-gradient(circle,#FEF3C7 0%,#FDE68A 48%,rgba(253,230,138,0) 74%);animation:duFxBurst .9s ease-out infinite alternate}
+.du-fx-card.is-miss .du-fx-ring{background:radial-gradient(circle,#E0E7FF 0%,rgba(224,231,255,0) 74%)}
+.du-fx-ring svg{width:76px;height:82px;display:block;overflow:visible}
+.du-fx-badge{display:inline-flex;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.02em}
+.du-fx-card.is-ok .du-fx-badge{background:#FFF7ED;color:#C2410C;border:1px solid #FDBA74}
+.du-fx-card.is-miss .du-fx-badge{background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE}
+.du-fx-card strong{font-size:20px;font-weight:800;color:#0E2A47}
+.du-fx-card p{margin:0;font-size:13px;line-height:1.5;color:#475569;word-break:keep-all}
+.dx-adm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#0E2A47;color:#fff;font-size:12px}
+.dx-adm-bar b{margin-right:4px;font-weight:700}
+.dx-adm-bar .rc-mini{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.dx-adm-bar .rc-mini:hover{background:rgba(255,255,255,.22)}
+.dx-adm-bar .rc-mini[aria-pressed="true"]{background:#F26522;border-color:#F26522;color:#fff}
+@keyframes duFxPop{0%{opacity:0;transform:scale(.76)}100%{opacity:1;transform:scale(1)}}
+@keyframes duFxBurst{0%{transform:scale(.96)}100%{transform:scale(1.06)}}
+@keyframes duFxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.du-fx-card,.du-fx-card.is-ok .du-fx-ring,.du-fx-card.is-miss,.du-fx-sling,.du-fx-shot,.du-fx-egg,.du-fx-net,.du-fx-dust{animation:none!important}.du-fx-card.is-ok .du-fx-net{opacity:1;transform:scale(1)}.du-fx-card.is-miss .du-fx-egg{opacity:.75}}
 /* 크아 물풍선 대전 미니게임 로비 (방 만들기 / 참가 / 관전 / AI 연습) */
 .du-lb-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--pbd,#E5E8EE);border-radius:12px;background:#fff;margin-bottom:10px}
 .du-lb-hd-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -15585,7 +15758,7 @@ html.pm .pet-strike{display:none!important}
   function spend(c){ if(isAdmin()) return true; if(S.coins<c) return false; S.coins-=c; return true; }
   function ownItem(id){ return isAdmin()||S.items.owned.indexOf(id)>=0; }
   function ownMotion(id){ var m=motionOf(id); return isAdmin()||(!!m&&m.p===0)||S.motions.owned.indexOf(id)>=0; }
-  function hasDex(id){ return isAdmin()||S.ranch.dex.indexOf(id)>=0; }
+  function hasDex(id){ if(isAdmin()) return !(S.ranch.admDexHide&&S.ranch.admDexHide[id]); return S.ranch.dex.indexOf(id)>=0; }
   function coinLabel(){ return isAdmin()?'∞':String(S.coins); }
   function normGames(g){
     var b=blankGames(); if(!obj(g)) return b;
@@ -17461,6 +17634,7 @@ html.pm .pet-strike{display:none!important}
     if(p[0]==='prop'){ var y=rcPropOf(p[1]); if(!y) return ''; if(dc.ownedProps.indexOf(y.id)<0){ dc.ownedProps.push(y.id); return y.nm; } S.coins+=100; return y.nm+'(이미 있어 100코인)'; }
     if(p[0]==='theme'){ var t=RC_THEMES.filter(function(q){ return q.id===p[1]; })[0]; if(!t) return ''; if(dc.ownedThemes.indexOf(t.id)<0){ dc.ownedThemes.push(t.id); return t.nm+' 배경'; } S.coins+=150; return t.nm+'(이미 있어 150코인)'; }
     if(p[0]==='mbskin'){ var ms=MB_SKINS.filter(function(q){ return q.id===p[1]; })[0]; if(!ms) return ''; if(!Array.isArray(dc.ownedMbSkins)) dc.ownedMbSkins=['red']; if(dc.ownedMbSkins.indexOf(ms.id)<0){ dc.ownedMbSkins.push(ms.id); return ms.nm; } S.coins+=150; return ms.nm+'(이미 있어 150코인)'; }
+    if(p[0]==='heart'){ var hn=Math.max(1,Math.min(50,Math.floor(+p[1]||0))); var hh=hpSync(); hh.n=Math.min(999,hh.n+hn); return '하트 '+hn+'개'; }
     if(p[0]==='medal'){ return giveMedal(p[1])?medalOf(p[1]).nm:''; }
     if(p[0]==='deco'){
       var pool=RC_THEMES.filter(function(t){ return !t.ltd&&t.p>=150&&dc.ownedThemes.indexOf(t.id)<0; }).map(function(t){ return 'theme:'+t.id; })
@@ -17833,10 +18007,17 @@ html.pm .pet-strike{display:none!important}
       '<div class="dx-sec"><h4>도감 마일스톤</h4><div class="dx-ms">'+ms+'</div></div>';
   }
   function dexHTML(){
-    var total=EGGS.length, got=isAdmin()?total:S.ranch.dex.length, pct=Math.round((got/total)*100);
+    var total=EGGS.length, got=0;
+    EGGS.forEach(function(k){ if(hasDex(k.id)) got++; });
+    var pct=Math.round((got/total)*100);
     var cntBy={c:[0,0],r:[0,0],e:[0,0],l:[0,0]};
     EGGS.forEach(function(k){ cntBy[k.gr][1]++; if(hasDex(k.id)) cntBy[k.gr][0]++; });
     var ownCnt={}; S.ranch.eggs.forEach(function(e){ ownCnt[e.k]=(ownCnt[e.k]||0)+1; });
+    var hideProg=isAdmin()&&!!(S.ranch.decor&&S.ranch.decor.hideDexProg);
+    var admBar=isAdmin()?'<div class="dx-adm-bar"><b>관리자 도감 제어</b>'+
+      '<button type="button" class="rc-mini" data-adm-dxprog aria-pressed="'+hideProg+'">'+(hideProg?'진행도 척도 켜기':'진행도 척도 끄기')+'</button>'+
+      '<button type="button" class="rc-mini" data-adm-dex-all="lock">전체 미보유 전환</button>'+
+      '<button type="button" class="rc-mini" data-adm-dex-all="unlock">전체 보유 복원</button></div>':'';
     var DEX_GO={l:0,e:1,r:2,c:3};
     var sorted=EGGS.map(function(k,i){ return {k:k,i:i}; }).sort(function(a,b){
       var ga=DEX_GO[a.k.gr]!=null?DEX_GO[a.k.gr]:9, gb=DEX_GO[b.k.gr]!=null?DEX_GO[b.k.gr]:9;
@@ -17852,13 +18033,15 @@ html.pm .pet-strike{display:none!important}
         '<b>'+(has?esc(kd.nm):'???')+'</b>'+
         '<small>'+(has?esc(kd.desc):kd.gr==='l'?(LEG_HOW[kd.id]||'아주 드물게 만나요'):'알 뽑기에서 만나보세요')+'</small>'+
         (has?'<span class="dx-cnt">보유 '+(ownCnt[kd.id]||0)+'마리</span>':'')+
-        (isAdmin()&&S.ranch.eggs.length<maxRanch()?'<button type="button" class="rc-mini" style="margin-top:5px" data-adm-egg="'+kd.id+'">목장에 추가</button>':'')+
+        (isAdmin()?'<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:5px">'+
+          '<button type="button" class="rc-mini" data-adm-dex-tog="'+kd.id+'">'+(has?'미보유로':'보유로')+'</button>'+
+          (S.ranch.eggs.length<maxRanch()?'<button type="button" class="rc-mini" data-adm-egg="'+kd.id+'">추가</button>':'')+'</div>':'')+
       '</div>';
     }).join('');
-    return '<div class="dx-top"><div>도감 수집률 <span>'+got+' / '+total+' ('+pct+'%)</span></div>'+
+    var progHtml=hideProg?'':('<div class="dx-top"><div>도감 수집률 <span>'+got+' / '+total+' ('+pct+'%)</span></div>'+
       '<div style="font-size:11.5px;color:#667085;font-weight:500">일반 '+cntBy.c[0]+'/'+cntBy.c[1]+' · 레어 '+cntBy.r[0]+'/'+cntBy.r[1]+' · 에픽 '+cntBy.e[0]+'/'+cntBy.e[1]+' · 전설 '+cntBy.l[0]+'/'+cntBy.l[1]+'</div></div>'+
-      '<div class="dx-bar"><i style="width:'+pct+'%"></i></div>'+dexExtraHTML(got)+
-      '<div class="dx-grid">'+cards+'</div>';
+      '<div class="dx-bar"><i style="width:'+pct+'%"></i></div>'+dexExtraHTML(got));
+    return admBar+progHtml+'<div class="dx-grid">'+cards+'</div>';
   }
   /* ── v98: 관리자 무제한 기능 (서버 인증된 C.admin 전용 · 일반 회원은 호출 불가) ── */
   function adminUnlockAll(){
@@ -19358,6 +19541,8 @@ html.pm .pet-strike{display:none!important}
       rows.forEach(function(r){
         var c=Math.max(0,Math.min(10000,Math.floor(+r.coins||0)));
         if(c){ coin+=c; S.coins+=c; }
+        var hc=Math.max(0,Math.min(50,Math.floor(+r.hearts||0)));
+        if(hc){ var hhR=hpSync(); hhR.n=Math.min(999,hhR.n+hc); eggs.push('하트 '+hc+'개'); }
         if(r.egg_kind&&EGGS.some(function(k){ return k.id===r.egg_kind; })){
           if(S.ranch.dex.indexOf(r.egg_kind)<0) S.ranch.dex.push(r.egg_kind);
           if(S.ranch.eggs.length<MAX_RANCH){ S.ranch.eggs.push({id:'ew'+Date.now().toString(36).slice(-4)+eggs.length+Math.random().toString(36).slice(2,4),k:r.egg_kind,n:''}); eggs.push(eggKind(r.egg_kind).nm); }
@@ -20368,7 +20553,7 @@ html.pm .pet-strike{display:none!important}
     }
     var draft=DUEL.draftStake||DUEL_STAKE, myChk=duelCanJoin(draft);
     var rules='<div class="du-lb-rules">'+
-      '<span><b>참가 조건</b> 알 2개 이상 보유(대표 알 1개 보호) · <b>강탈 규칙</b> 판당 1회 판정 (일반 22% · 레어 9% · 에픽 2.5% · 전설 0.2%) · <b>재대결</b> 정산 후 양쪽 수락 시 진행</span>'+
+      '<span><b>참가 조건</b> 알 2개 이상 보유(대표 알 1개 보호) · <b>강탈 규칙</b> 승자가 패자 알 1마리 선택, 판당 1회 판정 (일반 45% · 레어 30% · 에픽 10% · 전설 1%) · <b>재대결</b> 정산 후 양쪽 수락 시 진행</span>'+
       '<span>내 전적 <b>'+((S.stat&&S.stat.duelW)||0)+'승 '+((S.stat&&S.stat.duelD)||0)+'무 '+((S.stat&&S.stat.duelL)||0)+'패</b></span></div>';
     var topPanel='';
     if(!logged){
@@ -21066,6 +21251,15 @@ html.pm .pet-strike{display:none!important}
       DUEL.onSync(p);
     } else if(p.act==='verdict'){
       duelOnVerdict(p.outcome);
+    } else if(p.act==='steal_pool'){
+      if(DUEL.role==='host'&&p.uid===DUEL.peerUid) duelSendSpecs(p);
+      duelOnStealPool(p);
+    } else if(p.act==='steal_pick'){
+      if(p.winnerUid===uid||DUEL.state!=='STEAL_WAIT') return;
+      duelResolveSteal(p.eggId||'',p.eggK||'','');
+    } else if(p.act==='steal_skip'){
+      if(DUEL.state!=='STEAL_WAIT') return;
+      duelResolveSteal('','',p.reason||'skip');
     } else if(p.act==='settle'){
       if(DUEL.role==='host'&&p.uid===DUEL.peerUid) duelSendSpecs(p);
       duelApplySettlement(p);
@@ -21081,19 +21275,120 @@ html.pm .pet-strike{display:none!important}
       }
     }
   }
-  /* v141: 강탈은 경기당 1회 판정 — 일반 22%, 레어 9%, 에픽 2.5%, 전설 0.2%(사실상 불가능). 실패가 훨씬 빈번함 */
-  function duelPickStealEgg(winnerHasRoom){
-    if(!winnerHasRoom) return {picked:null,stolen:null,gr:'',reason:'full'};
-    var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; });
-    if(!pool.length) return {picked:null,stolen:null,gr:'',reason:'none'};
-    var pick=pool[Math.floor(Math.random()*pool.length)], gr=eggKind(pick.k).gr;
-    var prob=gr==='l'?0.002:gr==='e'?0.025:gr==='r'?0.09:0.22;
-    var hit=Math.random()<prob;
-    return {picked:pick,stolen:hit?pick:null,gr:gr,reason:hit?'ok':'miss'};
+  /* v143: 강탈은 경기당 1회, 승자가 패자의 알(대표 알 제외) 중 1마리 선택 — 일반 45%, 레어 30%, 에픽 10%, 전설 1% */
+  function duelStealProb(gr){ return gr==='l'?0.01:gr==='e'?0.10:gr==='r'?0.30:0.45; }
+  function duelStealPctTxt(gr){ var p=duelStealProb(gr); return (p*100).toFixed(0)+'%'; }
+  function duelClearStealTimer(){ if(DUEL.resT){ clearInterval(DUEL.resT); DUEL.resT=0; } if(DUEL.waitT){ clearTimeout(DUEL.waitT); DUEL.waitT=0; } }
+  function duelResolveSteal(eggId,eggK,skipReason){
+    if(DUEL.settled||DUEL.stealResolved) return;
+    DUEL.stealResolved=true;
+    duelClearStealTimer();
+    var outcome=DUEL.stealOutcome||(DUEL.role==='host'?'guest':'host');
+    var pkt={act:'settle',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,stealId:'',stealK:'',triedK:'',gr:'',prob:0,reason:skipReason||'miss'};
+    if(!skipReason){
+      var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; });
+      var pick=null;
+      for(var i=0;i<pool.length;i++) if(eggId&&pool[i].id===eggId){ pick=pool[i]; break; }
+      if(!pick&&eggK){ for(var j=0;j<pool.length;j++) if(pool[j].k===eggK){ pick=pool[j]; break; } }
+      if(!pick){ pkt.reason='none'; }
+      else {
+        var gr=eggKind(pick.k).gr, prob=duelStealProb(gr), hit=Math.random()<prob;
+        pkt.triedK=pick.k; pkt.gr=gr; pkt.prob=prob; pkt.reason=hit?'ok':'miss';
+        if(hit){ pkt.stealId=pick.id; pkt.stealK=pick.k; }
+      }
+    }
+    duelSend(Object.assign({},pkt,{to:DUEL.peerUid}));
+    if(DUEL.role==='host') duelSendSpecs(pkt);
+    duelApplySettlement(pkt);
+  }
+  function duelOnStealPool(p){
+    if(DUEL.settled) return;
+    var isSpec=DUEL.state==='SPECTATING';
+    if(!isSpec&&DUEL.state!=='IN_GAME'&&DUEL.state!=='STEAL_PICK') return;
+    duelClearStealTimer();
+    if(DUEL.pingIv){ clearInterval(DUEL.pingIv); DUEL.pingIv=0; }
+    if(DUEL.liveIv){ clearInterval(DUEL.liveIv); DUEL.liveIv=0; }
+    var pool=Array.isArray(p.pool)?p.pool.slice(0,24):[];
+    if(isSpec){
+      if(DUEL.flash) DUEL.flash('알 선택 중…');
+      if(DUEL.showResult){
+        DUEL.showResult({
+          html:'<div class="du-res-top"><strong>강탈할 알 선택 중</strong><span>관전</span></div>'+
+            '<div class="du-res-meta">승자가 패자의 알 중 1마리를 선택하고 있어요. 잠시만 기다려 주세요.</div>'+
+            '<div class="du-res-acts"><button type="button" class="ps-btn" data-dl-leave>관전 나가기</button></div>',
+          bind:function(card){ card.querySelector('[data-dl-leave]').addEventListener('click',function(){ duelQuitSpectate(); }); }
+        });
+      }
+      return;
+    }
+    DUEL.state='STEAL_PICK'; DUEL.resLeft=15; DUEL.stealResolved=false;
+    if(DUEL.flash) DUEL.flash('결투 승리!');
+    if(!DUEL.showResult){
+      var auto=pool[0];
+      if(auto) duelSend({act:'steal_pick',duelId:DUEL.id,to:DUEL.peerUid,eggId:auto.id,eggK:auto.k});
+      else duelSend({act:'steal_skip',duelId:DUEL.id,to:DUEL.peerUid,reason:'none'});
+      return;
+    }
+    var GO={l:0,e:1,r:2,c:3};
+    var sorted=pool.slice().sort(function(a,b){
+      var ga=GO[eggKind(a.k).gr]!=null?GO[eggKind(a.k).gr]:3, gb=GO[eggKind(b.k).gr]!=null?GO[eggKind(b.k).gr]:3;
+      return ga-gb;
+    });
+    var btns=sorted.map(function(e){
+      var kd=eggKind(e.k), pct=duelStealPctTxt(kd.gr), isNew=!hasDex(e.k);
+      return '<button type="button" class="du-steal-btn" data-dl-pick-id="'+esc(e.id)+'" data-dl-pick-k="'+esc(e.k)+'">'+
+        (isNew?'<span class="du-steal-new">미보유</span>':'')+
+        '<span class="ps-pv pet-mini">'+svg('egg',{},e.k)+'</span>'+
+        '<span class="du-steal-nm">'+esc(kd.nm)+'</span>'+
+        '<span class="du-steal-prob">'+GRADES[kd.gr].nm+' '+pct+'</span></button>';
+    }).join('');
+    var picked=false;
+    var sendSkip=function(rs){
+      if(picked||DUEL.settled) return; picked=true; duelClearStealTimer();
+      duelSend({act:'steal_skip',duelId:DUEL.id,to:DUEL.peerUid,reason:rs||'skip'});
+      DUEL.waitT=setTimeout(function(){
+        DUEL.waitT=0;
+        var pk={act:'settle',duelId:DUEL.id,outcome:p.outcome,winnerUid:uid,loserUid:DUEL.peerUid,stealK:'',triedK:'',reason:rs||'skip'};
+        if(DUEL.role==='host') duelSendSpecs(pk);
+        duelApplySettlement(pk);
+      },3000);
+    };
+    DUEL.showResult({
+      html:'<div class="du-res-top"><strong>강탈할 알을 골라 주세요</strong><span data-dl-rt>15초</span></div>'+
+        '<div class="du-res-meta">상대 대표 알을 제외한 보유 알이에요. <b>1마리만</b> 선택해 확률 강탈에 도전해요 (일반 45% · 레어 30% · 에픽 10% · 전설 1%).</div>'+
+        '<div class="du-steal-grid">'+btns+'</div>'+
+        '<div class="du-res-acts"><button type="button" class="ps-btn" data-dl-skip>포기 (코인만 받기)</button></div>',
+      bind:function(card){
+        var allBtns=[].slice.call(card.querySelectorAll('[data-dl-pick-id]'));
+        var skipBtn=card.querySelector('[data-dl-skip]');
+        var lockAll=function(){ allBtns.forEach(function(b){ b.disabled=true; }); if(skipBtn) skipBtn.disabled=true; };
+        allBtns.forEach(function(btn){
+          btn.addEventListener('click',function(){
+            if(picked||DUEL.settled) return;
+            picked=true; lockAll(); duelClearStealTimer();
+            var eid=btn.getAttribute('data-dl-pick-id'), ek=btn.getAttribute('data-dl-pick-k');
+            var m=card.querySelector('.du-res-meta'); if(m) m.textContent=eggKind(ek).nm+' 강탈 판정 중…';
+            duelSend({act:'steal_pick',duelId:DUEL.id,to:DUEL.peerUid,eggId:eid,eggK:ek});
+            DUEL.waitT=setTimeout(function(){
+              DUEL.waitT=0;
+              var pk={act:'settle',duelId:DUEL.id,outcome:p.outcome,winnerUid:uid,loserUid:DUEL.peerUid,stealK:'',triedK:ek,reason:'timeout'};
+              if(DUEL.role==='host') duelSendSpecs(pk);
+              duelApplySettlement(pk);
+            },3500);
+          });
+        });
+        if(skipBtn) skipBtn.addEventListener('click',function(){ lockAll(); sendSkip('skip'); });
+        DUEL.resT=setInterval(function(){
+          DUEL.resLeft--;
+          var rtEl=card.querySelector('[data-dl-rt]'); if(rtEl) rtEl.textContent=DUEL.resLeft+'초';
+          if(DUEL.resLeft<=0){ lockAll(); sendSkip('skip'); }
+        },1000);
+      }
+    });
   }
   function duelOnVerdict(outcome){
     if(DUEL.state!=='IN_GAME'&&DUEL.state!=='SPECTATING') return;
-    if(DUEL.waitT){ clearTimeout(DUEL.waitT); DUEL.waitT=0; }
+    duelClearStealTimer();
     if(DUEL.settled) return;
     if(outcome==='draw'){
       duelApplySettlement({outcome:'draw',winnerUid:'',loserUid:'',stealK:'',triedK:'',reason:'draw'});
@@ -21101,19 +21396,37 @@ html.pm .pet-strike{display:none!important}
     }
     if(DUEL.state==='SPECTATING') return; /* 관전자는 Host의 settle 패킷을 대기 */
     var iWon=(outcome==='host'&&DUEL.role==='host')||(outcome==='guest'&&DUEL.role==='guest');
+    DUEL.stealOutcome=outcome; DUEL.stealResolved=false;
     if(!iWon){
-      var res=duelPickStealEgg(DUEL.peerHasRoom);
-      var pkt={act:'settle',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,stealK:res.stolen?res.stolen.k:'',triedK:res.picked?res.picked.k:'',reason:res.reason};
-      duelSend(Object.assign({},pkt,{to:DUEL.peerUid}));
-      if(DUEL.role==='host') duelSendSpecs(pkt);
-      duelApplySettlement(pkt);
+      if(DUEL.pingIv){ clearInterval(DUEL.pingIv); DUEL.pingIv=0; }
+      if(DUEL.liveIv){ clearInterval(DUEL.liveIv); DUEL.liveIv=0; }
+      if(!DUEL.peerHasRoom){ duelResolveSteal('','','full'); return; }
+      var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; }).slice(0,24).map(function(e){ return {id:e.id,k:e.k}; });
+      if(!pool.length){ duelResolveSteal('','','none'); return; }
+      DUEL.state='STEAL_WAIT'; DUEL.resLeft=15;
+      var sp={act:'steal_pool',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,pool:pool};
+      duelSend(Object.assign({},sp,{to:DUEL.peerUid}));
+      if(DUEL.role==='host') duelSendSpecs(sp);
+      if(DUEL.showResult){
+        DUEL.showResult({
+          html:'<div class="du-res-top"><strong>결투 패배 · 알 선택 대기</strong><span data-dl-rt>15초</span></div>'+
+            '<div class="du-res-meta">승자가 내 알(대표 알 제외) 중 강탈할 알 1마리를 고르고 있어요. 선택이 끝나면 결과를 보여드려요.</div>',
+          bind:function(card){
+            DUEL.resT=setInterval(function(){
+              DUEL.resLeft--;
+              var rtEl=card.querySelector('[data-dl-rt]'); if(rtEl) rtEl.textContent=Math.max(0,DUEL.resLeft)+'초';
+            },1000);
+          }
+        });
+      }
+      DUEL.waitT=setTimeout(function(){ duelResolveSteal('','','skip'); },18000);
     } else {
       DUEL.waitT=setTimeout(function(){
         DUEL.waitT=0;
         var pkt2={act:'settle',duelId:DUEL.id,outcome:outcome,winnerUid:uid,loserUid:DUEL.peerUid,stealK:'',triedK:'',reason:'timeout'};
         if(DUEL.role==='host') duelSendSpecs(pkt2);
         duelApplySettlement(pkt2);
-      },3000);
+      },4000);
     }
   }
   function duelApplySettlement(p){
@@ -21123,9 +21436,10 @@ html.pm .pet-strike{display:none!important}
     if(DUEL.pingIv){ clearInterval(DUEL.pingIv); DUEL.pingIv=0; }
     if(DUEL.liveIv){ clearInterval(DUEL.liveIv); DUEL.liveIv=0; }
     var outcome=p.outcome||(p.winnerUid?(p.winnerUid===DUEL.hostUid?'host':'guest'):'draw');
-    var stealK=p.stealK||'', triedK=p.triedK||'', reason=p.reason||'';
+    var stealK=p.stealK||'', stealId=p.stealId||'', triedK=p.triedK||'', reason=p.reason||'';
     var isSpec=DUEL.state==='SPECTATING';
     DUEL.state='RESULT';
+    var probTxt=triedK?' ('+duelStealPctTxt(eggKind(triedK).gr)+')':'';
     var title='무승부', coinTxt='코인 · 알 변동 없음', stealHtml='';
     if(isSpec){
       if(outcome==='draw'){
@@ -21140,6 +21454,9 @@ html.pm .pet-strike{display:none!important}
           :'<div class="du-res-steal"><span>알 강탈 실패 (상대 알을 지켜냈어요)</span></div>';
       }
       if(DUEL.flash) DUEL.flash(title);
+    if(outcome!=='draw'&&(reason==='ok'||reason==='miss')&&triedK){
+      duelShowStealFx({ok:reason==='ok',iWon:p.winnerUid===uid,isSpec:isSpec,eggK:triedK,probTxt:probTxt});
+    }
       if(DUEL.showResult){
         DUEL.showResult({
           html:'<div class="du-res-top"><strong>'+esc(title)+'</strong><span>관전 결과</span></div>'+
@@ -21175,8 +21492,10 @@ html.pm .pet-strike{display:none!important}
           }
         } else if(reason==='full'){
           stealHtml='<div class="du-res-steal"><span>내 목장이 가득 차 이번 판은 코인만 정산됐어요</span></div>';
+        } else if(reason==='skip'){
+          stealHtml='<div class="du-res-steal"><span>알 강탈을 포기하고 판돈 코인만 받았어요</span></div>';
         } else {
-          stealHtml='<div class="du-res-steal"><span>알 강탈 실패'+(triedK?' ('+esc(eggKind(triedK).nm)+'이(가) 무사히 도망쳤어요)':'')+'</span></div>';
+          stealHtml='<div class="du-res-steal"><span>알 강탈 실패'+(triedK?' ('+esc(eggKind(triedK).nm)+probTxt+'이(가) 무사히 도망쳤어요)':'')+'</span></div>';
         }
       } else {
         var xpL=gainXp('duel',20,120);
@@ -21186,7 +21505,7 @@ html.pm .pet-strike{display:none!important}
         coinTxt='-'+stakeN+'코인'+(xpL?' · +'+xpL+' XP':'');
         if(stealK){
           var idx=-1;
-          for(var i=0;i<S.ranch.eggs.length;i++) if(S.ranch.eggs[i].id!==S.ranch.main&&S.ranch.eggs[i].k===stealK){ idx=i; break; }
+          for(var i=0;i<S.ranch.eggs.length;i++) if(S.ranch.eggs[i].id!==S.ranch.main&&((stealId&&S.ranch.eggs[i].id===stealId)||(!stealId&&S.ranch.eggs[i].k===stealK))){ idx=i; break; }
           if(idx>=0){
             var remId=S.ranch.eggs[idx].id;
             S.ranch.eggs.splice(idx,1);
@@ -21195,13 +21514,18 @@ html.pm .pet-strike{display:none!important}
           }
         } else if(reason==='full'){
           stealHtml='<div class="du-res-steal"><span>상대 목장이 가득 차 알을 빼앗기지 않았어요</span></div>';
+        } else if(reason==='skip'){
+          stealHtml='<div class="du-res-steal"><span>상대가 알 강탈을 포기했어요. 내 알을 모두 지켰어요</span></div>';
         } else {
-          stealHtml='<div class="du-res-steal"><span>방어 성공!'+(triedK?' ('+esc(eggKind(triedK).nm)+'이(가) 무사히 남았어요)':' 내 알을 모두 지켰어요')+'</span></div>';
+          stealHtml='<div class="du-res-steal"><span>방어 성공!'+(triedK?' ('+esc(eggKind(triedK).nm)+probTxt+'이(가) 무사히 남았어요)':' 내 알을 모두 지켰어요')+'</span></div>';
         }
       }
       save(); paint(); paintShop();
     }
     if(DUEL.flash) DUEL.flash(title);
+    if(outcome!=='draw'&&(reason==='ok'||reason==='miss')&&triedK){
+      duelShowStealFx({ok:reason==='ok',iWon:p.winnerUid===uid,isSpec:isSpec,eggK:triedK,probTxt:probTxt});
+    }
     var joinChk=duelCanJoin();
     DUEL.resLeft=15; DUEL.rematchMe=false; DUEL.rematchOp=false;
     if(DUEL.showResult){
@@ -21228,6 +21552,26 @@ html.pm .pet-strike{display:none!important}
         }
       });
     } else { duelReset(); toast(title+' · '+coinTxt); }
+  }
+  function duelShowStealFx(o){
+    var old=document.querySelector('.du-fx-ov'); if(old) old.remove();
+    var kd=eggKind(o.eggK||'cream');
+    var badge=o.ok?(o.isSpec?'강탈 성공':o.iWon?'강탈 성공':'방어 실패'):(o.isSpec?'강탈 실패':o.iWon?'도망 성공!':'방어 성공!');
+    var head=o.ok?(o.isSpec?kd.nm+' 포획!':o.iWon?kd.nm+' 획득!':kd.nm+'을(를) 빼앗겼어요'):(o.isSpec?kd.nm+'이(가) 도망쳤어요!':o.iWon?kd.nm+'이(가) 도망쳤어요!':kd.nm+'을(를) 지켜냈어요!');
+    var sub=o.ok?'새총 포획 성공 · 확률 '+String(o.probTxt||'').replace(/[() ]/g,'')+' 돌파!':'새총이 빗나갔어요 · 확률 '+String(o.probTxt||'').replace(/[() ]/g,'')+' 판정';
+    var slingSvg='<svg class="du-fx-sling" viewBox="0 0 44 58" aria-hidden="true"><path d="M22 54V30M22 30L9 10M22 30L35 10" stroke="#78350F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9 11Q18 22 35 11" stroke="#F26522" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+    var ov=document.createElement('div'); ov.className='du-fx-ov'; ov.setAttribute('data-gen','');
+    ov.innerHTML='<div class="du-fx-card '+(o.ok?'is-ok':'is-miss')+'" role="alertdialog" aria-label="강탈 결과 연출">'+
+      '<span class="du-fx-badge">'+badge+'</span>'+
+      '<div class="du-fx-stage">'+slingSvg+'<i class="du-fx-shot"></i><i class="du-fx-dust"></i><i class="du-fx-net"></i><div class="du-fx-egg pet-mini">'+svg('egg',{},o.eggK||'cream')+'</div></div>'+
+      '<strong>'+esc(head)+'</strong>'+
+      '<p>'+esc(sub)+'</p>'+
+      '<button type="button" class="ps-btn buy" data-fx-x>확인</button></div>';
+    document.body.appendChild(ov);
+    var close=function(){ if(ov&&ov.parentNode) ov.remove(); };
+    ov.addEventListener('click',close);
+    ov.querySelector('[data-fx-x]').addEventListener('click',function(e){ e.stopPropagation(); close(); });
+    setTimeout(close,3400);
   }
   function duelCheckRematchReady(){
     if(DUEL.state!=='RESULT'||!DUEL.ovEl) return;
@@ -21554,6 +21898,9 @@ html.pm .pet-strike{display:none!important}
       if(b.hasAttribute('data-adm-all')){ adminUnlockAll(); return; }
       if(b.hasAttribute('data-adm-eggs')){ adminFillEggs(); return; }
       if((v=b.getAttribute('data-adm-egg'))){ adminAddEgg(v); return; }
+      if(b.hasAttribute('data-adm-dxprog')){ if(!isAdmin()) return; var dcDP=S.ranch.decor||(S.ranch.decor=blankDecor()); dcDP.hideDexProg=dcDP.hideDexProg?0:1; save(); paintShop(); return; }
+      if((v=b.getAttribute('data-adm-dex-tog'))){ if(!isAdmin()) return; if(!S.ranch.admDexHide) S.ranch.admDexHide={}; if(S.ranch.admDexHide[v]) delete S.ranch.admDexHide[v]; else S.ranch.admDexHide[v]=1; paintShop(); return; }
+      if((v=b.getAttribute('data-adm-dex-all'))){ if(!isAdmin()) return; if(v==='lock'){ var m={}; EGGS.forEach(function(k){ m[k.id]=1; }); S.ranch.admDexHide=m; } else { S.ranch.admDexHide={}; } paintShop(); return; }
       if((v=b.getAttribute('data-adm-zone'))){ if(!isAdmin()) return; var dcAZ=S.ranch.decor||(S.ranch.decor=blankDecor()); dcAZ.zone=Math.max(0,Math.min(3,+v||0)); RC.posCache={}; save(); paintShop(); return; }
       /* 미니게임 버튼 */
       if((v=b.getAttribute('data-mg-play'))){
