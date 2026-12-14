@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v152', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v153', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -12735,7 +12735,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
         '<input class="wc-in" name="adm-n2sum" maxlength="160" placeholder="한 줄 요약 (예: 크아 강탈 선택제 · 도감 및 관리자 기능 개편)" value="'+esc(d.sum||'')+'" aria-label="한 줄 요약">'+
         secHTML+
         '<div class="wc-row">'+
-          (d.secs.length<4?'<button type="button" data-wc="adm-n2add">+ 항목 추가</button>':'')+
+          (d.secs.length<10?'<button type="button" data-wc="adm-n2add">+ 항목 추가 ('+d.secs.length+'/10)</button>':'')+
           '<button type="button" data-wc="adm-n2tpl">예시 틀 채우기</button>'+
           '<button type="button" data-wc="adm-n2clear">칸 모두 비우기</button>'+
           '<button type="button" data-wc="adm-n2prev">미리보기</button>'+
@@ -13843,7 +13843,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(a==='adm-pub') return admPublish('');
     if(a==='adm-notice') return admNotice(false);
     if(a==='adm-notice-bump') return admNotice(true);
-    if(a==='adm-n2add'){ var dn=admNoticeEnsure(); if(dn.secs.length<4){ dn.secs.push({h:'',b:''}); render(); } return; }
+    if(a==='adm-n2add'){ var dn=admNoticeEnsure(); if(dn.secs.length<10){ dn.secs.push({h:'',b:''}); render(); } return; }
     if(a==='adm-n2del'){ var dn2=admNoticeEnsure(), di=+b.getAttribute('data-i'); if(dn2.secs.length>1){ dn2.secs.splice(di,1); render(); } return; }
     if(a==='adm-n2clear'){ C.adm.n2={cat:'공지',tag:'',title:'',sum:'',secs:[{h:'',b:''},{h:'',b:''}]}; C.adm.non=false; render(); return; }
     if(a==='adm-n2tpl'){
