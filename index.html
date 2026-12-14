@@ -11723,7 +11723,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v120', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v121', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -21304,10 +21304,14 @@ html.tool:not(.is-mob) .ins>button{
       "#wf-sec .wf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}#wf-sec .wf-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:rgba(10,58,120,.07);font-size:12.5px;font-weight:600;color:#0A3A78}" +
       "#wf-sec .wf-chip .wf-pdf{padding:3px 8px 3px 6px;font-size:11.5px}#wf-sec .wf-up{display:inline-flex;align-items:center;gap:6px;cursor:pointer;position:relative}#wf-sec .wf-up input{position:absolute;width:1px;height:1px;opacity:0}";
     document.head.appendChild(st); })();
+  /* 목록 우선순위: MVP(N계열) → S&P500 → 나스닥 → MVP(U·V·W계열) → 나머지, 같은 묶음 안에서는 원래 순서 */
+  function rank(f){ var n = String(f.name || "").toUpperCase(), isN = /^N/.test(f.code);
+    if (/MVP/.test(n)) return isN ? 0 : 3; if (/S&P\s*500/.test(n)) return 1; if (/나스닥|NASDAQ/.test(n)) return 2; return isN ? 4 : 5; }
+  var QUICK = [["MVP", "MVP"], ["S&P500", "S&P500"], ["나스닥", "나스닥"], ["전체", ""]];
   function listHtml(){
     var qq = q.trim().toLowerCase();
     var list = CAT.funds.filter(function(f){ return !qq || (f.name + " " + f.code + " " + (f.cat || "") + " " + (f.sub || "")).toLowerCase().indexOf(qq) > -1; });
-    list.sort(function(a, b){ return (sel.indexOf(b.code) > -1) - (sel.indexOf(a.code) > -1); });
+    list.sort(function(a, b){ return ((sel.indexOf(b.code) > -1) - (sel.indexOf(a.code) > -1)) || (rank(a) - rank(b)); });
     return list.slice(0, 80).map(function(f){
       var on = sel.indexOf(f.code) > -1;
       return "<div class=\"wf-row" + (on ? " on" : "") + "\"><label class=\"chk\" style=\"margin:0;flex:1;min-width:0\"><input type=\"checkbox\" data-wf-code=\"" + esc(f.code) + "\"" + (on ? " checked" : "") + "><span>" + esc(f.name) + " <small style=\"opacity:.65\">" + esc(f.code) + " · " + esc(f.cat || "") + " · 1년 " + pct(f.r1y) + "</small></span></label>" +
@@ -21332,6 +21336,7 @@ html.tool:not(.is-mob) .ins>button{
     var onLineup = cs && cs.hasAttribute("data-wf-lineup");
     return "<p class=\"note\" style=\"margin:0 0 8px\">보고 있는 장: <b>" + esc(cs ? (cs.getAttribute("data-label") || cs.id) : "-") + "</b> · 새 장은 이 장 바로 뒤에 들어가요.</p>" +
       "<p class=\"note\" style=\"margin:0 0 4px\"><b>1단계 · 펀드 고르기</b> <span id=\"wf-cnt\">(" + sel.length + "/" + MAXREC + " 권장)</span></p>" +
+      "<div class=\"wf-chips\" style=\"margin:0 0 6px\">" + QUICK.map(function(x){ return "<button type=\"button\" class=\"wf-chip\" data-wf-quick=\"" + esc(x[1]) + "\" style=\"border:0;cursor:pointer;padding:4px 12px;" + (q === x[1] ? "background:#0A3A78;color:#fff" : "") + "\">" + esc(x[0]) + "</button>"; }).join("") + "</div>" +
       "<input type=\"text\" data-wf-q placeholder=\"펀드명 · 코드 · 유형 검색 (" + CAT.funds.length + "개)\" value=\"" + esc(q) + "\" style=\"width:100%;margin-bottom:6px\">" +
       "<div id=\"wf-list\" style=\"max-height:240px;overflow:auto;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:4px 8px\">" + listHtml() + "</div>" +
       "<div id=\"wf-chips\">" + chipsHtml() + "</div>" +
@@ -21378,7 +21383,8 @@ html.tool:not(.is-mob) .ins>button{
   }, true);
   document.addEventListener("click", function(e){
     var t = e.target; if (!mine(t)) return;
-    if (t.closest("[data-wf-dlall]")) { e.stopPropagation(); downloadAll(); }
+    if (t.closest("[data-wf-quick]")) { e.stopPropagation(); q = t.closest("[data-wf-quick]").getAttribute("data-wf-quick"); refreshPanel(true); var qi = document.querySelector("#wf-sec [data-wf-q]"); if (qi) qi.focus(); }
+    else if (t.closest("[data-wf-dlall]")) { e.stopPropagation(); downloadAll(); }
     else if (t.hasAttribute("data-wf-all")) { e.stopPropagation(); makeAll(); }
     else if (t.hasAttribute("data-wf-lu")) { e.stopPropagation(); makeLineup(); refreshPanel(true); }
     else if (t.closest("label,input,a")) e.stopPropagation();
