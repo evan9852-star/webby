@@ -5715,7 +5715,7 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
     return s;
   }
   /* 제목 안 **강조** → 오렌지 포인트 (표지 · 간지 h1은 .o, 본문 h2는 .hl) */
-  function mdTitle(s,cls){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<span class="'+cls+'">$1</span>').replace(/\s*(?:\\n|&lt;br&gt;)\s*/g,'<br>'); }
+  function mdTitle(s,cls){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<span class="'+cls+'">$1</span>').replace(/\s*(?:\\n|&lt;br\s*\/?&gt;|&amp;lt;br\s*\/?&amp;gt;)\s*/gi,'<br>'); }
   var CONTACT_HTML='<div class="contact r"><p class="who"><span data-k="branch"></span><b data-k="planner"></b></p><p class="tel" data-k="phone"></p></div>';
   function isNumCell(s){
     return /^[\s+\-₩￦]*[\d,]+(?:\.\d+)?\s*(?:원|만원|억원|%|건|년|세|회|배)?\s*$/.test(String(s||''));
@@ -5843,12 +5843,20 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
         }
         // 마무리 장의 '연락처' 한 줄은 담당자 카드로 바뀌므로 본문에서 뺌
         if(/^연락처\s*[:：]?\s*$/.test(tr)&&/마무리/.test(step+' '+title)){ wantContact=true; i++; continue; }
+        // 표 코드블록: ```표 / ```table (한 줄에 칸1 | 칸2 · 바깥 | 와 |---| 줄은 있어도 없어도 됨, 탭 구분도 가능)
+        var mTblFence=/^```\s*(표|테이블|table|tbl)\s*$/i.test(tr);
         // Markdown table
-        if(tr.charAt(0)==='|' && tr.indexOf('|',1)>0){
+        if(mTblFence || (tr.charAt(0)==='|' && tr.indexOf('|',1)>0)){
           var tlines=[];
-          while(i<blk.length && blk[i].trim().charAt(0)==='|'){ tlines.push(blk[i].trim()); i++; }
-          var rows=tlines.map(function(tl){ return tl.replace(/^\||\|$/g,'').split('|').map(function(c){ return c.trim(); }); });
-          if(rows.length>=2 && rows[1].every(function(c){ return /^:?-{2,}:?$/.test(c); })) rows.splice(1,1);
+          if(mTblFence){
+            i++;
+            while(i<blk.length && !/^```/.test(blk[i].trim())){ if(blk[i].trim()) tlines.push(blk[i].trim()); i++; }
+            i++;
+          } else {
+            while(i<blk.length && blk[i].trim().charAt(0)==='|'){ tlines.push(blk[i].trim()); i++; }
+          }
+          var rows=tlines.map(function(tl){ var tsep=tl.indexOf('|')<0&&tl.indexOf('\t')>-1?'\t':'|'; return (tsep==='|'?tl.replace(/^\||\|$/g,''):tl).split(tsep).map(function(c){ return c.trim(); }); });
+          rows=rows.filter(function(r,k){ return !(k>0 && r.every(function(c){ return /^:?-{2,}:?$/.test(c); })); });
           if(rows.length){
             var head=rows[0], bRows=rows.slice(1);
             var numCols=head.map(function(_,ci){ return bRows.length>0 && bRows.filter(function(r){ return isNumCell(r[ci]); }).length >= Math.ceil(bRows.length*0.6); });
@@ -8932,7 +8940,7 @@ html.pm .ftbl th,html.pm .ftbl td{word-break:keep-all;overflow-wrap:break-word}
     var mdScore=0;
     if(lines.some(function(l){ return /^\s*---+\s*$/.test(l); })) mdScore+=3;
     if(lines.some(function(l){ return /^(?:단계|회차|차시|노트|발표자\s*노트)\s*:/.test(l.trim()); })) mdScore+=3;
-    if(lines.some(function(l){ return /^```\s*(chart|숫자|비교|compare|stat)/i.test(l.trim()); })) mdScore+=4;
+    if(lines.some(function(l){ return /^```\s*(chart|숫자|비교|compare|stat|표|테이블|table|tbl)/i.test(l.trim()); })) mdScore+=4;
     if(lines.filter(function(l){ return /^#{1,2}\s+/.test(l.trim()); }).length>=2) mdScore+=3;
     if(mdScore>=3) return 'md';
     // 표 판별: 비어있지 않은 줄의 60% 이상이 탭 또는 파이프(|) 표
@@ -11709,7 +11717,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v118', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v119', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -19219,14 +19227,14 @@ html.tool:not(.is-mob) .ins>button{
         },
         {
           id: "ap_vul_miyak_2", step: "변종(미약)",
-          note: "변종(미약) 2/3: 5~30년 폭넓은 납기, 고액할인(1억 1%/3억 2%/5억 3%), 장기유지 보너스(85m 15%·121m 9~12%·181m 8%).",
+          note: "변종(미약) 2/3: 5~30년 폭넓은 납기, 고액할인(1억 1%/3억 2%/5억 3%), 장기유지 보너스(85회차 15%·121회차 9~12%·181회차 8%).",
           html: `<section class="slide" id="ap_vul_miyak_2" data-label="미약 납기·보너스">
         <p class="sub r" style="--i:0">미래에셋생명 변액종신보험(무) 미래의 약속 (2/3) · 납기·고액할인·보너스</p>
         <h2 class="r" style="--i:1">5~30년 <span class="hl">폭넓은 납기와 고액할인</span>으로 보장 원가를 낮춥니다</h2>
         <div class="rail c3 r" style="--i:2">
           <div><p class="sub" style="margin-bottom:8px">01 납기 선택 폭</p><p class="item accent">5년납 ~ 30년납</p><p class="cap">미담(7·10·15년납)보다 납입기간 선택 폭이 넓어, 월 보험료 부담을 낮추면서 큰 사망보장을 설계하기 유리합니다.</p></div>
           <div><p class="sub" style="margin-bottom:8px">02 고액계약 할인</p><p class="item">최대 3% 보험료 할인</p><p class="cap">가입금액 1억 이상 1%, 3억 이상 2%, 5억 이상 3% 할인으로 고액 사망보장·상속세 재원 설계 시 비용을 절감합니다.</p></div>
-          <div><p class="sub" style="margin-bottom:8px">03 장기유지 보너스</p><p class="item">85m · 121m · 181m</p><p class="cap">85회차 15%, 121회차 9~12%, 181회차 8% 장기유지 보너스 적립 + 추가납입 수수료 0% 활용이 가능합니다.</p></div>
+          <div><p class="sub" style="margin-bottom:8px">03 장기유지 보너스</p><p class="item" style="word-break:keep-all">85회차 · 121회차 · 181회차</p><p class="cap">85회차 15%, 121회차 9~12%, 181회차 8% 장기유지 보너스 적립 + 추가납입 수수료 0% 활용이 가능합니다.</p></div>
         </div>
         <div class="keyline r" style="--i:3">고액 사망보장이나 20~30년 장기 분산 납입이 필요할 때 <b>미래의 약속</b> 구조가 잘 맞습니다</div>
         <p class="fineprint r" style="--i:4">* 보너스율과 고액할인 적용 조건은 납입기간·가입금액별 약관 및 가입안내서 기준을 따릅니다.</p>
@@ -19275,12 +19283,12 @@ html.tool:not(.is-mob) .ins>button{
         },
         {
           id: "ap_vul_midam_2", step: "변종(미담)",
-          note: "변종(미담) 2/3: 높은 보너스(85m 25%/121m 16.5%/181m 12%), 7년 후 적립형 전환, 투자실적연금전환특약 가능(미약과 차이).",
+          note: "변종(미담) 2/3: 높은 보너스(85회차 25%/121회차 16.5%/181회차 12%), 7년 후 적립형 전환, 투자실적연금전환특약 가능(미약과 차이).",
           html: `<section class="slide" id="ap_vul_midam_2" data-label="미담 보너스·전환">
         <p class="sub r" style="--i:0">미래에셋생명 변액종신보험(무) 미담 (2/3) · 미담만의 핵심 구조 3가지</p>
         <h2 class="r" style="--i:1">미담은 <span class="hl">높은 보너스와 투자실적연금전환</span>이 강점입니다</h2>
         <div class="rail c3 r" style="--i:2">
-          <div><p class="sub" style="margin-bottom:8px">01 장기유지 보너스</p><p class="item accent">85m 25% · 121m 16.5% · 181m 12%</p><p class="cap">미약 대비 높은 보너스율로 적립금을 보강합니다. (추가납입적립액에 가산되며 중도 인출 불가 조건 확인)</p></div>
+          <div><p class="sub" style="margin-bottom:8px">01 장기유지 보너스</p><p class="item accent" style="white-space:nowrap">85회차 25%<br>121회차 16.5%<br>181회차 12%</p><p class="cap">미약 대비 높은 보너스율로 적립금을 보강합니다. (추가납입적립액에 가산되며 중도 인출 불가 조건 확인)</p></div>
           <div><p class="sub" style="margin-bottom:8px">02 7년 후 적립형 전환</p><p class="item">보장→적립 유연 전환</p><p class="cap">가입 후 7년 경과 시 적립형 전환 옵션을 활용해 생애주기 변화에 맞춰 적립 효율을 높일 수 있습니다.</p></div>
           <div><p class="sub" style="margin-bottom:8px">03 투자실적연금전환</p><p class="item accent">미담 가능 · 미약 불가</p><p class="cap">연금 전환 후에도 공시이율이 아닌 <b>변액 펀드 운용(투자실적연금전환특약)</b>을 이어갈 수 있는 것이 결정적 차이입니다.</p></div>
         </div>
