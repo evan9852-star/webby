@@ -11709,7 +11709,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v116', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v117', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20349,18 +20349,18 @@ html.tool:not(.is-mob) .ins>button{
 
     const slideFunds72 = {
       id: "s_funds_72", on: true, step: "MVP펀드",
-      note: "72종 글로벌 펀드 라인업을 4개 카테고리로 보여준 뒤, 개인이 직접 고르고 타이밍을 맞추기 어렵다는 점에서 MVP 일임 운용으로 연결합니다.",
-      html: `<section class="slide" id="s_funds_72" data-label="72종 글로벌 펀드">
-        <p class="sub r" style="--i:0">미래에셋생명 변액 펀드 라인업 · 연 12회 무료 펀드 변경</p>
-        <h2 class="r" style="--i:1">전 세계 핵심 자산에 투자하는 <span class="hl">72종 글로벌 펀드 라인업</span></h2>
+      note: "펀드 이름을 쭉 보여주며 질문합니다: '이 중 무엇을, 언제 사고팔지 직접 정하실 수 있나요?' 72종 × 연 12회 변경 기회를 매번 혼자 판단하기 어렵기 때문에, 전문가가 대신 고르고 리밸런싱하는 일임형 MVP로 연결합니다.",
+      html: `<section class="slide" id="s_funds_72" data-label="72종 펀드 · 선택의 어려움">
+        <p class="sub r" style="--i:0">미래에셋생명 변액 펀드 72종 중 일부 · 펀드 변경 연 12회</p>
+        <h2 class="r" style="--i:1">72종 중 <span class="hl">무엇을, 언제</span> 사고팔지 직접 정하실 수 있나요?</h2>
         <div class="rail c4 r" style="--i:2">
-          <div><p class="sub" style="margin-bottom:9px">01</p><p class="item accent">미국·글로벌 지수</p><p class="cap">S&amp;P 500 · 나스닥 100 · 글로벌 선진국</p></div>
-          <div><p class="sub" style="margin-bottom:9px">02</p><p class="item">미래 성장 테마</p><p class="cap">한국·미국·중국 반도체 · AI · 글로벌 테크·헬스케어</p></div>
-          <div><p class="sub" style="margin-bottom:9px">03</p><p class="item">글로벌 채권·대안</p><p class="cap">미국 국채 · 글로벌 하이일드 · 골드(금)</p></div>
-          <div><p class="sub" style="margin-bottom:9px">04</p><p class="item accent">일임형 자산배분</p><p class="cap">글로벌 MVP · ETF MVP · ETF AI MVP</p></div>
+          <div><p class="item">미국·글로벌 지수</p><p class="cap">미국 S&amp;P 500<br>미국 나스닥 100<br>글로벌 선진국 주식<br>미국 국채<br>글로벌 하이일드 채권<br>골드(금)</p></div>
+          <div><p class="item">반도체·성장 테마</p><p class="cap">[인덱스ETF] 한국반도체<br>[인덱스ETF] 미국반도체<br>[인덱스ETF] 중국반도체<br>AI 테마<br>글로벌 테크<br>글로벌 헬스케어</p></div>
+          <div><p class="item">글로벌 MVP 시리즈</p><p class="cap">글로벌MVP 주식형<br>글로벌MVP 60<br>글로벌MVP 30<br>ETF글로벌MVP 주식형<br>ETF글로벌MVP 60<br>ETF글로벌MVP 30</p></div>
+          <div><p class="item accent">+ 50여 종 더</p><p class="cap">ETF AI MVP (적극·중립)<br>국가·지역별 주식형<br>채권형 · 혼합형<br>…<br>매 분기 시장이 바뀔 때마다<br>무엇을 사고팔지 다시 판단</p></div>
         </div>
-        <div class="keyline r" style="--i:3">72종 펀드를 개인이 직접 고르고 매매 타이밍을 맞추기 어렵기 때문에, <b>전문가가 대신 운용하는 MVP</b>가 해답입니다</div>
-        <p class="fineprint r" style="--i:4">* 변액연금 72종·변액종신 미담 65종 기준. 펀드 변경 연 12회 무료. 실적배당형으로 원금 손실 가능.</p>
+        <div class="keyline r" style="--i:3">고르기도 어렵고, 타이밍은 더 어렵습니다 → <b>전문가가 대신 고르고 리밸런싱하는 일임형 MVP</b>가 해답입니다</div>
+        <p class="fineprint r" style="--i:4">* 변액연금 72종·미담 65종 기준 대표 예시(명칭·구성은 공시 확인) · 펀드 변경 연 12회 무료 · 원금 손실 가능</p>
       </section>`
     };
 
@@ -20371,8 +20371,8 @@ html.tool:not(.is-mob) .ins>button{
         <p class="sub r" style="--i:0">미래에셋생명 변액 운용 체계 · 브랜드 경쟁력</p>
         <h2 class="r" style="--i:1">왜 변액은 미래에셋인가 — <span class="hl">업계 1위 운용 체계와 브랜드 파워</span></h2>
         <div class="rail c3 r" style="--i:2">
-          <div><p class="sub" style="margin-bottom:9px">01 업계 최초 · 시장 1위</p><p class="item accent">신계약 3조 7,977억 원</p><p class="cap">2014년 4월 업계 최초 일임형 글로벌 MVP 도입 · 2025년 변액 신계약 보험료 <b>3조 7,977억 원 업계 1위</b> · 2026년 12월 변액 브랜드평판 1위</p></div>
-          <div><p class="sub" style="margin-bottom:9px">02 전담 변액운용본부 체계</p><p class="item">AI혁신&변액운용본부</p><p class="cap"><b>AI혁신&변액운용본부(위득환 상무 총괄)</b>가 글로벌 시장·수급을 분석해 분기 정기 리밸런싱 + 변동성 확대 시 분기 중 수시 비중 조절</p></div>
+          <div><p class="sub" style="margin-bottom:9px">01 업계 최초 · 시장 1위</p><p class="item accent">신계약 3조 7,977억 원</p><p class="cap">2014년 4월 업계 최초 일임형 글로벌 MVP 도입 · 2025년 변액 신계약 보험료 3조 7,977억 원 업계 1위 · 2026년 12월 변액 브랜드평판 1위</p></div>
+          <div><p class="sub" style="margin-bottom:9px">02 전담 변액운용본부 체계</p><p class="item">AI혁신&변액운용본부</p><p class="cap">위득환 상무 총괄. 글로벌 시장·수급을 분석해 분기 정기 리밸런싱 + 변동성 확대 시 분기 중 수시 비중 조절</p></div>
           <div><p class="sub" style="margin-bottom:9px">03 그룹 글로벌 시너지</p><p class="item">증권 · 자산운용 리서치</p><p class="cap">미래에셋증권·미래에셋자산운용의 글로벌 리서치 네트워크 + AI 알고리즘 결합 (ETF AI MVP 매월 말 25영업일 시장 예측 반영)</p></div>
         </div>
         <p class="fineprint r" style="--i:3">* 출처: 금융권·생명보험협회 공시 및 2026년 언론 보도(시사저널e 2026.04, 한국기업평판연구소 2026.12, 이데일리 2026.10).</p>
@@ -20383,13 +20383,18 @@ html.tool:not(.is-mob) .ins>button{
     const s7 = getBaseSec("s7");
     if (s7) {
       s7.setAttribute("data-label", "MVP 변동성 관리");
-      s7.innerHTML = `<p class="sub r" style="--i:0">개인 직접 투자 vs 글로벌 MVP 일임 · 변동성 장세 대응 비교</p>
+      s7.innerHTML = `<p class="sub r" style="--i:0">같은 시장, 다른 대응 · 개인 직접 투자 vs 글로벌 MVP 일임</p>
         <h2 class="r" style="--i:1">상승장엔 누구나 오르지만, <span class="hl">하락장 변동성 관리</span>가 결과를 가릅니다</h2>
-        <div class="rail c2 r" style="--i:2">
-          <div><p class="item">개인 직접 투자</p><p class="cap">급등 시 <b>추격 매수</b> · 급락 시 <b>공포 매도</b> · 리밸런싱 타이밍 실패가 잦아 장기 복리가 훼손되기 쉽습니다.</p></div>
-          <div><p class="item accent">글로벌 MVP 일임</p><p class="cap">주식·채권·골드 등 <b>글로벌 분산</b> + <b>분기·수시 리밸런싱</b>으로 변동성을 관리하고 낙폭을 완충해 장기 복리 훼손을 최소화합니다.</p></div>
-        </div>
-        <div class="keyline r" style="--i:3">3대 일임 라인업: <b>글로벌 MVP</b>(분기 리밸런싱) · <b>ETF MVP</b>(저비용·수시 대응) · <b>ETF AI MVP</b>(매월 말 AI 시그널)</div>
+        <table class="ftbl t-zebra r" style="--i:2">
+          <thead><tr><th>시장 상황</th><th>개인 직접 투자</th><th>글로벌 MVP 일임</th></tr></thead>
+          <tbody>
+            <tr><td><b>▲ 급등할 때</b></td><td>뒤늦은 <b>추격 매수</b> → 고점에 매입</td><td><b>오른 자산 비중 조절</b> → 과열 구간 분산</td></tr>
+            <tr class="hero"><td><b>▼ 급락할 때</b></td><td><b>공포 매도</b> → 손실 확정</td><td><b>채권·골드 분산</b> → 낙폭 완충</td></tr>
+            <tr><td><b>↔ 국면 전환</b></td><td>리밸런싱 <b>타이밍 놓침</b></td><td><b>분기 정기 + 수시</b> 리밸런싱</td></tr>
+            <tr><td><b>장기 결과</b></td><td>잦은 실수로 <b>복리 훼손</b></td><td><b>장기 복리</b> 훼손 최소화</td></tr>
+          </tbody>
+        </table>
+        <div class="keyline r" style="--i:3">3대 일임 라인업: <b>글로벌 MVP</b> · <b>ETF MVP</b> · <b>ETF AI MVP</b></div>
         <p class="fineprint r" style="--i:4">* 글로벌 분산과 리밸런싱은 변동성 완화를 목적으로 하며, 시장 급락 시 원금 손실을 완전히 방지하거나 수익을 보장하지 않습니다.</p>`;
     }
 
@@ -20450,7 +20455,7 @@ html.tool:not(.is-mob) .ins>button{
     addBase("s6", "", "PART 03 간지: 미래에셋생명 글로벌 MVP 펀드 운용 철학과 2026 Q3 전략·성과.");
     finalSlides.push(slideFunds72);
     finalSlides.push(slideBrandTeam);
-    addBase("s7", "MVP펀드", "변동성 장세 대비: 개인 직접투자(추격매수·공포매도) vs 글로벌 MVP 일임(분산·분기/수시 리밸런싱으로 낙폭 완충). 손실 방지·수익 보장이 아님을 함께 고지.");
+    addBase("s7", "MVP펀드", "급등·급락·국면 전환·장기 결과 4가지 상황별로 개인 직접투자(추격매수·공포매도·타이밍 실패)와 글로벌 MVP 일임(비중 조절·채권/골드 분산·분기+수시 리밸런싱)을 대비합니다. 손실 방지·수익 보장이 아님을 함께 고지.");
     addBase("s8", "MVP펀드", "2026 Q3 MVP 글로벌 분산 및 AI 인프라·방어 자산 전략.");
     addBase("s9", "MVP펀드", "2026.06.30 기준 MVP 대표 펀드 수익률·변동성 및 상품별 의무편입 기준(과거 성과 비보장 고지).");
 
