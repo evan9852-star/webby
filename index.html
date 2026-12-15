@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v157', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v158', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -15678,7 +15678,7 @@ html.pm .pet-strike{display:none!important}
     {id:'tea',nm:'티타임',p:60},{id:'ade',nm:'아이스 아메리카노',p:80},{id:'bung',nm:'붕어빵 나누기',p:100}];
   var BASIC=['cheek','hifive','nap'];
   /* v109: 펫 데이터를 읽을 때(norm) 쓰는 상수는 맨 위에 — 아래에 두면 새로고침 때 gwNorm·hpNorm이 오류를 내 펫 데이터가 초기화됨 */
-  var MG_W={pingpong:2,blockblast:1,crossy:80,stairs:8,apple:100}; var HEART_SHOP_COST=20, PROP_GACHA_COST=50, PROP_GACHA_DUP=20, DUEL_STAKE=20, XMAS_END=Date.parse('2026-12-25T23:59:59+09:00');
+  var MG_W={pingpong:2,blockblast:1,crossy:80,stairs:8,apple:100}; var BOOST={c:[{m:1.5,p:30},{m:1.8,p:50},{m:2,p:70}],x:[{m:1.5,p:40},{m:1.8,p:70},{m:2,p:100}]}, BOOST_MS=600000, BOOST_MAX=6, BOOST_XDAY=3; var HEART_SHOP_COST=20, PROP_GACHA_COST=50, PROP_GACHA_DUP=20, DUEL_STAKE=20, XMAS_END=Date.parse('2026-12-25T23:59:59+09:00');
   var GACHA_HP_P=0.05;
   var HP_MAX=6, HP_MS=300000, HP_WORK={imp:{n:2,day:3,nm:'자료로 덱 만들기'},exp:{n:1,day:2,nm:'덱 내보내기'}};
   var LIM={login:[15,1,'출석'],import_deck:[10,2,'덱 가져오기'],export_deck:[10,2,'덱 내보내기'],save_deck:[5,2,'덱 저장'],social:[5,2,'동료와 놀기']};
@@ -15935,6 +15935,10 @@ html.pm .pet-strike{display:none!important}
   function maxRanch(){ return isAdmin()?EGGS.length:MAX_RANCH; }
   function canPay(c){ return isAdmin()||S.coins>=c; }
   function spend(c){ if(isAdmin()) return true; if(S.coins<c) return false; S.coins-=c; return true; }
+  /* v158: 상점 10분 부스트 — S.boost={c:{m,until},x:{m,until}} */
+  function bsOn(t){ var b=obj(S.boost)&&obj(S.boost[t])?S.boost[t]:null; return b&&+b.until>Date.now()&&[1.5,1.8,2].indexOf(+b.m)>=0?b:null; }
+  function bsMul(t){ var b=bsOn(t); return b?+b.m:1; }
+  function bsClock(t){ var b=bsOn(t); if(!b) return ''; var ms=+b.until-Date.now(), m=Math.floor(ms/6e4), sec=Math.floor(ms%6e4/1e3); return m+':'+(sec<10?'0':'')+sec; }
   function ownItem(id){ return isAdmin()||S.items.owned.indexOf(id)>=0; }
   function ownMotion(id){ var m=motionOf(id); return isAdmin()||(!!m&&m.p===0)||S.motions.owned.indexOf(id)>=0; }
   function hasDex(id){ if(isAdmin()) return !(S.ranch.admDexHide&&S.ranch.admDexHide[id]); return S.ranch.dex.indexOf(id)>=0; }
@@ -16045,7 +16049,7 @@ html.pm .pet-strike{display:none!important}
     var add=cap?Math.min(amt,cap-used):amt;
     if(add<=0) return 0;
     var prevLv=levelInfo(S.xp).lv;
-    row[kind]=used+add; S.xp=(S.xp||0)+add; xwAdd(add);
+    row[kind]=used+add; add=Math.round(add*bsMul('x')); S.xp=(S.xp||0)+add; xwAdd(add);
     var nextLv=levelInfo(S.xp).lv;
     if(nextLv>prevLv){ memo('Lv.'+nextLv+' 달성'+(nextLv===5||nextLv===10||nextLv===15?' · '+ZONES[nextLv===5?1:nextLv===10?2:3].nm+' 열림':''),'lv'); }
     if(nextLv>prevLv) toast('레벨 업! Lv.'+nextLv+(nextLv===5||nextLv===10||nextLv===15?' · 새 목장 공간이 열렸어요!':''));
@@ -16408,9 +16412,9 @@ html.pm .pet-strike{display:none!important}
     if(k==='save_deck'&&o.auto){ var t=Date.now(); if(t-lastAutoSave<180000) return 0; lastAutoSave=t; }
     var d=dayK(), day=S.daily[d]||(S.daily[d]={}), n=day[k]||0;
     if(n>=L[1]) return 0;
-    day[k]=n+1; S.coins+=L[0]; if(k==='save_deck'||k==='export_deck'||k==='import_deck') gainXp('deck',10,30); prune(); save(); paint(); paintShop();
-    if(!o.quiet) say('+'+L[0]+' 코인 · '+L[2],2200);
-    return L[0];
+    var cB=Math.round(L[0]*bsMul('c')); day[k]=n+1; S.coins+=cB; if(k==='save_deck'||k==='export_deck'||k==='import_deck') gainXp('deck',10,30); prune(); save(); paint(); paintShop();
+    if(!o.quiet) say('+'+cB+' 코인 · '+L[2],2200);
+    return cB;
   }
   function social(who,quiet){
     if(!who) return 0; var t=Date.now();
@@ -18220,6 +18224,38 @@ html.pm .pet-strike{display:none!important}
     return '<div class="gc-shop"><span class="ps-pv pet-mini">'+svg('egg',{},kd.id)+'</span><div class="gc-shop-t">'+gradeBadge('l')+'<b>'+esc(kd.nm)+'</b><span class="gc-ltd">기간 한정</span><small>'+esc(kd.desc)+(own?' · 보유 '+own+'마리':'')+'</small><small class="gc-cdl">판매 종료까지 <b class="num" data-gc-cd>'+gcLeft()+'</b> · 1월 1일 0시까지</small></div>'+
       '<button type="button" class="ps-btn buy" data-gc-buy'+(can?'':' disabled title="'+(full?'목장이 가득 찼어요':'코인이 '+(SHOP_EGG.p-S.coins).toLocaleString('ko-KR')+' 모자라요')+'"')+'>'+(isAdmin()?'무료로 받기':SHOP_EGG.p.toLocaleString('ko-KR')+'코인 사기')+'</button></div>';
   }
+  function buyBoost(t,i){
+    var o=BOOST[t]&&BOOST[t][i]; if(!o) return;
+    var cur=bsOn(t), now=Date.now(), d=dayK(), day=S.daily[d]||(S.daily[d]={}), nm=t==='c'?'코인':'경험치';
+    if(cur&&+cur.m>o.m){ toast('더 높은 '+nm+' 부스트가 켜져 있어요'); return; }
+    var same=cur&&+cur.m===o.m, until=(same?+cur.until:now)+BOOST_MS;
+    if(until-now>BOOST_MAX*BOOST_MS){ toast(nm+' 부스트는 최대 '+(BOOST_MAX*10)+'분까지 쌓을 수 있어요'); return; }
+    if(t==='x'&&!isAdmin()&&(day.bx||0)>=BOOST_XDAY){ toast('경험치 부스트는 하루 '+BOOST_XDAY+'번까지 살 수 있어요'); return; }
+    if(!canPay(o.p)){ toast('코인이 부족해요 ('+o.p+'코인 필요)'); return; }
+    if(cur&&!same&&!confirm('지금 켜진 '+cur.m+'배 부스트는 끝나고 '+o.m+'배 10분이 시작돼요. 살까요?')) return;
+    spend(o.p);
+    if(!obj(S.boost)) S.boost={};
+    S.boost[t]={m:o.m,until:until};
+    if(t==='x') day.bx=(day.bx||0)+1;
+    save(); paint(); paintShop(); toast(nm+' '+o.m+'배 부스트 '+(same?'10분 연장':'시작'));
+  }
+  function storeHTML(){
+    var h=hpSync(), d=dayK(), day=S.daily[d]||{}, free=isAdmin();
+    var heart='<div class="st-row"><div class="st-t"><b>하트 1개</b><small>지금 <span class="num">'+h.n+' / '+HP_MAX+'</span></small></div>'+
+      '<button type="button" class="ps-btn buy" data-hp-buy'+(h.n>=HP_MAX||!canPay(HEART_SHOP_COST)?' disabled title="'+(h.n>=HP_MAX?'하트가 가득 찼어요':'코인 부족')+'"':'')+'>'+HEART_SHOP_COST+'코인</button></div>';
+    function grp(t,nm){
+      var cur=bsOn(t), left=t==='x'?Math.max(0,BOOST_XDAY-(day.bx||0)):-1;
+      var stat=cur?'<span class="st-on">'+cur.m+'배 사용 중 · <b class="num" data-bs-left="'+t+'">'+bsClock(t)+'</b> 남음</span>':'';
+      var cards=BOOST[t].map(function(o,i){
+        var lower=cur&&+cur.m>o.m, capd=t==='x'&&!free&&left<=0, dis=lower||capd||!canPay(o.p);
+        var tip=lower?'더 높은 부스트가 켜져 있어요':capd?'오늘은 다 샀어요':!canPay(o.p)?'코인 부족':'';
+        return '<button type="button" class="st-bs'+(cur&&+cur.m===o.m?' cur':'')+'" data-bs-buy="'+t+':'+i+'"'+(dis?' disabled title="'+tip+'"':'')+'><b>'+o.m+'배</b><span>10분</span><em class="num">'+(free?'무료':o.p+'코인')+'</em></button>';
+      }).join('');
+      return '<div class="ps-sec"><h4>'+nm+' 부스트'+(t==='x'&&!free?' <small class="st-cnt">오늘 '+left+'번 남음</small>':'')+'</h4>'+stat+'<div class="st-bss">'+cards+'</div></div>';
+    }
+    return '<div class="st-store"><div class="ps-sec"><h4>하트</h4>'+heart+'</div>'+grp('c','코인')+grp('x','경험치')+(gcShopHTML()?'<div class="ps-sec"><h4>한정 판매</h4>'+gcShopHTML()+'</div>':'')+'</div>';
+  }
+  setInterval(function(){ if(!shop) return; var els=shop.querySelectorAll('[data-bs-left]'); for(var i=0;i<els.length;i++){ var t=els[i].getAttribute('data-bs-left'); if(!bsOn(t)){ paintShop(); return; } els[i].textContent=bsClock(t); } },1000);
   function buyShopEgg(){
     var kd=eggKind(SHOP_EGG.id);
     if(Date.now()>=SHOP_EGG.until){ toast('판매가 끝났어요'); paintShop(); return; }
@@ -18593,12 +18629,13 @@ html.pm .pet-strike{display:none!important}
       day.xmasApple=(day.xmasApple||0)+1;
       if(day.xmasApple===5&&!day.xmasBonus){ day.xmasBonus=1; coinGot+=35; toast('크리스마스 사과게임 5판 달성! +35 보너스 코인'+(giveMedal('xmas_apple_join')?' · 참가 훈장 획득':'')); }
     }
+    var cMul=bsMul('c'); if(coinGot>0&&cMul>1) coinGot=Math.round(coinGot*cMul);
     if(!isAdmin()) S.coins+=coinGot;
     prune(); save(); paint();
     if(score>0&&(RK.cache.total||RK.cache.week)){ if(RK.cache.total) RK.cache.total.at=0; if(RK.cache.week) RK.cache.week.at=0; RK.peekAt=0; setTimeout(function(){ if(uid&&dirty&&!rpcOff){ try{ push(); }catch(_){ } } },300); }
     if(score>0&&uid){ setTimeout(function(){ rkSnapRefresh(gid); },1600); }
     MG.score=score;
-    MG.over={gid:gid,score:score,isBest:isBest,coinGot:coinGot,eggGot:eggGot,eggFull:eggFull,eggCapped:eggCapped}; MG.overAt=Date.now();
+    MG.over={gid:gid,score:score,isBest:isBest,coinGot:coinGot,cMul:cMul,eggGot:eggGot,eggFull:eggFull,eggCapped:eggCapped}; MG.overAt=Date.now();
     mgPaintOverlay();
   }
   /* v99: 캔버스 공용 난형 알 — SVG 알(EGG_PATH)과 같은 곡선·음영 규칙 */
@@ -18776,7 +18813,7 @@ html.pm .pet-strike{display:none!important}
     div.innerHTML='<div class="mg-ov-card">'+
       '<h4>게임 종료 · '+esc(gDef.nm)+'</h4>'+
       '<div class="mg-ov-sc">'+o.score.toLocaleString('ko-KR')+'<small>'+gDef.unit+'</small></div>'+
-      '<div class="mg-ov-tags">'+(o.isBest?'<span class="mg-ov-best">최고 기록</span>':'')+(o.coinGot?'<span>+'+o.coinGot+' 코인</span>':'')+'</div>'+
+      '<div class="mg-ov-tags">'+(o.isBest?'<span class="mg-ov-best">최고 기록</span>':'')+(o.coinGot?'<span>+'+o.coinGot+' 코인'+(o.cMul>1?' ('+o.cMul+'배)':'')+'</span>':'')+'</div>'+
       rew+
       '<div class="mg-ov-acts">'+
         '<button type="button" class="mg-ov-pri" data-mg-retry>다시 하기 <small>'+((isAdmin()||isHpFreeTime())?'무제한':'하트 1')+'</small></button>'+
@@ -18903,7 +18940,15 @@ html.pm .pet-strike{display:none!important}
       for(var c=0;c<COLS;c++) row.push({v:1+Math.floor(Math.random()*9), kd:pickKind(), alive:true});
       grid.push(row);
     }
-    var drag=null;
+    var drag=null, stuck=0;
+    /* v158: 남은 알로 합 10을 만들 수 있는 사각형이 하나라도 있는지 (2차원 누적합) */
+    function hasMove(){
+      var P=[]; for(var r=0;r<=ROWS;r++){ P.push([]); for(var c=0;c<=COLS;c++) P[r].push(r&&c?(grid[r-1][c-1].alive?grid[r-1][c-1].v:0)+P[r-1][c]+P[r][c-1]-P[r-1][c-1]:0); }
+      for(var r0=0;r0<ROWS;r0++) for(var r1=r0+1;r1<=ROWS;r1++) for(var c0=0;c0<COLS;c0++) for(var c1=c0+1;c1<=COLS;c1++){
+        var sm=P[r1][c1]-P[r0][c1]-P[r1][c0]+P[r0][c0]; if(sm===10) return true; if(sm>10) break;
+      }
+      return false;
+    }
     function pt(e){
       var rc=cv.getBoundingClientRect();
       return {x:(e.clientX-rc.left)*(W/Math.max(1,rc.width)), y:(e.clientY-rc.top)*(H/Math.max(1,rc.height))};
@@ -18922,6 +18967,7 @@ html.pm .pet-strike{display:none!important}
     }
     mgOn(cv,'pointerdown',function(e){
       if(!MG.running) return;
+      if(stuck) return;
       var p=pt(e); drag={id:e.pointerId,x0:p.x,y0:p.y,x1:p.x,y1:p.y};
       try{ cv.setPointerCapture(e.pointerId); }catch(_){}
     });
@@ -18939,6 +18985,7 @@ html.pm .pet-strike{display:none!important}
         });
         score+=sel.length;
         mgHudUpdate(score,'남은 '+Math.ceil(timeLeft)+'초');
+        if(!hasMove()) stuck=performance.now();
       }
       drag=null;
     }
@@ -18946,9 +18993,9 @@ html.pm .pet-strike{display:none!important}
     function step(now){
       if(!MG.running) return;
       var dt=Math.min(0.1,(now-lastT)/1000); lastT=now;
-      timeLeft=Math.max(0,timeLeft-dt);
+      if(!stuck) timeLeft=Math.max(0,timeLeft-dt);
       mgHudUpdate(score,'남은 '+Math.ceil(timeLeft)+'초');
-      if(timeLeft<=0){ mgFinish('apple',score); return; }
+      if(timeLeft<=0||(stuck&&now-stuck>2200)){ mgFinish('apple',score); return; }
       ctx.clearRect(0,0,W,H);
       ctx.fillStyle='#F6F1E6'; ctx.fillRect(0,0,W,H);
       ctx.fillStyle='rgba(14,42,71,.035)'; for(var ar=0;ar<ROWS;ar++) for(var ac=(ar%2);ac<COLS;ac+=2){ ctx.beginPath(); ctx.roundRect(PAD_X+ac*CW+1,PAD_Y+ar*CH+1,CW-2,CH-2,6); ctx.fill(); }
@@ -18975,6 +19022,15 @@ html.pm .pet-strike{display:none!important}
         ctx.fillStyle='#23855A'; ctx.font='800 14px Pretendard,sans-serif'; ctx.textAlign='center';
         ctx.fillText('+1',p.x,p.y-(1-p.t)*18); ctx.restore();
       });
+      if(stuck){
+        var bw=Math.min(W-40,360), bh=92, bx=(W-bw)/2, by=(H-bh)/2;
+        ctx.save(); ctx.fillStyle='rgba(14,42,71,.28)'; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff'; ctx.shadowColor='rgba(14,42,71,.25)'; ctx.shadowBlur=18; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,12); ctx.fill(); ctx.shadowBlur=0;
+        ctx.fillStyle='#0E2A47'; ctx.font='800 16px Pretendard,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText('더 이상 결합할 수 있는 알이 없습니다.',W/2,by+38);
+        ctx.fillStyle='#6B625A'; ctx.font='500 13px Pretendard,sans-serif'; ctx.fillText('여기서 게임을 마칠게요',W/2,by+64);
+        ctx.restore();
+      }
       if(drag){
         var rx=Math.min(drag.x0,drag.x1), ry=Math.min(drag.y0,drag.y1), rw=Math.abs(drag.x1-drag.x0), rh=Math.abs(drag.y1-drag.y0);
         ctx.save();
@@ -22335,6 +22391,7 @@ html.pm .pet-strike{display:none!important}
     else if(GG) body=(tab==='games'&&MG.cur?'':seg([['games','게임'],['rank','순위']]))+(tab==='games'?gamesHTML():rankHTML());
     else if(tab==='gacha') body=gachaHTML();
     else if(tab==='pgacha') body=propGachaHTML();
+    else if(tab==='store') body=storeHTML();
     else body=marketHTML();
     var lvI=levelInfo(S.xp);
     var profBtn='<button type="button" class="ps-mode-btn" data-ps-tab="album"'+(tab==='album'?' aria-pressed="true"':'')+' title="레벨·기록·훈장을 한곳에서 봐요">내 프로필</button>';
@@ -22349,6 +22406,7 @@ html.pm .pet-strike{display:none!important}
         '<button type="button" role="tab" data-ps-tab="gacha" aria-selected="'+(tab==='gacha')+'">알 뽑기</button>'+
         '<button type="button" role="tab" data-ps-tab="pgacha" aria-selected="'+(tab==='pgacha')+'">소품 뽑기</button>'+
         '<button type="button" role="tab" data-ps-tab="games" aria-selected="'+GG+'">미니게임</button>'+
+        '<button type="button" role="tab" data-ps-tab="store" aria-selected="'+(tab==='store')+'">상점</button>'+
         '<button type="button" role="tab" data-ps-tab="market" aria-selected="'+(tab==='market')+'">거래소</button>'+
       '</div>'+
       '<div class="ps-list">'+body+'</div>';
@@ -22356,7 +22414,7 @@ html.pm .pet-strike{display:none!important}
   function paintShop(){
     if(!shop) return;
     if(tab==='items'||tab==='motions') tab='owned';
-    if(['ranch','owned','fuse','dex','visit','album','gacha','pgacha','games','rank','market'].indexOf(tab)<0) tab='ranch';
+    if(['ranch','owned','fuse','dex','visit','album','gacha','pgacha','games','rank','store','market'].indexOf(tab)<0) tab='ranch';
     if(tab!=='fuse'&&!FZ.busy){ FZ.pick=[]; FZ.last=null; }
     ranchStop(); rvStop(); mgStop(); if(tab!=='market') mkStop();
     var box=shop.querySelector('.pet-shop'), y=box.scrollTop, f=document.activeElement, fk=f&&f.getAttribute&&(['data-ps-wear','data-ps-buy','data-ps-fe','data-ps-mbuy','data-ps-tab','data-ps-rk','data-gc-draw','data-rc-main','data-rc-out','data-rk-mode','data-rk-gspan','data-dl-sub','data-duel-stake'].filter(function(a){ return f.hasAttribute(a); }).map(function(a){ return '['+a+'="'+f.getAttribute(a)+'"]'; })[0]);
@@ -22421,6 +22479,7 @@ html.pm .pet-strike{display:none!important}
       if(b.hasAttribute('data-gc-buy')){ buyShopEgg(); return; }
       /* v132 신규 핸들러: 하트 구매, 공간 이동, 레이어, 소품 가챠, 도감 보상, 우체통, 결투 */
       if(b.hasAttribute('data-hp-buy')){ buyHeart(); return; }
+      if(b.hasAttribute('data-bs-buy')){ var bv=b.getAttribute('data-bs-buy').split(':'); buyBoost(bv[0],+bv[1]); return; }
       /* v133 핸들러: 구매 전 미리보기, 소품 카테고리, 문방구 캡슐 뽑기, 크아 연습/팝업 검수 */
       if((v=b.getAttribute('data-rc-thprev'))){ RC.prevProp=null; RC.prevMbSkin=''; RC.prevTheme=(RC.prevTheme===v?'':v); paintShop(); return; }
       if((v=b.getAttribute('data-rc-pprev'))){ RC.prevTheme=''; RC.prevMbSkin=''; RC.prevProp=(RC.prevProp&&RC.prevProp.k===v)?null:{k:v,x:0.5,y:0.65}; paintShop(); return; }
@@ -27071,6 +27130,19 @@ html.pm.pm-touch .pm-exit::before{content:'';width:14px;height:14px;background:l
 .mb-acts2 button:hover{border-color:#0E2A47;color:#0E2A47}
 .mb-acts2 button[data-mb-blk]:hover{border-color:#DC2626;color:#DC2626}
 .mb-acts2 button:disabled{opacity:.5;cursor:default}
+</style>
+<style id="wsm-st158">
+.pet-shop .st-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;border:1px solid #E7E2DC;border-radius:10px;background:#fff;max-width:520px;box-sizing:border-box}
+.pet-shop .st-t{display:flex;flex-direction:column;gap:2px;color:#2B2520}.st-t small{color:#6B625A}
+.pet-shop .st-store .gc-shop{margin:0;max-width:520px}
+.st-bss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px}
+.st-bs{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid #E7E2DC;border-radius:10px;background:#fff;color:#2B2520;font:inherit;cursor:pointer;text-align:left}
+.st-bs b{font-size:20px;line-height:1.1}.st-bs span{font-size:12px;color:#6B625A}.st-bs em{font-style:normal;font-weight:700;color:#C2410C;margin-top:4px}
+.st-bs:hover:not(:disabled){border-color:#F26522}
+.st-bs.cur{border-color:#F26522;background:#FFF8F4}
+.st-bs:disabled{opacity:.45;cursor:not-allowed}
+.st-on{display:block;margin:0 0 8px;font-size:13px;color:#C2410C}
+.st-cnt{font-weight:400;color:#6B625A;font-size:12px;margin-left:6px}
 </style>
 </body>
 </html>
