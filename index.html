@@ -12130,7 +12130,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
   var SDK_SRI='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';
-  var VERSION='v181', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v182', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -15772,7 +15772,6 @@ html.pm .pet-strike{display:none!important}
     {id:'tea',nm:'티타임',p:60},{id:'ade',nm:'아이스 아메리카노',p:80},{id:'bung',nm:'붕어빵 나누기',p:100}];
   var BASIC=['cheek','hifive','nap'];
   /* v109: 펫 데이터를 읽을 때(norm) 쓰는 상수는 맨 위에 — 아래에 두면 새로고침 때 gwNorm·hpNorm이 오류를 내 펫 데이터가 초기화됨 */
-  var MG_MAX={pingpong:3000}, PP_RB_HIT=false; /* v181: 한 판 기록 상한 */
   var MG_W={pingpong:2,blockblast:1,crossy:80,stairs:8,apple:130}; var BOOST={c:[{m:1.5,p:30},{m:1.8,p:50},{m:2,p:70}],x:[{m:1.5,p:40},{m:1.8,p:70},{m:2,p:100}]}, BOOST_MS=600000, BOOST_MAX=6, BOOST_XDAY=3; var HEART_SHOP_COST=20, PROP_GACHA_COST=50, PROP_GACHA_DUP=20, DUEL_STAKE=20, XMAS_END=Date.parse('2026-12-25T23:59:59+09:00');
   var GACHA_HP_P=0.05;
   var HP_MAX=6, HP_MS=300000, HP_WORK={imp:{n:2,day:3,nm:'자료로 덱 만들기'},exp:{n:1,day:2,nm:'덱 내보내기'}};
@@ -15783,7 +15782,7 @@ html.pm .pet-strike{display:none!important}
   var SELL_BY={c:15,r:30,e:80,l:200}, PROP_TIERS=[20,60,100], PROP_COST={60:500,100:1500}, GW_PART={n:10,c:20};
   /* v147: 미니게임 목록은 펫 데이터 읽기(norm·gwNorm)보다 먼저 있어야 함 — 아래에 있으면 로드 때 undefined가 되어 펫 데이터가 초기화됨 */
   var MG_LIST=[
-    {id:'pingpong',nm:'핑퐁 벽돌깨기',ico:'',desc:'공을 튕겨 블록을 깨요. 2단계부터 아이템이 떨어져요. 한 판 최대 3,000점.',unit:'점',eggAt:180,rareAt:450,epicAt:900},
+    {id:'pingpong',nm:'핑퐁 벽돌깨기',ico:'',desc:'공을 튕겨 블록을 깨요. 2단계부터 아이템이 떨어져요.',unit:'점',eggAt:180,rareAt:450,epicAt:900},
     {id:'blockblast',nm:'블록 블라스트',ico:'',desc:'8×8 보드에 블록을 놓아 가로·세로 줄을 지워요.',unit:'점',eggAt:150,rareAt:400,epicAt:800},
     {id:'crossy',nm:'길 건너 친구들',ico:'',desc:'차와 강을 피해 앞으로 건너요.',unit:'칸',eggAt:15,rareAt:35,epicAt:60},
     {id:'stairs',nm:'무한의 계단',ico:'',desc:'오르기와 방향 바꾸기로 계단을 올라요.',unit:'계단',eggAt:25,rareAt:60,epicAt:100},
@@ -16130,7 +16129,6 @@ html.pm .pet-strike{display:none!important}
     o.hp=hpNorm(o.hp);
     o.gw=gwNorm(o.gw);
     /* v181: 재운 요청 — 12/14 주 핑퐁 주간 기록 되돌림(점수 오류). 역대 최고 기록은 그대로, 주간 기록만 0. 한 번만 */
-    if(!o.ppRb1214){ o.ppRb1214=1; if(o.gw.wk==='2026-12-14'){ if(o.gw.s.pingpong) PP_RB_HIT=true; delete o.gw.s.pingpong; if(!obj(o.pbAt)) o.pbAt={}; if(typeof o.pbAt.pingpong==='string'&&o.pbAt.pingpong>='2026-12-14') o.pbAt.pingpong='2026-12-13'; } }
     if(!Array.isArray(o.dexSets)) o.dexSets=[];
     if(!Array.isArray(o.dexMs)) o.dexMs=[];
     if(!Array.isArray(o.mail)) o.mail=[];
@@ -16146,6 +16144,7 @@ html.pm .pet-strike{display:none!important}
     /* v147: MG_LIST는 아래쪽에 선언돼 있어 처음 읽을 때(로드 시점)는 아직 없음 → 그때 norm이 멈춰 펫 데이터가 초기화되던 문제 */
     (typeof MG_LIST!=='undefined'&&MG_LIST?MG_LIST:[]).forEach(function(x){
       var gid=x.id, best=(o.games&&o.games[gid])||0;
+      if(gid==='pingpong'&&o.ppRb1214&&o.gw.wk==='2026-12-14') return;   /* v182: 서버에서 되돌린 12/14 주 핑퐁은 역대 최고로 다시 채우지 않음 */
       if(best>0&&typeof o.pbAt[gid]==='string'&&o.pbAt[gid]>=o.gw.wk&&best>(o.gw.s[gid]||0)) o.gw.s[gid]=best;
     });
     o.memo=Array.isArray(o.memo)?o.memo.filter(function(m){ return obj(m)&&typeof m.t==='string'; }).slice(-80).map(function(m){ return {d:String(m.d||'').slice(0,10),t:m.t.slice(0,80),k:String(m.k||'').slice(0,10)}; }):[];
@@ -18816,7 +18815,6 @@ html.pm .pet-strike{display:none!important}
     MG.running=false;
     if(MG.raf){ cancelAnimationFrame(MG.raf); MG.raf=0; }
     score=Math.max(0,Math.floor(score||0));
-    if(MG_MAX[gid]&&score>MG_MAX[gid]) score=MG_MAX[gid];
     var gDef=mgDef(gid); if(!gDef) return;
     var prev=S.games[gid]||0, isBest=score>prev;
     if(isBest){ S.games[gid]=score; if(!obj(S.pbAt)) S.pbAt={}; S.pbAt[gid]=dayK(); if(prev>0) memo(gDef.nm+' 신기록 '+score.toLocaleString('ko-KR')+gDef.unit,'pb'); }
@@ -23142,7 +23140,6 @@ html.pm .pet-strike{display:none!important}
   var booted=false;
   function ready(){
     loadedFor=uid;
-    if(PP_RB_HIT){ PP_RB_HIT=false; save(); }
     if(newDay()){ save(); setTimeout(function(){ gain(DAY,'오늘 출석'); },1500); }
     setTimeout(function(){ earn('login'); },booted?400:3600);
     setTimeout(function(){ try{ gwPay(); }catch(_){} },booted?900:4200);
@@ -23168,6 +23165,8 @@ html.pm .pet-strike{display:none!important}
       var svRaw=obj(d)?JSON.parse(JSON.stringify(d)):null;
       var sv=svRaw?norm(svRaw):null;
       var needSyncPing=!!(sv&&svRaw&&sv.gw&&sv.gw.s&&sv.gw.s.pingpong>0&&!(svRaw.gw&&svRaw.gw.s&&svRaw.gw.s.pingpong>0));
+      /* v182: 운영자가 서버에서 12/14 주 핑퐁 주간 기록을 되돌렸으면(ppRb1214) 이 기기에 남은 옛 기록이 서버를 다시 덮지 않게 맞춤. 앱이 스스로 지우지는 않음 */
+      if(sv&&sv.ppRb1214&&!S.ppRb1214){ S.ppRb1214=1; if(S.gw&&S.gw.wk==='2026-12-14'&&S.gw.s){ S.gw.s.pingpong=(sv.gw&&sv.gw.wk===S.gw.wk&&sv.gw.s&&sv.gw.s.pingpong)||0; if(!S.gw.s.pingpong) delete S.gw.s.pingpong; } }
       if(sv&&(sv.at||0)>=(S.at||0)){ adopt(sv); writeLocal(); if(needSyncPing) save(); }
       else save();
       ready();
