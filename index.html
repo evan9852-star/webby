@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v166', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v167', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -18924,7 +18924,7 @@ html.pm .pet-strike{display:none!important}
         '<span data-mg-ex class="mg-ex">최고 '+(S.games[gDef.id]||0)+'</span>'+
         (MG.cur==='blockblast'&&!MG.over?'<button type="button" class="rc-mini" data-mg-new>새 게임</button>':'')+
       '</div>'+
-      '<div class="mg-stage g-'+MG.cur+'"><canvas id="wsm-mg-cv" width="420" height="'+(MG.cur==='blockblast'||MG.cur==='bowling'?440:360)+'"></canvas></div>'+
+      '<div class="mg-stage g-'+MG.cur+'"><canvas id="wsm-mg-cv" width="'+(MG.cur==='apple'?720:420)+'" height="'+(MG.cur==='blockblast'||MG.cur==='bowling'?440:360)+'"></canvas></div>'+
       ctrls+
     '</div>';
   }
@@ -18932,7 +18932,7 @@ html.pm .pet-strike{display:none!important}
     mgStop();
     if(!MG.cur||!shop) return;
     var cv=shop.querySelector('#wsm-mg-cv'); if(!cv) return;
-    cv._lw=420; cv._lh=(MG.cur==='blockblast'||MG.cur==='bowling')?440:360;
+    cv._lw=MG.cur==='apple'?720:420; cv._lh=(MG.cur==='blockblast'||MG.cur==='bowling')?440:360; /* v167: 사과게임 18×9 판은 가로로 넓게 */
     cv.style.aspectRatio=cv._lw+' / '+cv._lh;
     mgFit(cv);
     var ctx=cv.getContext('2d');
@@ -18949,7 +18949,7 @@ html.pm .pet-strike{display:none!important}
   }
   /* 6. 사과게임 (v132 신규 — 소유 알 + 뽑기 가능 알, 전설 제외, 드래그 합 10) */
   function mgRunApple(cv,ctx,kd){
-    var W=cv._lw, H=cv._lh, COLS=12, ROWS=8, PAD_X=12, PAD_Y=10;
+    var W=cv._lw, H=cv._lh, COLS=18, ROWS=9, PAD_X=12, PAD_Y=10;
     var CW=(W-PAD_X*2)/COLS, CH=(H-PAD_Y*2)/ROWS;
     var pool=EGGS.filter(function(e){ return e.gr!=='l'; });
     var ownIds=S.ranch.eggs.map(function(e){ return e.k; }).filter(function(k){ return eggKind(k).gr!=='l'; });
@@ -27186,6 +27186,8 @@ html.pm.pm-touch .pm-exit::before{content:'';width:14px;height:14px;background:l
 .mg-stage{background:linear-gradient(#143760,#0A1C31);box-shadow:0 10px 28px rgba(14,42,71,.16)}
 .mg-stage.g-crossy{background:#B3D5A3}
 .mg-stage.g-apple{background:#F6F1E6}
+.mg-stage.g-apple,.pet-shop.ps-play .mg-stage.g-apple{max-width:min(100%,780px)}
+.pet-shop.ps-play .mg-stage.g-apple canvas{max-width:min(100%,780px)}
 .mg-ov,.mg-ov.mg-ov{background:rgba(10,28,49,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:16px}
 .mg-ov-card{width:min(320px,100%);background:#fff;color:#0E2A47;border-radius:16px;padding:18px 20px 14px;box-shadow:0 18px 40px rgba(10,28,49,.35);display:flex;flex-direction:column;align-items:center;gap:8px}
 .mg-ov-card h4,.mg-ov .mg-ov-card h4{margin:0;font-size:12.5px;font-weight:700;color:#5B6B7F}
