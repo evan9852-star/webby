@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v161', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v162', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -26825,6 +26825,44 @@ html.tool:not(.is-mob) .ins>button{
     if (out.length > max) out = out.slice(0, max - 1).replace(/\s\S*$/, "") + "…";
     return out;
   }
+  /* v162: 운용경과·계획 — 말줄임(…) 대신 문장 단위 요약. 긴 문장은 절(…했고/…했지만)에서 끊어 '…했습니다.'로 맺음 */
+  function sumText(arr, max){
+    var all = (arr || []).join(" ").replace(/\s+/g, " ").trim(); if (!all) return "";
+    var sents = all.match(/[^.!?]+(?:[.!?]+|$)/g) || [all], out = "";
+    function close(c){
+      c = c.trim().replace(/[,·]\s*$/, "");
+      var m = c.match(/^(.*?)(했고|했으며|했지만|하였고|하였으며|하였지만|했는데)$/); if (m) return m[1] + "했습니다.";
+      m = c.match(/^(.*?)(됐고|됐으며|됐지만|되었고|되었으며|되었지만)$/); if (m) return m[1] + "되었습니다.";
+      m = c.match(/^(.*?)(였고|였으며|였지만|이었고|이었으며|이었지만)$/); if (m) return m[1] + (m[2].charAt(0) === "이" ? "이었습니다." : "였습니다.");
+      m = c.match(/^(.*?)(하고|하며|하지만)$/); if (m) return m[1] + "합니다.";
+      return "";
+    }
+    for (var i = 0; i < sents.length; i++) {
+      var sn = sents[i].trim(); if (!sn) continue;
+      if ((out ? out.length + 1 : 0) + sn.length <= max) { out = out ? out + " " + sn : sn; continue; }
+      /* 문장이 길면 절 단위로 앞에서부터 담기 */
+      var parts = sn.split(/(?<=(?:했고|했으며|했지만|하였고|하였으며|하였지만|했는데|됐고|됐으며|됐지만|되었고|되었으며|되었지만|였고|였으며|였지만|하고|하며|하지만),?\s)/), acc = "", best = "";
+      for (var j = 0; j < parts.length; j++) {
+        acc += parts[j]; var cl = close(acc);
+        if (cl && (out ? out.length + 1 : 0) + cl.length <= max) best = cl; else if (cl) break;
+      }
+      if (best) out = out ? out + " " + best : best;
+      break;
+    }
+    if (!out) { var c0 = sents[0].trim(); out = c0.length <= max ? c0 : c0.slice(0, max).replace(/[,\s][^,\s]*$/, "") + " 등"; }
+    return out;
+  }
+  /* v162: 장에 넣은 뒤 칸을 넘치면 더 짧게 다시 요약 (끝까지 넘치면 칸을 글에 맞춰 키움) */
+  function fitMemo(el){
+    if (!el || !el.querySelectorAll) return;
+    [].forEach.call(el.querySelectorAll(".fund-memo-card"), function(card){
+      var tp = card.querySelector("[data-sum-src]"); if (!tp) return;
+      var src = tp.getAttribute("data-sum-src");
+      for (var mx = 115; card.scrollHeight > card.clientHeight + 1 && mx >= 40; mx -= 8) tp.textContent = sumText([src], mx);
+      if (card.scrollHeight > card.clientHeight + 1) { card.style.flex = "0 0 auto"; card.style.overflow = "visible"; }
+    });
+    if (window.WSM.commitChange) window.WSM.commitChange();
+  }
   function reportHtml(code, p){
     var f = BYCODE[code] || {}, name = shortName((p.shared ? f.name : p.name) || f.name || code);
     var want = ["3개월", "1년", "3년"], alt = ["1개월", "6개월", "연초후", "2년", "5년"], used = {};
@@ -26840,7 +26878,7 @@ html.tool:not(.is-mob) .ins>button{
         "<b class=\"h-pct\" style=\"font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy,#0A3A78)\">" + t.v.toFixed(1) + "%</b></div>" +
         "<i class=\"h-bar\" style=\"display:block;height:9px;margin-top:5px;border-radius:999px;background:var(--n100,#EEF1F5)\"><i style=\"display:block;height:9px;border-radius:999px;background:" + (i === 0 ? "var(--orange,#F58220)" : "var(--navy,#0A3A78)") + ";width:" + Math.max(3, t.v / max * 100).toFixed(1) + "%\"></i></i></div>";
     }).join("");
-    var note = function(lab, arr){ var t = trimText(arr || [], 210); return t ? "<div class=\"fund-memo-card\" style=\"padding:12px 14px;background:#F8FAFC;border:1px solid var(--n200,#E3E7EE);border-radius:10px\"><p style=\"font-size:13px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 6px\">" + lab + "</p><p style=\"font-size:13px;line-height:1.5;color:var(--n600,#4A5568);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden\">" + esc(t) + "</p></div>" : ""; };
+    var note = function(lab, arr){ var t = sumText(arr || [], 130); return t ? "<div class=\"fund-memo-card\" style=\"flex:1 1 0;min-height:0;overflow:hidden;padding:14px 16px;background:#F8FAFC;border:1px solid var(--n200,#E3E7EE);border-radius:10px\"><p style=\"font-size:15px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 8px\">" + lab + "</p><p style=\"font-size:15.5px;line-height:1.6;color:var(--n800,#1c2533);margin:0;word-break:keep-all\" data-sum-src=\"" + esc((arr || []).join(" ")) + "\">" + esc(t) + "</p></div>" : ""; };
     var hedge = p.fx != null ? "외화 " + p.fx.toFixed(0) + "% 중 " + (p.hedge ? p.hedge.toFixed(1) + "%" : "없음") : (p.hedge != null ? (p.hedge ? p.hedge.toFixed(1) + "%" : "없음") : "-");
     var facts = [
       ["환헤지", hedge],
@@ -26858,7 +26896,7 @@ html.tool:not(.is-mob) .ins>button{
           "<p style=\"font-size:12.5px;color:var(--n500,#6B7585);margin:-6px 0 0\">기간수익률 · " + esc(p.retDate || "-") + " 기준" + (short && p.since ? " · 설정 " + esc(p.since) + "부터 운용, 일부 기간 수익률은 아직 없어요" : "") + "</p>" +
           (bars ? "<div class=\"fund-holdings\" style=\"" + CARD + ";padding:14px 22px 6px\"><p style=\"font-size:15px;font-weight:800;color:var(--navy,#0A3A78);margin:0 0 10px\">" + (top.length > 1 ? "보유 종목 TOP" + top.length : "주요 보유 종목") + " <small style=\"font-weight:500;color:var(--n500,#6B7585)\">비중</small></p>" + bars + "</div>" : "") +
         "</div>" +
-        "<div class=\"fund-memo-col\" style=\"display:flex;flex-direction:column;gap:10px\">" + (p.past.length || p.plan.length ? note("운용경과", p.past) + note("향후 운용계획", p.plan) : note("투자포인트", p.point) + "<p style=\"font-size:13px;color:var(--n500,#6B7585);margin:0\">이번 보고서에는 운용경과·향후계획 서술이 없어요.</p>") + "</div>" +
+        "<div class=\"fund-memo-col\" style=\"display:flex;flex-direction:column;gap:10px;align-self:stretch\">" + (p.past.length || p.plan.length ? note("운용경과", p.past) + note("향후 운용계획", p.plan) : note("투자포인트", p.point) + "<p style=\"font-size:13px;color:var(--n500,#6B7585);margin:0\">이번 보고서에는 운용경과·향후계획 서술이 없어요.</p>") + "</div>" +
       "</div>" +
       "<div class=\"r fund-meta-strip\" style=\"--i:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:12px;border-top:2px solid var(--navy,#0A3A78);padding-top:10px\">" +
         facts.map(function(x, i){ return "<div style=\"padding:0 14px;" + (i ? "border-left:1px solid var(--n200,#E3E7EE)" : "padding-left:0") + "\"><p style=\"" + LAB + ";margin:0 0 3px\">" + x[0] + "</p><p style=\"font-size:16px;font-weight:800;color:var(--n800,#1c2533);margin:0;white-space:nowrap\">" + x[1] + "</p></div>"; }).join("") + "</div>" +
@@ -26903,6 +26941,7 @@ html.tool:not(.is-mob) .ins>button{
     var ex = findSlide("data-wf-report", code);
     try{ if(window.WSM_PET&&window.WSM_PET.work) window.WSM_PET.work('report', code); }catch(_){}
     var el = place(reportHtml(code, p), "운용보고서 · " + shortName(p.name || (BYCODE[code] || {}).name || code), afterId, ex);
+    fitMemo(el);
     return { el: el, p: p };
   }
   function makeAll(){
