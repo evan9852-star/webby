@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v155', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v156', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -18489,6 +18489,13 @@ html.pm .pet-strike{display:none!important}
     }
     if(!shop||e.key==='Escape'||e.key==='Tab') return;
     e.stopPropagation();
+    /* v156: 우체통 편지 칸에서 Enter = 편지 넣기 (Shift+Enter 줄바꿈, 한글 입력 조합 중엔 무시) */
+    if(e.type==='keydown'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&e.target&&e.target.id==='wsm-mb-txt'){
+      e.preventDefault();
+      var pn=e.target.closest('.mb-panel'), sb=pn&&pn.querySelector('[data-mb-send]');
+      if(sb&&!sb.disabled) sb.click();
+      return;
+    }
     var t=e.target, field=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
     if(e.type==='keydown'&&SHOP_NAV.test(e.key)&&e.key!=='Enter'&&!field&&tab==='games'&&MG.cur) e.preventDefault();
     /* v109: 게임이 끝난 화면에서 스페이스바 = 다시 하기 (끝난 직전 누르던 키는 0.5초 무시) */
@@ -20870,7 +20877,7 @@ html.pm .pet-strike{display:none!important}
     var d=S.daily[dayK()]||{}, sentHeart=!!(d['mh_'+targetKey]), sentCoin=d.mailCoin||0;
     var form=isMe?'':
       '<div class="mb-form">'+
-        '<textarea id="wsm-mb-txt" maxlength="300" placeholder="'+esc(targetName)+'님에게 편지를 남겨 보세요 (최대 300자, 하루 3번까지 +5코인 · 하트 1개 · 15 XP)"></textarea>'+
+        '<textarea id="wsm-mb-txt" maxlength="300" placeholder="'+esc(targetName)+'님에게 편지를 남겨 보세요 (Enter로 보내기 · Shift+Enter 줄바꿈)"></textarea>'+
         '<div class="mb-form-row">'+
           '<label class="mb-sec"><input type="checkbox" id="wsm-mb-sec" checked>'+mbIco('',MBI.lock)+'주인만 보기(비밀 편지)</label>'+
           '<div class="mb-acts">'+
