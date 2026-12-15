@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v154', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v155', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20802,6 +20802,18 @@ html.pm .pet-strike{display:none!important}
       if(shop&&(tab==='ranch')) paintShop();
     },function(e){ MB.busy=false; if(missing(e)) MB.err='missing'; });
   }
+  var MB_ERR={limit:'오늘 보낼 수 있는 편지 수를 넘었어요. 내일 다시 보내 주세요.',cooldown:'너무 빨라요. 잠시 뒤에 다시 보내 주세요.',dup:'같은 내용의 편지를 이미 보냈어요.',spam:'같은 글자나 말이 너무 많이 반복돼요.',link:'주소·전화번호·이메일은 편지에 쓸 수 없어요.',badword:'쓸 수 없는 말이 들어 있어요.',blocked:'이 목장에는 편지를 보낼 수 없어요.',muted:'신고가 여러 번 들어와 잠시 편지를 보낼 수 없어요.',new_account:'가입한 지 하루가 지나야 편지를 보낼 수 있어요.',same_owner:'같은 목장에 하루에 보낼 수 있는 편지 수를 넘었어요.',too_long:'편지는 1~300자로 써 주세요.',self:'내 목장에는 편지를 보낼 수 없어요.',not_found:'목장을 찾지 못했어요.',forbidden:'로그인한 활성 회원만 편지를 보낼 수 있어요.'};
+  function mbErrMsg(r){ var m=MB_ERR[r&&r.error]; if(r&&r.error==='cooldown'&&+r.wait>0) return '잠시 뒤에 다시 보내 주세요 ('+Math.ceil(+r.wait)+'초 뒤).'; return m||'편지를 보내지 못했어요.'; }
+  function mbPreCheck(txt,rid){
+    var t=String(txt||'');
+    if(t.replace(/\s/g,'').length<2) return '편지는 두 글자 이상 써 주세요.';
+    var d=S.daily[dayK()]||{};
+    if(d.mbt&&Date.now()-d.mbt<30000) return '너무 빨라요. 30초 뒤에 다시 보내 주세요.';
+    if(d.mbl&&d.mbl===t) return MB_ERR.dup;
+    if(/(.)\1{7,}/.test(t.replace(/\s/g,''))) return MB_ERR.spam;
+    if(/https?:\/\/|www\.|[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}|\b0\d{1,2}[-. ]?\d{3,4}[-. ]?\d{4}\b/i.test(t)) return MB_ERR.link;
+    return '';
+  }
   function mbLoadPub(rid){
     var n=mbNet(); if(!n||!rid||MB.err==='missing') return;
     n.rpc('mail_public',{p_rid:rid}).then(function(d){
@@ -20811,11 +20823,11 @@ html.pm .pet-strike{display:none!important}
   }
   function mailListFor(targetKey){
     if(targetKey==='me'){
-      if(MB.inbox) return MB.inbox.filter(function(m){ return m.kind==='note'; }).map(function(m){ return {from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,at:String(m.created_at||'').slice(0,10)}; });
+      if(MB.inbox) return MB.inbox.filter(function(m){ return m.kind==='note'; }).map(function(m){ return {id:m.id,from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,at:String(m.created_at||'').slice(0,10)}; });
       return (Array.isArray(S.mail)?S.mail:[]).filter(function(m){ return m.to==='me'; });
     }
     var pb=MB.pub[targetKey];
-    if(pb) return pb.items.map(function(m){ return {from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,mine:!!m.mine,at:String(m.created_at||'').slice(0,10)}; });
+    if(pb) return pb.items.map(function(m){ return {id:m.id,from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,mine:!!m.mine,at:String(m.created_at||'').slice(0,10)}; });
     return (Array.isArray(S.mail)?S.mail:[]).filter(function(m){ return m.to===targetKey; }).map(function(m){ return Object.assign({mine:true},m); });
   }
   function mailCount(targetKey){
@@ -20840,7 +20852,7 @@ html.pm .pet-strike{display:none!important}
       return '<article class="mb-card" style="--mbt:'+tints[i%tints.length]+';--mbr:'+((i%3)-1)*.6+'deg">'+
         '<span class="mb-stamp" aria-hidden="true"></span>'+
         '<header><b>'+esc(m.from)+'</b><span class="mb-badge'+(m.secret?' sec':'')+'">'+mbIco('',m.secret?MBI.lock:MBI.open)+(m.secret?'비밀':'공개')+'</span></header>'+
-        '<p>'+esc(m.txt)+'</p><footer>'+esc(m.at||'')+'</footer></article>';
+        '<p>'+esc(m.txt)+'</p><footer>'+(typeof m.id==='number'?'<span class="mb-acts2">'+(isMe?'<button type="button" data-mb-del="'+m.id+'">삭제</button><button type="button" data-mb-blk="'+m.id+'" data-mb-who="'+esc(m.from)+'">차단</button>':(m.mine?'':'<button type="button" data-mb-rep="'+m.id+'">신고</button>'))+'</span>':'')+'<span>'+esc(m.at||'')+'</span></footer></article>';
     }).join('')+'</div>';
   }
   function mbSkinRowHTML(){
@@ -22487,25 +22499,57 @@ html.pm .pet-strike{display:none!important}
         var nC=mbNet(); if(nC&&MB.err!=='missing') nC.rpc('mail_send',{p_rid:v,p_kind:'coin',p_txt:'',p_secret:true}).then(function(r){ r=Array.isArray(r)?r[0]:r; if(r&&r.error){ dC.mailCoin=Math.max(0,(dC.mailCoin||0)-10); save(); paint(); paintShop(); toast(r.error==='limit'?'오늘 코인 선물 한도를 넘었어요.':'코인을 선물하지 못했어요.'); } },function(e){ if(missing(e)) MB.err='missing'; });
         gainXp('mail',10,30); save(); paint(); paintShop(); toast(nmC+'님에게 10코인을 선물했어요 (내 코인은 줄지 않아요)'); return;
       }
+      if((v=b.getAttribute('data-mb-del'))){
+        var nD=mbNet(); if(!nD) return;
+        nD.rpc('mail_hide',{p_id:+v}).then(function(){ if(MB.inbox) MB.inbox=MB.inbox.filter(function(m){ return String(m.id)!==v; }); toast('편지를 지웠어요.'); paintShop(); },function(){ toast('지우지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        return;
+      }
+      if((v=b.getAttribute('data-mb-blk'))){
+        var nmB=b.getAttribute('data-mb-who')||'이 회원';
+        if(!confirm(nmB+'님을 차단할까요?\n이 회원이 보낸 편지가 모두 사라지고 앞으로 내 목장에 편지·선물을 보낼 수 없어요.')) return;
+        var nB=mbNet(); if(!nB) return;
+        nB.rpc('mail_block',{p_id:+v}).then(function(){ MB.inbox=null; MB.inboxAt=0; mbLoadInbox&&mbLoadInbox(true); toast(nmB+'님을 차단했어요.'); },function(){ toast('차단하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        return;
+      }
+      if((v=b.getAttribute('data-mb-rep'))){
+        if(!confirm('이 편지를 신고할까요? 신고가 모이면 자동으로 가려져요.')) return;
+        var nR=mbNet(); if(!nR) return;
+        nR.rpc('mail_report',{p_id:+v}).then(function(){ toast('신고했어요. 확인해서 가릴게요.'); b.disabled=true; },function(){ toast('신고하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        return;
+      }
       if((v=b.getAttribute('data-mb-send'))){
-        var ta=shop.querySelector('#wsm-mb-txt'), secEl=shop.querySelector('#wsm-mb-sec');
+        var mbp=b.closest('.mb-panel')||shop, ta=mbp.querySelector('#wsm-mb-txt'), secEl=mbp.querySelector('#wsm-mb-sec');
         var txt=ta?ta.value.trim().slice(0,300):'';
         if(!txt){ toast('편지 내용을 입력해 주세요.'); return; }
         var sec=secEl?!!secEl.checked:true, nmS=b.getAttribute('data-mb-nm')||'친구';
+        /* v155: 도배·악성 글 방지 — 화면 검사는 편의일 뿐, 진짜 제한은 서버(mail_send)가 함 */
+        var pre=mbPreCheck(txt,v); if(pre){ toast(pre); return; }
         var myNm=(NET()&&NET().name&&NET().name())||'나';
-        if(!Array.isArray(S.mail)) S.mail=[];
-        S.mail.unshift({id:'m'+Date.now(),to:v,from:myNm,fromUid:uid||'',txt:txt,secret:sec,at:dayK()});
-        var nS=mbNet(); if(nS&&MB.err!=='missing') nS.rpc('mail_send',{p_rid:v,p_kind:'note',p_txt:txt,p_secret:sec}).then(function(){ mbLoadPub(v); },function(e){ if(missing(e)){ MB.err='missing'; paintShop(); } });
-        if(ta) ta.value='';
-        var dM=S.daily[dayK()]||(S.daily[dayK()]={});
-        if((dM.mailNote||0)<3){
-          dM.mailNote=(dM.mailNote||0)+1;
-          if(!isAdmin()) S.coins+=5;
-          var hh=hpSync(); hh.n=Math.min(999,hh.n+1);
-          gainXp('deco',15,45);
-          toast('편지를 넣었어요 (+5코인 · 하트 1개 · 15 XP)');
-        } else toast('편지를 넣었어요');
-        save(); paint(); paintShop(); return;
+        var nS=mbNet();
+        function noteDone(){
+          if(!Array.isArray(S.mail)) S.mail=[];
+          S.mail.unshift({id:'m'+Date.now(),to:v,from:myNm,fromUid:uid||'',txt:txt,secret:sec,at:dayK()});
+          var dq=S.daily[dayK()]||(S.daily[dayK()]={}); dq['mbl']=txt; dq['mbt']=Date.now();
+          if(ta) ta.value='';
+          var dM=S.daily[dayK()]||(S.daily[dayK()]={});
+          if((dM.mailNote||0)<3){
+            dM.mailNote=(dM.mailNote||0)+1;
+            if(!isAdmin()) S.coins+=5;
+            var hh=hpSync(); hh.n=Math.min(999,hh.n+1);
+            gainXp('deco',15,45);
+            toast('편지를 넣었어요 (+5코인 · 하트 1개 · 15 XP)');
+          } else toast('편지를 넣었어요');
+          save(); paint(); paintShop();
+        }
+        if(nS&&MB.err!=='missing'){
+          if(MB.sending) return; MB.sending=true;
+          nS.rpc('mail_send',{p_rid:v,p_kind:'note',p_txt:txt,p_secret:sec}).then(function(r){
+            MB.sending=false; r=Array.isArray(r)?r[0]:r;
+            if(r&&r.error){ toast(mbErrMsg(r)); return; }
+            mbLoadPub(v); noteDone();
+          },function(e2){ MB.sending=false; if(missing(e2)){ MB.err='missing'; noteDone(); paintShop(); } else toast('편지를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        } else noteDone();
+        return;
       }
       if((v=b.getAttribute('data-duel-req'))){ duelRequest(v,b.getAttribute('data-duel-nm')||'동료'); return; }
       if((v=b.getAttribute('data-duel-spec'))){ duelSpectateReq(v); return; }
@@ -27014,6 +27058,12 @@ html.pm.pm-touch .pm-exit::before{content:'';width:14px;height:14px;background:l
 .xp-how span{display:inline-flex;align-items:baseline;gap:3px;padding:4px 8px;border-radius:6px;background:#F3F6FA;color:#334155}
 .xp-how em{font-style:normal;font-weight:800;color:#F26522;font-variant-numeric:tabular-nums}
 .xp-how small{font-size:10.5px;color:#8392A5;margin-left:2px}
+.mb-card footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mb-acts2{display:inline-flex;gap:6px}
+.mb-acts2 button{font:inherit;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid #D5DCE5;background:#fff;color:#475569;cursor:pointer}
+.mb-acts2 button:hover{border-color:#0E2A47;color:#0E2A47}
+.mb-acts2 button[data-mb-blk]:hover{border-color:#DC2626;color:#DC2626}
+.mb-acts2 button:disabled{opacity:.5;cursor:default}
 </style>
 </body>
 </html>
