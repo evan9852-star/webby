@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v162', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v163', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -12551,8 +12551,9 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       '<label>코인<input class="wc-in" name="adm-rwcoin" type="number" min="0" max="10000" step="10" value="'+esc(R.coins)+'"></label>'+
       '<label>하트 (선택)<input class="wc-in" name="adm-rwheart" type="number" min="0" max="50" step="1" value="'+esc(R.hearts||'0')+'"></label>'+
       '<label>알 (선택)<select class="wc-sel" name="adm-rwegg"><option value="">없음</option>'+P.map(function(k){ return '<option value="'+esc(k.id)+'"'+(R.egg===k.id?' selected':'')+'>'+esc(k.nm)+' ('+esc(k.grn)+')</option>'; }).join('')+'</select></label>'+
-      '<label class="wide">보상 사유<input class="wc-in" name="adm-rwnote" maxlength="60" placeholder="예: 서버 점검 보상" value="'+esc(R.note)+'"></label>'+
-    '</div><div class="wc-row"><button type="button" class="pri" data-wc="adm-reward"'+(A.busy?' disabled':'')+'>보상 보내기</button></div>';
+      '<label class="wide">보상 사유<input class="wc-in" name="adm-rwnote" maxlength="60" placeholder="비우면 「운영자 선물」로 보내요" value="'+esc(R.note)+'"></label>'+
+    '</div><div class="wc-row"><button type="button" class="pri" data-wc="adm-reward"'+(A.busy?' disabled':'')+'>'+(A.busy?'보내는 중…':'보상 보내기')+'</button></div>'+
+    (A.rwMsg?'<p class="wc-err'+(A.rwKind==='ok'?' ok':'')+'" aria-live="polite">'+esc(A.rwMsg)+'</p>':'');
     var L=A.rwList;
     if(L===undefined||L===null) h+='<p class="wc-load">보낸 보상을 불러오는 중…</p>';
     else if(!L.length) h+='<p class="wc-empty">아직 보낸 보상이 없어요.</p>';
@@ -12575,10 +12576,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     var A=C.adm, R=A.rw||{};
     if(!C.admin||!C.trusted||A.busy) return;
     var coins=Math.floor(+R.coins||0), hearts=Math.floor(+R.hearts||0), egg=R.egg||'', note=String(R.note||'').trim();
-    if(coins<0||coins>10000){ admMsg('코인은 0부터 10,000까지 보낼 수 있어요.','err'); render(); return; }
-    if(hearts<0||hearts>50){ admMsg('하트는 0부터 50개까지 보낼 수 있어요.','err'); render(); return; }
-    if(!coins&&!hearts&&!egg){ admMsg('코인, 하트, 알 중 하나는 정해 주세요.','err'); render(); return; }
-    if(!note){ admMsg('보상 사유를 적어 주세요. 받는 사람에게 그대로 보여요.','err'); render(); return; }
+    function rwM(t,k){ A.rwMsg=t; A.rwKind=k; admMsg(t,k); render(); }
+    if(coins<0||coins>10000) return rwM('코인은 0부터 10,000까지 보낼 수 있어요.','err');
+    if(hearts<0||hearts>50) return rwM('하트는 0부터 50개까지 보낼 수 있어요.','err');
+    if(!coins&&!hearts&&!egg) return rwM('코인, 하트, 알 중 하나는 정해 주세요.','err');
+    if(!note) note='운영자 선물'; /* v163: 사유를 비우면 기본 문구 (예전엔 맨 위 안내만 떠서 버튼이 안 먹는 것처럼 보였음) */
     var to=R.to||'all', mem=(A.mem||[]).filter(function(x){ return x.user_id===to; })[0];
     var who=to==='all'?'전체 회원':((mem&&mem.display_name)||'선택한 회원');
     var P=window.WSM_PET&&WSM_PET.eggKinds?WSM_PET.eggKinds():[], ek=P.filter(function(k){ return k.id===egg; })[0];
@@ -12588,8 +12590,8 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     adm('reward_send',{target:to==='all'?null:to,coins:coins,hearts:hearts||null,item:hearts>0?'heart:'+hearts:null,egg_kind:egg||null,note:note}).then(function(j){
       A.busy=false;
       if(j&&j.error==='unknown_action'){ A.rwList='old'; render(); return; }
-      if(j&&(j.ok||j.id)){ admMsg(who+'에게 보상을 보냈어요.','ok'); A.rw={to:'all',coins:'50',hearts:'0',egg:'',note:''}; rwLoad(); }
-      else admMsg(admErr(j||{}),'err');
+      if(j&&(j.ok||j.id)){ A.rwMsg=who+'에게 보상을 보냈어요.'; A.rwKind='ok'; admMsg(A.rwMsg,'ok'); A.rw={to:'all',coins:'50',hearts:'0',egg:'',note:''}; rwLoad(); }
+      else { A.rwMsg=admErr(j||{}); A.rwKind='err'; admMsg(A.rwMsg,'err'); }
       render();
     });
   }
