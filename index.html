@@ -12130,7 +12130,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
   var SDK_SRI='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7';
-  var VERSION='v182', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v183', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -16128,7 +16128,6 @@ html.pm .pet-strike{display:none!important}
     o.games=normGames(o.games);
     o.hp=hpNorm(o.hp);
     o.gw=gwNorm(o.gw);
-    /* v181: 재운 요청 — 12/14 주 핑퐁 주간 기록 되돌림(점수 오류). 역대 최고 기록은 그대로, 주간 기록만 0. 한 번만 */
     if(!Array.isArray(o.dexSets)) o.dexSets=[];
     if(!Array.isArray(o.dexMs)) o.dexMs=[];
     if(!Array.isArray(o.mail)) o.mail=[];
@@ -16144,7 +16143,6 @@ html.pm .pet-strike{display:none!important}
     /* v147: MG_LIST는 아래쪽에 선언돼 있어 처음 읽을 때(로드 시점)는 아직 없음 → 그때 norm이 멈춰 펫 데이터가 초기화되던 문제 */
     (typeof MG_LIST!=='undefined'&&MG_LIST?MG_LIST:[]).forEach(function(x){
       var gid=x.id, best=(o.games&&o.games[gid])||0;
-      if(gid==='pingpong'&&o.ppRb1214&&o.gw.wk==='2026-12-14') return;   /* v182: 서버에서 되돌린 12/14 주 핑퐁은 역대 최고로 다시 채우지 않음 */
       if(best>0&&typeof o.pbAt[gid]==='string'&&o.pbAt[gid]>=o.gw.wk&&best>(o.gw.s[gid]||0)) o.gw.s[gid]=best;
     });
     o.memo=Array.isArray(o.memo)?o.memo.filter(function(m){ return obj(m)&&typeof m.t==='string'; }).slice(-80).map(function(m){ return {d:String(m.d||'').slice(0,10),t:m.t.slice(0,80),k:String(m.k||'').slice(0,10)}; }):[];
@@ -19259,7 +19257,7 @@ html.pm .pet-strike{display:none!important}
   function mgRunPingPong(cv,ctx,kd){
     /* v149: 2단계부터 아이템(공 +2 · 긴 바 · 목숨 +1 · 4단계부터 짧은 바), 단계마다 줄·단단한 벽돌·공 속도·바 길이가 어려워짐 */
     var W=cv._lw, H=cv._lh, BASE_PAD=86, padW=BASE_PAD, padH=12, padX=(W-padW)/2, padY=H-26;
-    var PP_LIVES=3, lives=3, score=0, wave=1, combo=0, keys={l:false,r:false};  /* v181: 목숨은 최대 3개 */
+    var lives=3, score=0, wave=1, combo=0, keys={l:false,r:false};
     var balls=[], items=[], fx={wide:0,short:0}, toast='', toastT=0;
     var bricks=[], COLS=7, BW=52, BH=18, GAP=4, OX=(W-(COLS*BW+(COLS-1)*GAP))/2, OY=40;
     var COLORS=MG_PAL;
@@ -19314,14 +19312,14 @@ html.pm .pet-strike{display:none!important}
         if(balls.length>6) balls=balls.slice(-6);
       } else if(k==='wide'){ fx.wide=60*12; fx.short=0; }
       else if(k==='short'){ fx.short=60*9; fx.wide=0; }
-      else if(k==='life'){ lives=Math.min(PP_LIVES,lives+1); }
+      else if(k==='life'){ lives=Math.min(5,lives+1); }
       score+=15; say(ITEM[k].t); hud();
     }
     function dropItem(b){
       if(wave<2) return;
       var p=Math.min(.2,.12+(wave-2)*.015); if(Math.random()>=p) return;
       var pool=['multi','multi','wide','wide'];
-      if(lives<PP_LIVES&&Math.random()<.35) pool.push('life');
+      if(lives<5&&Math.random()<.35) pool.push('life');
       if(wave>=4) pool.push('short','short');
       items.push({x:b.x+b.w/2,y:b.y+b.h/2,k:pool[Math.floor(Math.random()*pool.length)],vy:1.9+Math.min(1.2,wave*.08)});
     }
@@ -19345,7 +19343,7 @@ html.pm .pet-strike{display:none!important}
           var hit=Math.max(-1,Math.min(1,(ball.x-(padX+padW/2))/(padW/2)));
           var sp=Math.min(maxSpeed(),Math.hypot(ball.vx,ball.vy)*1.015);
           ball.vx=hit*sp*0.88; ball.vy=-Math.sqrt(Math.max(4,sp*sp-ball.vx*ball.vx));
-          ball.y=padY-ball.r; ball.cb=0;
+          ball.y=padY-ball.r; combo=0;
         }
         for(var i=0;i<bricks.length;i++){
           var b=bricks[i]; if(b.hp<=0) continue;
@@ -19353,7 +19351,7 @@ html.pm .pet-strike{display:none!important}
             var ox=Math.min(ball.x+ball.r-b.x,b.x+b.w-(ball.x-ball.r));
             var oy=Math.min(ball.y+ball.r-b.y,b.y+b.h-(ball.y-ball.r));
             if(ox<oy) ball.vx=-ball.vx; else ball.vy=-ball.vy;
-            b.hp--; ball.cb=(ball.cb||0)+1; score+=10+Math.min(20,(ball.cb-1)*2)+(wave-1)*2;  /* v181: 콤보는 공마다 따로(공이 여러 개일 때 콤보가 같이 쌓이던 문제) */
+            b.hp--; combo++; score+=10+Math.min(20,(combo-1)*2)+(wave-1)*2;
             if(b.hp<=0) dropItem(b);
             hud();
             break;
@@ -23165,8 +23163,6 @@ html.pm .pet-strike{display:none!important}
       var svRaw=obj(d)?JSON.parse(JSON.stringify(d)):null;
       var sv=svRaw?norm(svRaw):null;
       var needSyncPing=!!(sv&&svRaw&&sv.gw&&sv.gw.s&&sv.gw.s.pingpong>0&&!(svRaw.gw&&svRaw.gw.s&&svRaw.gw.s.pingpong>0));
-      /* v182: 운영자가 서버에서 12/14 주 핑퐁 주간 기록을 되돌렸으면(ppRb1214) 이 기기에 남은 옛 기록이 서버를 다시 덮지 않게 맞춤. 앱이 스스로 지우지는 않음 */
-      if(sv&&sv.ppRb1214&&!S.ppRb1214){ S.ppRb1214=1; if(S.gw&&S.gw.wk==='2026-12-14'&&S.gw.s){ S.gw.s.pingpong=(sv.gw&&sv.gw.wk===S.gw.wk&&sv.gw.s&&sv.gw.s.pingpong)||0; if(!S.gw.s.pingpong) delete S.gw.s.pingpong; } }
       if(sv&&(sv.at||0)>=(S.at||0)){ adopt(sv); writeLocal(); if(needSyncPing) save(); }
       else save();
       ready();
