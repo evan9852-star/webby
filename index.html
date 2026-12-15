@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v163', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v164', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -18254,7 +18254,7 @@ html.pm .pet-strike{display:none!important}
     if(until-now>BOOST_MAX*BOOST_MS){ toast(nm+' 부스트는 최대 '+(BOOST_MAX*10)+'분까지 쌓을 수 있어요'); return; }
     if(t==='x'&&!isAdmin()&&(day.bx||0)>=BOOST_XDAY){ toast('경험치 부스트는 하루 '+BOOST_XDAY+'번까지 살 수 있어요'); return; }
     if(!canPay(o.p)){ toast('코인이 부족해요 ('+o.p+'코인 필요)'); return; }
-    if(cur&&!same&&!confirm('지금 켜진 '+cur.m+'배 부스트는 끝나고 '+o.m+'배 10분이 시작돼요. 살까요?')) return;
+    if(!isAdmin()&&!confirm(nm+' '+o.m+'배 부스트 10분을 '+o.p+'코인에 살까요?'+(cur&&!same?'\n지금 켜진 '+cur.m+'배 부스트는 끝나요.':same?'\n지금 부스트에 10분이 더해져요.':''))) return; /* v164: 한 번 클릭으로 바로 결제되던 것 확인 받기 */
     spend(o.p);
     if(!obj(S.boost)) S.boost={};
     S.boost[t]={m:o.m,until:until};
