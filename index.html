@@ -7509,9 +7509,9 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     opt=opt||{};
     var HEALTH=!!opt.health;
     var CORE_CATS=HEALTH?['암진단/치료','뇌/심장진단','수술']:LR_CORE_CATS;
-    var CORE_NM=HEALTH?'건강보험 3대 축':''+CORE_NM+'';
+    var CORE_NM=HEALTH?'건강보험 3대 축':'핵심 4대 보장'; /* v172: 자기 자신을 참조해 undefined로 찍히던 것 */
     var CORE_LIST=HEALTH?'암·뇌심·수술':'암·뇌심·수술·실손';
-    var CORE_SP=HEALTH?'암 · 뇌심 · 수술':''+CORE_SP+'';
+    var CORE_SP=HEALTH?'암 · 뇌심 · 수술':'암 · 뇌심 · 수술 · 실손';
     var items=[];
     if(activeRows&&activeRows.length>=2){
       var hd=activeRows[0], dt=activeRows.slice(1);
@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v171', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v172', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -26319,6 +26319,12 @@ html.tool:not(.is-mob) .ins>button{
     const titleInput = document.querySelector(".docbar .db-title");
     if (titleInput) titleInput.value = title;
     if (stage === "PT" && window.WebbyMVP) setTimeout(() => window.WebbyMVP.mount(), 40);
+    if (stage === "PT") setTimeout(() => {
+      const FWa = window.WSM_FUND, s9 = document.querySelector("#deck .slide[data-fund-codes]");
+      const sels = [].filter.call(document.querySelectorAll('#deck .slide[id^="s_fund_sel_"]'), x => !x.hidden);
+      const codes = s9 ? s9.getAttribute("data-fund-codes").split(",").filter(Boolean) : [];
+      if (FWa && FWa.autoReports && codes.length && sels.length) FWa.autoReports(codes, sels[sels.length - 1].id);
+    }, 700);
   }
 
   /* ── 4. 통합 시작 창(openStart) 안에 DB 영업 4단계 섹션 마운트 ── */
@@ -27011,6 +27017,24 @@ html.tool:not(.is-mob) .ins>button{
     fitMemo(el);
     return { el: el, p: p };
   }
+  /* v172: PT에서 고른 펀드는 라인업 장 뒤에 운용보고서 장까지 자동으로 붙임 */
+  function autoReports(codes, afterId){
+    codes = (codes || []).filter(function(c){ return BYCODE[c]; });
+    if (!codes.length || busy) return;
+    busy = true;
+    var after = afterId, done = 0, fail = [], i = 0, T = (window.WSM && window.WSM.toast) || function(){};
+    T("고른 펀드 운용보고서를 공시실에서 받는 중이에요 (" + codes.length + "개)", 2500);
+    (function next(){
+      if (i >= codes.length) {
+        busy = false;
+        T("운용보고서 " + done + "장을 넣었어요." + (fail.length ? " 못 받은 펀드 " + fail.length + "개는 설정 패널에서 PDF로 넣을 수 있어요." : ""), 3500);
+        return;
+      }
+      var c = codes[i++];
+      fetchReport(c).then(function(res){ var r = addReport(c, res, after); if (r.el && r.el.id) after = r.el.id; done++; })
+        .catch(function(){ fail.push(c); }).then(next);
+    })();
+  }
   function makeAll(){
     if (busy) return; if (!sel.length) { stat("먼저 펀드를 골라 주세요."); return; }
     busy = true;
@@ -27115,7 +27139,7 @@ html.tool:not(.is-mob) .ins>button{
   window.WSM_FUND = {
     lineupHtml: lineupHtml, match: matchFund, search: searchFunds, byCode: BYCODE, asOf: function(){ return fmtD(CAT.asOf); }, pct: pct, quick: QUICK,
     panel: function(){ if (!visible()) return ""; syncSel(); return "<section id=\"wf-sec\"><h4>현재 슬라이드 · 변액 펀드 설정</h4><div id=\"wf-body\">" + panelHtml() + "</div></section>"; },
-    parsePdf: parsePdf, catalog: CAT, fetchReport: fetchReport
+    parsePdf: parsePdf, catalog: CAT, fetchReport: fetchReport, autoReports: autoReports
   };
 
   function mine(t){ return t && t.closest && t.closest("#wf-sec"); }
