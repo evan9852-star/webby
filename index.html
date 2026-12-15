@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v165', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v166', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20880,7 +20880,7 @@ html.pm .pet-strike{display:none!important}
           if(cN&&!isAdmin()) S.coins+=cN;
           if(hN||cN){ save(); paint(); }
           if(hN||cN||newNotes.length) showMailArrivalPopup({notes:newNotes,hearts:hN,coins:cN,giftFrom:gNames});
-          gifts.forEach(function(m){ m.claimed=true; }); if(shop) paintShop();
+          gifts.forEach(function(m){ m.claimed=true; }); paintShopSoft();
         },function(){ if(newNotes.length) showMailArrivalPopup({notes:newNotes}); });
       } else if(newNotes.length&&MB.open!=='me'){
         showMailArrivalPopup({notes:newNotes});
@@ -20984,22 +20984,28 @@ html.pm .pet-strike{display:none!important}
     var k=MB.open, isMe=k==='me', nm=isMe?'내':((RV.data&&RV.data.name)||RV.name||'친구');
     return '<div class="mb-ov" data-mb-close-bg><div class="mb-dlg" role="dialog" aria-label="우체통">'+mailboxHTML(k,nm,isMe,true)+'</div></div>';
   }
+  /* v166: 게임 중에 선물·편지가 오면 창 전체를 다시 그리지 않고 코인 숫자만 (다시 그리면 게임이 끊겼음) */
+  function paintShopSoft(){
+    if(!shop) return;
+    if(MG.running||(MG.cur&&tab==='games')){ var cb=shop.querySelector('[data-ps-coins]'); if(cb) cb.textContent=coinLabel(); return; }
+    paintShop();
+  }
   function mailRecv(p){
     if(!p||!p.kind) return;
     if(!p.toUid||!uid||p.toUid!==uid) return;   /* v136: 받는 사람이 분명할 때만 (예전엔 같은 채널 모두가 받았음) */
     var fromNm=String(p.from||'친구');
     if(p.kind==='heart'){
-      var h=hpSync(); h.n=Math.min(999,h.n+1); save(); paintShop();
+      var h=hpSync(); h.n=Math.min(999,h.n+1); save(); paintShopSoft();
       showMailArrivalPopup({hearts:1,from:fromNm});
     } else if(p.kind==='coin'){
       var amt=Math.max(1,Math.min(50,Math.floor(+p.amt||10)));
-      if(!isAdmin()) S.coins+=amt; save(); paint(); paintShop();
+      if(!isAdmin()) S.coins+=amt; save(); paint(); paintShopSoft();
       showMailArrivalPopup({coins:amt,from:fromNm});
     } else if(p.kind==='note'&&p.txt){
       if(!Array.isArray(S.mail)) S.mail=[];
       S.mail.unshift({id:'m'+Date.now(),to:'me',from:fromNm,fromUid:p.uid||'',txt:String(p.txt).slice(0,300),secret:!!p.secret,at:dayK(),_ts:Date.now()});
       if(S.mail.length>60) S.mail=S.mail.slice(0,60);
-      save(); if(shop&&tab==='ranch') paintShop();
+      save(); if(shop&&tab==='ranch') paintShopSoft();
       showMailArrivalPopup({notes:[{from:fromNm,txt:String(p.txt).slice(0,300)}],from:fromNm});
     }
   }
