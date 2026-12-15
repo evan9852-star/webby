@@ -1635,38 +1635,79 @@ html.tool .docbar .mode-pill{display:inline-flex;align-items:center;border:1px s
 html.tool .docbar .mode-pill button{border:none!important;border-radius:0!important;padding:0 10px!important;height:100%;font-size:12px!important;font-weight:700;background:transparent;color:var(--n600)}
 html.tool .docbar .mode-pill button[aria-pressed="true"]{background:var(--navy)!important;color:#fff!important}
 @media (max-width:1420px){html.tool .docbar .mode-pill{display:none}}
-/* 덱 품질 점검기 모달 (.aud-m) */
-.aud-m{background:#fff;border-radius:12px;width:min(820px,96vw);max-height:90vh;overflow:auto;padding:24px 26px;font-size:14px;color:var(--n700)}
-.aud-m header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
-.aud-m h3{font-size:20px;font-weight:800;color:var(--navy)}
-.aud-m .subp{font-size:13px;color:var(--n500);line-height:1.55;margin-bottom:16px}
-.aud-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.aud-sum .card{background:var(--n050);border:1px solid var(--n200);border-radius:8px;padding:12px 14px}
-.aud-sum .card span{display:block;font-size:12px;font-weight:700;color:var(--n500)}
-.aud-sum .card b{display:block;font-size:22px;font-weight:800;color:var(--n900);margin-top:4px;font-variant-numeric:tabular-nums}
-.aud-sum .card.c-crit b{color:var(--danger)}
-.aud-sum .card.c-high b{color:var(--orange-ink)}
-.aud-sum .card.c-ok b{color:var(--ok)}
-.aud-list{display:grid;gap:8px}
-.aud-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--n200);border-radius:8px;background:#fff}
-.aud-item.sev-crit{border-left:4px solid var(--danger)}
-.aud-item.sev-high{border-left:4px solid var(--orange)}
-.aud-item.sev-mid{border-left:4px solid var(--navy)}
-.aud-badge{flex:none;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:4px;white-space:nowrap;margin-top:1px}
-.sev-crit .aud-badge{background:#FDF4F3;color:var(--danger)}
-.sev-high .aud-badge{background:var(--orange-tint);color:var(--orange-ink)}
-.sev-mid .aud-badge{background:var(--navy-tint);color:var(--navy)}
-.aud-body{flex:1;min-width:0;word-break:keep-all}
-.aud-body b{display:block;font-size:13.5px;color:var(--n900);line-height:1.45}
-.aud-body p{font-size:12.5px;color:var(--n600);margin-top:3px;line-height:1.5}
-.aud-acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;align-items:center}
-.aud-acts button{font:inherit;font-size:12px;font-weight:700;color:var(--navy);background:var(--navy-tint);border:1px solid transparent;border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
-.aud-acts button:hover{border-color:var(--navy)}
-.aud-acts button.fix{background:var(--navy);color:#fff}
-.aud-empty{padding:28px 20px;text-align:center;background:#F2F8F5;border:1px solid #C6E2D5;border-radius:10px;color:var(--ok);font-weight:700;font-size:15px}
-.aud-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--n100)}
-.aud-foot button{font:inherit;font-size:13px;font-weight:700;border-radius:6px;padding:8px 16px;cursor:pointer;border:1px solid var(--n200);background:#fff;color:var(--n700)}
+/* 덱 품질 점검기 모달 (.aud-m) — Webby 에디토리얼 검수표 */
+.aud-m{background:#fff;border-radius:10px;width:min(680px,92vw);max-height:86dvh;display:flex;flex-direction:column;overflow:hidden;font-size:14px;color:var(--n700);box-shadow:0 24px 56px rgba(10,30,60,.28)}
+.aud-hero{background:var(--navy);color:#fff;padding:20px 56px 18px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;position:relative}
+.aud-hero-main{min-width:0}
+.aud-hero-k{font-size:12px;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.aud-hero-v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.aud-hero-v strong{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+.aud-hero-v span{font-size:15px;font-weight:700;color:rgba(255,255,255,.92)}
+.aud-hero-sub{font-size:12.5px;color:rgba(255,255,255,.72);margin-top:6px;font-variant-numeric:tabular-nums}
+.aud-hero-acts{display:flex;align-items:center;gap:8px;flex:none}
+.aud-bulk{font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;white-space:nowrap;word-break:keep-all}
+.aud-bulk:hover{background:#EEF3FA}
+.aud-x{position:absolute;top:14px;right:14px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;border-radius:6px;font:inherit;font-size:20px;line-height:1;color:rgba(255,255,255,.72);cursor:pointer;white-space:nowrap}
+.aud-x:hover{background:rgba(255,255,255,.12);color:#fff}
+.aud-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.aud-body-wrap{flex:1;overflow-y:auto;padding:16px 24px 24px}
+.aud-grp{margin-bottom:20px}
+.aud-grp:last-child{margin-bottom:0}
+.aud-grp-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--n900)}
+.aud-grp.is-crit .aud-grp-hd{border-bottom-color:var(--danger)}
+.aud-grp.is-mid .aud-grp-hd{border-bottom:1px solid var(--n200)}
+.aud-grp-t{display:flex;align-items:baseline;gap:8px;min-width:0}
+.aud-grp-t b{font-size:14px;font-weight:800;color:var(--n900)}
+.aud-grp.is-crit .aud-grp-t b{color:var(--danger)}
+.aud-grp-t em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--n500);font-variant-numeric:tabular-nums}
+.aud-grp-note{font-size:12.5px;color:var(--n600);line-height:1.5;margin:8px 0 6px;word-break:keep-all}
+.aud-tbl{width:100%;border-collapse:collapse}
+.aud-row{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--n100);cursor:pointer;transition:background-color .1s}
+.aud-row:last-child{border-bottom:none}
+.aud-row:hover{background:var(--n050)}
+.aud-pg{flex:none;width:40px;font-size:12.5px;font-weight:800;color:var(--n500);font-variant-numeric:tabular-nums;white-space:nowrap}
+.aud-grp.is-crit .aud-pg{color:var(--danger)}
+.aud-nm{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--n900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aud-tag{flex:none;font-size:12px;font-weight:600;color:var(--n500);font-variant-numeric:tabular-nums;white-space:nowrap}
+.aud-acts{display:flex;gap:6px;flex:none;align-items:center}
+.aud-acts button{font:inherit;font-size:12px;font-weight:700;color:var(--n700);background:#fff;border:1px solid var(--n200);border-radius:5px;padding:5px 10px;cursor:pointer;white-space:nowrap;word-break:keep-all}
+.aud-acts button:hover{border-color:var(--navy);color:var(--navy)}
+.aud-acts button.fix{background:var(--navy);border-color:var(--navy);color:#fff}
+.aud-acts button.fix:hover{opacity:.9}
+.aud-fold{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border:none;border-top:1px solid var(--n200);background:transparent;font:inherit;cursor:pointer;text-align:left}
+.aud-fold b{font-size:13.5px;font-weight:700;color:var(--n700)}
+.aud-fold span{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.aud-empty{padding:36px 16px;text-align:center;color:var(--n600);font-size:14px;line-height:1.6}
+.aud-empty b{display:block;color:var(--n900);font-size:15px;margin-bottom:4px}
+.aud-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 24px;border-top:1px solid var(--n200);background:var(--n050)}
+.aud-foot button{font:inherit;font-size:13px;font-weight:700;border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--n200);background:#fff;color:var(--n700);white-space:nowrap;word-break:keep-all}
+.aud-foot button:hover{border-color:var(--n500);color:var(--n900)}
 .aud-foot button.ok{background:var(--navy);border-color:var(--navy);color:#fff}
+.aud-foot button.ok:hover{opacity:.92}
+/* PPTX 내보내기 사전 점검 모달 (.pxm) */
+.pxm{background:#fff;border-radius:10px;width:min(540px,92vw);max-height:86dvh;display:flex;flex-direction:column;overflow:hidden;font-size:14px;color:var(--n700);box-shadow:0 24px 56px rgba(10,30,60,.28)}
+.pxm-bd{flex:1;overflow-y:auto;padding:4px 24px 16px}
+.pxm-sec{padding:14px 0;border-bottom:1px solid var(--n100)}
+.pxm-sec:last-child{border-bottom:none}
+.pxm-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px;font-weight:800;color:var(--n900)}
+.pxm-fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pxm-fbtn{text-align:left;padding:9px 11px;border-radius:6px;border:1px solid var(--n200);background:#fff;cursor:pointer;font:inherit;transition:border-color .12s,background-color .12s}
+.pxm-fbtn:hover{border-color:var(--n500)}
+.pxm-fbtn[aria-pressed="true"]{border-color:var(--navy);background:var(--navy-tint)}
+.pxm-fbtn b{display:block;font-size:13px;font-weight:700;color:var(--n900);line-height:1.35}
+.pxm-fbtn[aria-pressed="true"] b{color:var(--navy)}
+.pxm-fbtn span{display:block;font-size:11.5px;color:var(--n500);margin-top:2px;line-height:1.35;word-break:keep-all}
+.pxm-seg{display:inline-flex;border:1px solid var(--n200);border-radius:6px;overflow:hidden;background:var(--n050);padding:2px;gap:2px}
+.pxm-seg button{border:none;background:transparent;color:var(--n600);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;word-break:keep-all}
+.pxm-seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(12,26,46,.1)}
+.pxm-ok{font-size:13px;color:var(--ok);font-weight:700;padding:4px 0}
+.pxm-list{max-height:160px;overflow-y:auto;border-top:1px solid var(--n100)}
+.pxm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--n100);font-size:12.5px;color:var(--n700)}
+.pxm-row:last-child{border-bottom:none}
+.pxm-row span{min-width:0;word-break:keep-all;line-height:1.4}
+.pxm-row b{color:var(--n900)}
+.pxm-re{border:none;background:transparent;color:var(--n500);font:inherit;font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.pxm-re:hover{color:var(--n900);background:var(--n050)}
 /* 검산기 4탭 레이아웃 및 select 스타일 */
 .calc-m{width:min(760px,96vw)}
 .calc-tabs{flex-wrap:wrap}
@@ -1677,11 +1718,26 @@ html.tool .docbar .mode-pill button[aria-pressed="true"]{background:var(--navy)!
 /* 터치 기기(iPad/iPhone) 접근성: 입력칸 16px 이상(자동 확대 방지) · 버튼 40px+ */
 @media (hover:none) and (pointer:coarse){
   .imp-m input,.imp-m textarea,.imp-m select,.calc-m input,.calc-m select,.sp input,.sp select,.sp textarea,.insp input,.insp textarea{font-size:16px!important}
-  .imp-tabs button,.calc-tabs button,.imp-std-row [data-round],.aud-acts button{min-height:40px}
+  .imp-tabs button,.calc-tabs button,.imp-std-row [data-round]{min-height:40px}
+  .aud-x{width:36px;height:36px}
+  .aud-acts button,.aud-bulk,.aud-foot button{min-height:38px}
 }
 @media (max-width:640px){
-  .aud-sum{grid-template-columns:1fr 1fr}
-  .aud-item{flex-direction:column}
+  .aud-m,.pxm{width:95vw;max-height:88dvh}
+  .aud-hero{padding:18px 16px 16px;flex-direction:column;align-items:flex-start;gap:12px}
+  .aud-hero-main{padding-right:32px}
+  .aud-hero-v strong{font-size:24px}
+  .aud-hero-acts{width:100%}
+  .aud-bulk{width:100%;text-align:center}
+  .aud-body-wrap{padding:14px 16px 20px}
+  .aud-row{gap:8px;padding:10px 2px}
+  .aud-pg{width:34px;font-size:12px}
+  .aud-nm{font-size:13px}
+  .aud-foot{padding:10px 16px}
+  .pxm-bd{padding:4px 16px 14px}
+  .pxm-fonts{grid-template-columns:1fr}
+  .pxm-seg{display:flex;width:100%}
+  .pxm-seg button{flex:1;padding:8px 6px;font-size:12px}
   .calc-grid,.calc-res{grid-template-columns:1fr}
 }
 @media print{.aud-m{display:none!important}}
@@ -5787,7 +5843,218 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     return pptxLoading;
   }
   function txtClean(el){ return el ? String(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim() : ''; }
-  function exportPPTX(){
+  var pptxPrefs={
+    font:(/Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||''))?'Apple SD Gothic Neo':'Malgun Gothic',
+    fontScale:0.95
+  };
+  try{
+    var _sp=JSON.parse(localStorage.getItem('wsm_pptx_prefs_v1')||'null');
+    if(_sp&&_sp.font) pptxPrefs.font=_sp.font;
+    if(_sp&&typeof _sp.fontScale==='number') pptxPrefs.fontScale=(_sp.fontScale<=0.92)?0.90:0.95;
+  }catch(_){}
+  function savePptxPrefs(){ try{ localStorage.setItem('wsm_pptx_prefs_v1', JSON.stringify(pptxPrefs)); }catch(_){} }
+
+  function parseRgbaGlobal(c){
+    if(!c) return null;
+    var s=String(c).trim();
+    if(s==='transparent') return {r:255,g:255,b:255,a:0};
+    var m=/^#([0-9a-f]{3,8})$/i.exec(s);
+    if(m){
+      var h=m[1];
+      if(h.length===3) return {r:parseInt(h[0]+h[0],16),g:parseInt(h[1]+h[1],16),b:parseInt(h[2]+h[2],16),a:1};
+      if(h.length===6) return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16),a:1};
+      if(h.length===8) return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16),a:parseInt(h.slice(6,8),16)/255};
+    }
+    var m2=/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+%?))?\s*\)/i.exec(s);
+    if(m2){
+      var a=1;
+      if(m2[4]!=null&&m2[4]!==''){ a=String(m2[4]).indexOf('%')>-1?parseFloat(m2[4])/100:parseFloat(m2[4]); }
+      return {r:Math.round(+m2[1]),g:Math.round(+m2[2]),b:Math.round(+m2[3]),a:isNaN(a)?1:a};
+    }
+    var m3=/color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)/i.exec(s);
+    if(m3){
+      var a3=1;
+      if(m3[4]!=null&&m3[4]!==''){ a3=String(m3[4]).indexOf('%')>-1?parseFloat(m3[4])/100:parseFloat(m3[4]); }
+      return {
+        r:Math.max(0,Math.min(255,Math.round(parseFloat(m3[1])*255))),
+        g:Math.max(0,Math.min(255,Math.round(parseFloat(m3[2])*255))),
+        b:Math.max(0,Math.min(255,Math.round(parseFloat(m3[3])*255))),
+        a:isNaN(a3)?1:a3
+      };
+    }
+    try{
+      if(!parseRgbaGlobal._ctx){
+        var _cv=document.createElement('canvas'); _cv.width=1; _cv.height=1;
+        parseRgbaGlobal._ctx=_cv.getContext('2d',{willReadFrequently:true});
+      }
+      var _g=parseRgbaGlobal._ctx;
+      _g.clearRect(0,0,1,1);
+      _g.fillStyle='rgba(0,0,0,0)';
+      _g.fillStyle=s;
+      _g.fillRect(0,0,1,1);
+      var _d=_g.getImageData(0,0,1,1).data;
+      if(_d[3]>0) return {r:_d[0],g:_d[1],b:_d[2],a:_d[3]/255};
+    }catch(_){}
+    return null;
+  }
+
+  function inspectDeckForPptx(){
+    var secs=[].slice.call(deck.querySelectorAll('section.slide')).filter(function(s){ return !s.hidden && s.style.display!=='none'; });
+    var darkCnt=0, tblCnt=0, svgCnt=0, issues=[];
+    var mHost=document.createElement('div');
+    mHost.setAttribute('data-gen','');
+    mHost.style.cssText='position:fixed;left:-99999px;top:0;width:'+SW+'px;height:'+SH+'px;overflow:hidden;pointer-events:none;z-index:-1;background:#fff';
+    body.appendChild(mHost);
+    try{
+      secs.forEach(function(origSec, idx){
+        var isDark=origSec.classList.contains('dark');
+        if(isDark) darkCnt++;
+        tblCnt+=origSec.querySelectorAll('table').length;
+        svgCnt+=origSec.querySelectorAll('svg').length;
+        var sec=origSec.cloneNode(true);
+        sec.classList.add('in'); sec.classList.remove('cur','edcur');
+        sec.style.cssText=(origSec.style.cssText||'')+';position:relative!important;left:0!important;top:0!important;transform:none!important;width:'+SW+'px!important;height:'+SH+'px!important;min-height:0!important;max-height:'+SH+'px!important;margin:0!important;padding:0!important;display:block!important;';
+        var st=sec.querySelector(':scope>.stage');
+        if(!st){ wrap(sec); st=sec.querySelector(':scope>.stage'); }
+        st.style.cssText=(st.style.cssText||'')+';position:relative!important;left:0!important;top:0!important;transform:none!important;width:'+SW+'px!important;height:'+SH+'px!important;';
+        mHost.innerHTML=''; mHost.appendChild(sec);
+        var reasons=[];
+        if(!st.classList.contains('free') && typeof isOver==='function' && isOver(st)){
+          reasons.push('세로 넘침(내보내기 시 자동 축소 적용)');
+        }
+        var sr=st.getBoundingClientRect();
+        var rails=[].slice.call(st.querySelectorAll('.rail'));
+        rails.forEach(function(rl){
+          var rb=rl.getBoundingClientRect();
+          var nx=rl.nextElementSibling;
+          while(nx && (nx.hasAttribute('data-gen')||getComputedStyle(nx).display==='none')) nx=nx.nextElementSibling;
+          if(nx){
+            var nb=nx.getBoundingClientRect();
+            if(nb.top - rb.bottom < 6 && nb.height > 10 && rb.height > 10){
+              reasons.push('컬럼과 하단 요소 간격 좁음(95% 보정 권장)');
+            }
+          }
+        });
+        if(isDark){
+          var dkEls=[].slice.call(st.querySelectorAll('.eyebrow,.lead,.contact .who'));
+          var badDark=dkEls.some(function(el){
+            var p=parseRgbaGlobal(getComputedStyle(el).color);
+            if(!p) return true;
+            var lum=0.299*p.r+0.587*p.g+0.114*p.b;
+            return lum<85;
+          });
+          if(badDark) reasons.push('다크 슬라이드 텍스트 대비 확인');
+        }
+        if(reasons.length){
+          issues.push({ idx:idx+1, label:origSec.getAttribute('data-label')||('장 '+(idx+1)), el:origSec, reasons:reasons.filter(function(v,i,a){ return a.indexOf(v)===i; }) });
+        }
+      });
+    } finally {
+      if(mHost.parentNode) mHost.parentNode.removeChild(mHost);
+    }
+    return { total:secs.length, darkCnt:darkCnt, tblCnt:tblCnt, svgCnt:svgCnt, issues:issues };
+  }
+
+  function openPptxPrepModal(){
+    var prev=document.getElementById('wsm-pptx-prep');
+    if(prev&&prev.parentNode) prev.parentNode.removeChild(prev);
+    var rep=inspectDeckForPptx();
+    var isMac=/Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent||'');
+    var back=document.createElement('div');
+    back.id='wsm-pptx-prep';
+    back.className='cm-back';
+    back.setAttribute('data-gen','');
+    var fontOpts=[
+      ['Apple SD Gothic Neo','Apple SD Gothic Neo','맥북 Keynote · PowerPoint 기본'],
+      ['Malgun Gothic','맑은 고딕','윈도우 PowerPoint 표준'],
+      ['Pretendard','Pretendard','웹 원본 동일 (폰트 설치 필요)'],
+      ['NanumGothic','나눔고딕','맥 · 윈도우 겸용']
+    ];
+    var scaleOpts=[
+      [0.95,'기본'],
+      [0.90,'여유']
+    ];
+    function escH(s){ return String(s||'').replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function renderBody(r){
+      var issueHtml=r.issues.length
+        ? '<div class="pxm-list">' +
+            r.issues.map(function(it,i){
+              return '<div class="pxm-row">' +
+                '<span><b>'+it.idx+'번</b> '+escH(it.label)+' — '+escH(it.reasons.join(', '))+'</span>' +
+                '<div class="aud-acts" style="padding-top:0"><button type="button" data-pjump="'+i+'">이동</button></div>' +
+              '</div>';
+            }).join('') +
+          '</div>'
+        : '<div class="pxm-ok">전체 '+r.total+'장 이상 없음</div>';
+      return '<div class="pxm" role="dialog" aria-label="PPTX 내보내기">' +
+        '<div class="aud-hero" style="padding:18px 24px 16px">' +
+          '<div class="aud-hero-main">' +
+            '<div class="aud-hero-k">'+(isMac?'macOS':'Windows')+' · '+r.total+'장 (다크 '+r.darkCnt+' · 표 '+r.tblCnt+')</div>' +
+            '<div class="aud-hero-v"><strong style="font-size:20px">PPTX 내보내기</strong></div>' +
+          '</div>' +
+          '<button type="button" class="aud-x" data-px-close aria-label="닫기">×</button>' +
+        '</div>' +
+        '<div class="pxm-bd">' +
+          '<div class="pxm-sec">' +
+            '<div class="pxm-lbl"><span>출력 글꼴</span></div>' +
+            '<div class="pxm-fonts">' +
+              fontOpts.map(function(o){
+                var on=pptxPrefs.font===o[0];
+                return '<button type="button" class="pxm-fbtn" data-pfont="'+escH(o[0])+'" aria-pressed="'+(on?'true':'false')+'">' +
+                  '<b>'+escH(o[1])+'</b><span>'+escH(o[2])+'</span></button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="pxm-sec">' +
+            '<div class="pxm-lbl"><span>글자 크기 보정</span><span class="aud-meta">줄바꿈 · 겹침 방지</span></div>' +
+            '<div class="pxm-seg">' +
+              scaleOpts.map(function(o){
+                var on=Math.abs(pptxPrefs.fontScale-o[0])<0.005;
+                return '<button type="button" data-pscale="'+o[0]+'" aria-pressed="'+(on?'true':'false')+'">'+escH(o[1])+'</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="pxm-sec">' +
+            '<div class="pxm-lbl"><span>사전 점검'+(r.issues.length?' ('+r.issues.length+'장 주의)':'')+'</span>' +
+            '<button type="button" class="pxm-re" data-precheck>다시 점검</button></div>' +
+            issueHtml +
+          '</div>' +
+        '</div>' +
+        '<div class="aud-foot">' +
+          '<button type="button" data-px-close>취소</button>' +
+          '<button type="button" class="ok" data-px-go>PPTX 내보내기</button>' +
+        '</div>' +
+      '</div>';
+    }
+    back.innerHTML=renderBody(rep);
+    body.appendChild(back);
+    function closePrep(){ if(back.parentNode) back.parentNode.removeChild(back); }
+    back.addEventListener('click',function(e){
+      if(e.target===back||e.target.closest('[data-px-close]')){ closePrep(); return; }
+      var fb=e.target.closest('[data-pfont]');
+      if(fb){ pptxPrefs.font=fb.getAttribute('data-pfont'); savePptxPrefs(); back.innerHTML=renderBody(rep); return; }
+      var sb=e.target.closest('[data-pscale]');
+      if(sb){ pptxPrefs.fontScale=parseFloat(sb.getAttribute('data-pscale'))||0.95; savePptxPrefs(); back.innerHTML=renderBody(rep); return; }
+      if(e.target.closest('[data-precheck]')){ rep=inspectDeckForPptx(); back.innerHTML=renderBody(rep); return; }
+      var jb=e.target.closest('[data-pjump]');
+      if(jb){
+        var it=rep.issues[+jb.getAttribute('data-pjump')];
+        closePrep();
+        if(it&&it.el&&it.el.scrollIntoView) it.el.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+      if(e.target.closest('[data-px-go]')){
+        savePptxPrefs();
+        closePrep();
+        exportPPTX({ font:pptxPrefs.font, fontScale:pptxPrefs.fontScale });
+      }
+    });
+  }
+
+  function exportPPTX(exOpts){
+    exOpts=exOpts||{};
+    var EXP_FONT=exOpts.font||pptxPrefs.font||'Apple SD Gothic Neo';
+    var EXP_SCALE=(typeof exOpts.fontScale==='number'&&exOpts.fontScale>=0.85&&exOpts.fontScale<=1.05)?exOpts.fontScale:(pptxPrefs.fontScale||0.95);
     try{ if(window.WSM_PET) window.WSM_PET.earn('export_deck'); }catch(_){}
     var btn=document.getElementById('bExport'), oldTxt=btn?btn.textContent:'';
     if(btn){ btn.disabled=true; btn.textContent='PPTX 생성 중…'; }
@@ -5806,25 +6073,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       var pxY=function(v){ return +(v*PH/SH).toFixed(4); };
       var pxPt=function(px){ return Math.max(6, +(px*0.75).toFixed(2)); };
 
-      function parseRgba(c){
-        if(!c) return null;
-        var s=String(c).trim();
-        if(s==='transparent') return {r:255,g:255,b:255,a:0};
-        var m=/^#([0-9a-f]{3,8})$/i.exec(s);
-        if(m){
-          var h=m[1];
-          if(h.length===3) return {r:parseInt(h[0]+h[0],16),g:parseInt(h[1]+h[1],16),b:parseInt(h[2]+h[2],16),a:1};
-          if(h.length===6) return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16),a:1};
-          if(h.length===8) return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16),a:parseInt(h.slice(6,8),16)/255};
-        }
-        var m2=/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+%?))?\s*\)/i.exec(s);
-        if(m2){
-          var a=1;
-          if(m2[4]!=null&&m2[4]!==''){ a=String(m2[4]).indexOf('%')>-1?parseFloat(m2[4])/100:parseFloat(m2[4]); }
-          return {r:Math.round(+m2[1]),g:Math.round(+m2[2]),b:Math.round(+m2[3]),a:isNaN(a)?1:a};
-        }
-        return null;
-      }
+      function parseRgba(c){ return parseRgbaGlobal(c); }
       function rgbToHex(o){
         if(!o) return null;
         var h=function(n){ var x=Math.max(0,Math.min(255,Math.round(n))).toString(16); return x.length<2?'0'+x:x; };
@@ -5843,13 +6092,11 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         });
       }
       function resolveFont(ff){
-        var s=String(ff||'').toLowerCase();
-        if(/serif|myeongjo|명조|batang|바탕/.test(s)) return 'Batang';
-        if(/nanumsquare|나눔스퀘어/.test(s)) return 'NanumSquare';
-        if(/nanum|나눔/.test(s)) return 'NanumGothic';
-        if(/gmarket/.test(s)) return 'Malgun Gothic';
-        if(/pretendard/.test(s)) return 'Malgun Gothic';
-        return 'Malgun Gothic';
+        var s=String(ff||'').toLowerCase().replace(/sans-serif/g,'');
+        if(/(?:^|[\s,'"])(?:serif|myeongjo|명조|batang|바탕)/.test(s)){
+          return EXP_FONT==='Apple SD Gothic Neo'?'AppleMyungjo':'Batang';
+        }
+        return EXP_FONT;
       }
       function getZoom(el, stopEl){
         var z=1, cur=el;
@@ -5908,9 +6155,11 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         } else {
           clone.setAttribute('viewBox','0 0 '+w+' '+h);
         }
+        clone.removeAttribute('style');
         clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
-        clone.setAttribute('width', String(w*2));
-        clone.setAttribute('height', String(h*2));
+        clone.setAttribute('preserveAspectRatio','xMidYMid meet');
+        clone.setAttribute('width', String(Math.round(w*2.5)));
+        clone.setAttribute('height', String(Math.round(h*2.5)));
         var srcNodes=[svgEl].concat([].slice.call(svgEl.querySelectorAll('*')));
         var dstNodes=[clone].concat([].slice.call(clone.querySelectorAll('*')));
         for(var i=0;i<srcNodes.length;i++){
@@ -5920,7 +6169,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           ['fill','stroke','color','font-size','font-weight','font-family','opacity','fill-opacity','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','text-anchor','paint-order'].forEach(function(prop){
             var val=cs.getPropertyValue(prop);
             if(!val) return;
-            if(prop==='font-family') val="'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+            if(prop==='font-family') val="'"+EXP_FONT+"','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
             if(dn.hasAttribute(prop) && dn.getAttribute(prop).indexOf('var(')>-1){
               dn.setAttribute(prop, val.trim());
             } else if(prop==='fill'||prop==='stroke'||prop==='font-family'||prop==='font-size'||prop==='font-weight'||prop==='paint-order'){
@@ -5952,7 +6201,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
             var tm=setTimeout(function(){ if(!done){ done=true; resolve(null); } }, 3500);
             img.onload=function(){
               if(done) return; done=true; clearTimeout(tm);
-              try{ ctx.drawImage(img,0,0,cw,ch); resolve(cv.toDataURL('image/png')); }
+              try{ ctx.drawImage(img,0,0,cw,ch); resolve({ data:cv.toDataURL('image/png'), w:inf.w, h:inf.h }); }
               catch(_){ resolve(null); }
             };
             img.onerror=function(){ if(!done){ done=true; clearTimeout(tm); resolve(null); } };
@@ -6010,7 +6259,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           if(!str && !brkBefore) return;
           var cs=getComputedStyle(el);
           var zm=getZoom(el, st);
-          var fpx=(parseFloat(cs.fontSize)||18)*zm*(opts.fontScale||1);
+          var fpx=(parseFloat(cs.fontSize)||18)*zm*(opts.fontScale||1)*EXP_SCALE;
           var fw=cs.fontWeight;
           var isBold=(fw==='bold'||fw==='bolder'||(+fw>=600));
           var isItalic=(cs.fontStyle==='italic'||cs.fontStyle==='oblique');
@@ -6219,7 +6468,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
             }
 
             var runs=collectRuns(td, effBg, st, { fontScale:0.96 });
-            if(!runs.length) runs=[{ text:'', options:{ fontFace:'Malgun Gothic', fontSize:10, color:'0C1A2E' } }];
+            if(!runs.length) runs=[{ text:'', options:{ fontFace:EXP_FONT, fontSize:10, color:'0C1A2E' } }];
             var ta=cs.textAlign;
             var align=(td.classList.contains('num')||ta==='right'||ta==='end')?'right':(ta==='center'?'center':'left');
             var pT=pxPt(Math.max(3, (parseFloat(cs.paddingTop)||8)*0.78));
@@ -6296,9 +6545,16 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           var svg=el.tagName.toUpperCase()==='SVG'?el:el.querySelector('svg');
           if(svg){
             var sb=boxOf(svg, st);
-            var png=await rasterizeSvg(svg);
-            if(png && sb.w>4 && sb.h>4){
-              var sOpt={ data:png, x:pxX(sb.x), y:pxY(sb.y), w:pxX(sb.w), h:pxY(sb.h) };
+            var pngRes=await rasterizeSvg(svg);
+            if(pngRes && pngRes.data && sb.w>4 && sb.h>4){
+              var natR=(pngRes.w>0 && pngRes.h>0)?(pngRes.w/pngRes.h):(sb.w/sb.h);
+              var boxR=sb.w/sb.h;
+              var dx=sb.x, dy=sb.y, dw=sb.w, dh=sb.h;
+              if(Math.abs(natR-boxR)>0.02){
+                if(boxR>natR){ dw=sb.h*natR; dx=sb.x+(sb.w-dw)/2; }
+                else { dh=sb.w/natR; dy=sb.y+(sb.h-dh)/2; }
+              }
+              var sOpt={ data:pngRes.data, x:pxX(dx), y:pxY(dy), w:pxX(dw), h:pxY(dh) };
               if(rotDeg) sOpt.rotate=((rotDeg%360)+360)%360;
               sl.addImage(sOpt);
             }
@@ -6381,7 +6637,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
             var lbx=boxOf(li, st);
             var runs=collectRuns(li, cBg2, st);
             if(runs.length){
-              runs.unshift({ text:'• ', options:{ fontFace:'Malgun Gothic', fontSize:runs[0].options.fontSize, bold:true, color:runs[0].options.color } });
+              runs.unshift({ text:'• ', options:{ fontFace:EXP_FONT, fontSize:runs[0].options.fontSize, bold:true, color:runs[0].options.color } });
               sl.addText(runs,{ x:pxX(lbx.x-14), y:pxY(lbx.y), w:pxX(lbx.w+20), h:pxY(lbx.h+4), margin:0, valign:'top', wrap:true });
             }
           });
@@ -6451,11 +6707,16 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
             // Inline legend items (like risk map legend)
             for(var lc=el.firstElementChild;lc;lc=lc.nextElementSibling){
               var dot=lc.querySelector('i');
+              var lbx=boxOf(lc, st);
               if(dot){
                 var db=boxOf(dot, st), dc=blendHex(getComputedStyle(dot).backgroundColor, dBg);
-                if(dc && db.w>2) sl.addShape(pptx.ShapeType.ellipse,{ x:pxX(db.x), y:pxY(db.y), w:pxX(db.w), h:pxY(db.h), fill:{ color:dc } });
+                if(dc && db.w>2){
+                  sl.addShape(pptx.ShapeType.ellipse,{ x:pxX(db.x), y:pxY(db.y), w:pxX(db.w), h:pxY(db.h), fill:{ color:dc } });
+                  var shift=(db.x+db.w+6)-lbx.x;
+                  if(shift>0 && shift<lbx.w){ lbx={ x:lbx.x+shift, y:lbx.y, w:Math.max(24, lbx.w-shift+14), h:lbx.h }; }
+                }
               }
-              addRichTextEl(sl, lc, st, dBg, { skipDecor:true });
+              addRichTextEl(sl, lc, st, dBg, { skipDecor:true, box:lbx });
             }
             return;
           }
@@ -6583,7 +6844,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var r=btn.getBoundingClientRect(); exMenu.style.top=(r.bottom+6)+'px'; exMenu.style.left=Math.max(8,Math.min(innerWidth-exMenu.offsetWidth-8,r.right-exMenu.offsetWidth))+'px';
     exMenu.addEventListener('click',function(e){
       var b=e.target.closest('[data-x]'); if(!b) return; var x=b.getAttribute('data-x'); closeEx();
-      if(x==='pptx') return exportPPTX();
+      if(x==='pptx') return openPptxPrepModal();
       doPrint('present');
     });
   }
@@ -12508,50 +12769,161 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     try{ if(window.WSM_PET&&window.WSM_PET.work) window.WSM_PET.work('audit'); }catch(_){}
     audEl=document.createElement('div'); audEl.className='cm-back'; audEl.setAttribute('data-gen','');
     body.appendChild(audEl);
-    function paintAudit(){
-      var res=runDeckAudit(), list=res.issues;
-      var nCrit=list.filter(function(x){ return x.sev==='crit'; }).length;
-      var nHigh=list.filter(function(x){ return x.sev==='high'; }).length;
-      var nMid=list.filter(function(x){ return x.sev==='mid'; }).length;
-      var sevLabel={crit:'치명',high:'높음',mid:'보통'};
-      var itemsHtml=list.length?list.map(function(x,i){
+    var showMid=false;
+    function classifyIssue(x){
+      var t=x.title||'';
+      var m=t.match(/^(\d+)번 장\(([^)]+)\):\s*(.+)$/);
+      var pg=m?(m[1]+'쪽'):(x.slideIdx>=0?((x.slideIdx+1)+'쪽'):'전체');
+      var nm=m?m[2]:t;
+      var msg=m?m[3]:t;
+      var gkey='etc', glabel='기타 점검', gnote=x.desc||'', detail='';
+      if(x.fix==='tidy'||/영역을 넘칩니다/.test(t)){
+        gkey='overflow'; glabel='영역 넘침'; gnote='하단 여백을 넘은 장표입니다. 간격 맞춤이나 장 분할로 정리합니다.';
+      } else if(x.fix==='add-caution'){
+        gkey='caution'; glabel='유의사항 장 누락'; gnote='원금 손실·사업비·중도해지 세금을 안내하는 장표가 필요합니다.'; nm='금융·투자 유의사항 선고지';
+      } else if(/진행 트랙 단계/.test(t)){
+        gkey='steps'; glabel='상단 목차 단계 초과'; gnote='단계가 6개 이상이면 상단 목차가 두 줄로 넘칩니다. 4~5단계로 묶으세요.'; nm=t;
+      } else if(/표 한도 초과/.test(t)){
+        gkey='table'; glabel='표 크기 초과'; gnote='5열 × 7행 이내로 줄여야 한눈에 읽힙니다.';
+        var tm=msg.match(/\(([^)]+)\)/); detail=tm?tm[1]:'';
+      } else if(/목록 항목/.test(t)){
+        gkey='list'; glabel='목록 항목 과다'; gnote='한 장에 목록 3개 이하를 권장합니다. 두 장으로 나누세요.';
+        var lm=msg.match(/(\d+개)/); detail=lm?lm[1]:'';
+      } else if(/원형·도넛 차트/.test(t)){
+        gkey='chart'; glabel='차트 조각 과다'; gnote='6조각 이상은 가로 막대 차트로 바꾸는 편이 읽기 쉽습니다.';
+        var cm=msg.match(/(\d+조각)/); detail=cm?cm[1]:'';
+      } else if(/제목이 깁니다/.test(t)){
+        gkey='title_long'; glabel='제목 길이 초과'; gnote='25자 안팎의 결론 한 문장으로 줄이면 두 줄 안에 정돈됩니다.';
+        var zm=msg.match(/(\d+자)/); detail=zm?zm[1]:'';
+      } else if(/단답 제목/.test(t)){
+        gkey='title_short'; glabel='단답형 제목'; gnote='주제어 대신 이 장의 결론을 한 문장으로 적으세요.';
+      } else if(/시각 블록 다중/.test(t)){
+        gkey='blocks'; glabel='시각 블록 다중 배치'; gnote='발표 시 시선 집중이 필요하면 핵심 블록 하나만 남기세요.';
+        var bm=msg.match(/\(([^)]+)\)/); detail=bm?bm[1]:'';
+      } else if(/출처 · 기준일/.test(t)){
+        gkey='source'; glabel='출처 · 기준일 누락'; gnote='수치·표·차트 하단에 출처와 기준일을 남기세요.';
+      } else if(/목록 3개와 하단/.test(t)){
+        gkey='list_key'; glabel='목록·요약박스 중복'; gnote='목록 3개가 들어간 장은 하단 강조 상자를 빼면 여백이 안정됩니다.';
+      } else if(/마지막 장/.test(t)){
+        gkey='ending'; glabel='마지막 장 마무리'; gnote='감사 인사만 두지 말고 결론 한 줄과 다음 일정을 넣으세요.';
+      }
+      return {sev:x.sev, gkey:gkey, glabel:glabel, gnote:gnote, pg:pg, nm:nm, detail:detail, slideId:x.slideId, fix:x.fix};
+    }
+    function groupItems(items){
+      var map={}, arr=[];
+      items.forEach(function(it){
+        if(!map[it.gkey]){ map[it.gkey]={gkey:it.gkey, sev:it.sev, glabel:it.glabel, gnote:it.gnote, rows:[]}; arr.push(map[it.gkey]); }
+        map[it.gkey].rows.push(it);
+      });
+      return arr;
+    }
+    function renderGroup(g){
+      var cls=g.sev==='crit'?'is-crit':(g.sev==='high'?'is-high':'is-mid');
+      var sevTag=g.sev==='crit'?'필수':(g.sev==='high'?'권장':'참고');
+      var rowsHtml=g.rows.map(function(r){
         var btns='';
-        if(x.slideId) btns+='<button type="button" data-ago="'+esc(x.slideId)+'">이동</button>';
-        if(x.fix==='tidy') btns+='<button type="button" class="fix" data-afix="tidy:'+esc(x.slideId)+'">간격 맞춤</button>';
-        else if(x.fix==='split') btns+='<button type="button" class="fix" data-afix="split:'+esc(x.slideId)+'">장 분할</button>';
-        else if(x.fix==='add-caution') btns+='<button type="button" class="fix" data-afix="caution:">유의사항 장 추가</button>';
-        return '<div class="aud-item sev-'+x.sev+'"><span class="aud-badge">'+sevLabel[x.sev]+'</span><div class="aud-body"><b>'+esc(x.title)+'</b><p>'+esc(x.desc)+'</p></div><div class="aud-acts">'+btns+'</div></div>';
-      }).join(''):'<div class="aud-empty">점검 완료: 디자인 가이드와 금융 실무 기준 위반 항목이 없습니다.</div>';
-      audEl.innerHTML='<div class="aud-m" role="dialog" aria-label="덱 품질 점검">'+
-        '<header><h3>덱 품질 점검 (디자인 가이드 · 금융 실무 기준)</h3><button type="button" class="x" data-ax style="font:inherit;font-size:13px;font-weight:700;border:1px solid var(--n200);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer">닫기 (Esc)</button></header>'+
-        '<p class="subp">현재 표시 중인 '+res.totalSlides+'장을 넘침·1장 1블록·표/목록 한도·유의사항 선고지·출처 기준으로 자동 진단합니다.</p>'+
-        '<div class="aud-sum">'+
-          '<div class="card '+(nCrit?'c-crit':'c-ok')+'"><span>치명 (필수 수정)</span><b>'+nCrit+'건</b></div>'+
-          '<div class="card '+(nHigh?'c-high':'')+'"><span>높음 (가독성)</span><b>'+nHigh+'건</b></div>'+
-          '<div class="card"><span>보통 (완성도)</span><b>'+nMid+'건</b></div>'+
-          '<div class="card"><span>점검 슬라이드</span><b>'+res.totalSlides+'장</b></div>'+
+        if(r.fix==='tidy') btns+='<button type="button" class="fix" data-afix="tidy:'+esc(r.slideId)+'">간격 맞춤</button>';
+        else if(r.fix==='split') btns+='<button type="button" class="fix" data-afix="split:'+esc(r.slideId)+'">장 분할</button>';
+        else if(r.fix==='add-caution') btns+='<button type="button" class="fix" data-afix="caution:">유의사항 추가</button>';
+        if(r.slideId) btns+='<button type="button" data-ago="'+esc(r.slideId)+'">이동</button>';
+        return '<div class="aud-row"'+(r.slideId?' data-ago="'+esc(r.slideId)+'"':'')+'>'+
+          '<span class="aud-pg">'+esc(r.pg)+'</span>'+
+          '<span class="aud-nm" title="'+esc(r.nm)+'">'+esc(r.nm)+'</span>'+
+          (r.detail?'<span class="aud-tag">'+esc(r.detail)+'</span>':'')+
+          (btns?'<div class="aud-acts">'+btns+'</div>':'')+
+        '</div>';
+      }).join('');
+      return '<section class="aud-grp '+cls+'">'+
+        '<div class="aud-grp-hd"><div class="aud-grp-t"><b>'+esc(g.glabel)+'</b><em>'+sevTag+' · '+g.rows.length+'건</em></div></div>'+
+        '<p class="aud-grp-note">'+esc(g.gnote)+'</p>'+
+        '<div class="aud-tbl">'+rowsHtml+'</div>'+
+      '</section>';
+    }
+    function paintAudit(){
+      var res=runDeckAudit(), list=res.issues.map(classifyIssue);
+      var mustList=list.filter(function(x){ return x.sev==='crit'||x.sev==='high'; });
+      var midList=list.filter(function(x){ return x.sev==='mid'; });
+      var tidyIds=list.filter(function(x){ return x.fix==='tidy'&&x.slideId; }).map(function(x){ return x.slideId; });
+      if(!mustList.length) showMid=true;
+
+      var heroNum, heroTxt, heroSub;
+      if(mustList.length){
+        heroNum=mustList.length+'건';
+        heroTxt='수정 필요';
+        heroSub='전체 '+res.totalSlides+'장 중 필수·가독성 '+mustList.length+'건'+(midList.length?' · 참고 '+midList.length+'건':'');
+      } else if(midList.length){
+        heroNum='발표 가능';
+        heroTxt='';
+        heroSub='전체 '+res.totalSlides+'장 필수 항목 통과 · 참고 개선 '+midList.length+'건';
+      } else {
+        heroNum='이상 없음';
+        heroTxt='';
+        heroSub='전체 '+res.totalSlides+'장이 모두 기준을 통과했습니다';
+      }
+
+      var bodyHtml='';
+      if(!list.length){
+        bodyHtml='<div class="aud-empty"><b>모든 점검 기준을 통과했습니다</b>표시 중인 '+res.totalSlides+'장에서 넘침이나 누락이 발견되지 않았습니다.</div>';
+      } else {
+        if(mustList.length){
+          bodyHtml+=groupItems(mustList).map(renderGroup).join('');
+        }
+        if(midList.length){
+          if(mustList.length){
+            bodyHtml+='<button type="button" class="aud-fold" data-afold><b>참고 개선 항목 ('+midList.length+'건)</b><span>'+(showMid?'접기':'펼쳐 보기')+'</span></button>';
+          }
+          if(showMid){
+            bodyHtml+=groupItems(midList).map(renderGroup).join('');
+          }
+        }
+      }
+
+      audEl.innerHTML='<div class="aud-m" role="dialog" aria-label="덱 점검">'+
+        '<div class="aud-hero">'+
+          '<div class="aud-hero-main">'+
+            '<div class="aud-hero-k">덱 검수 · '+res.totalSlides+'장</div>'+
+            '<div class="aud-hero-v"><strong>'+heroNum+'</strong>'+(heroTxt?'<span>'+heroTxt+'</span>':'')+'</div>'+
+            '<div class="aud-hero-sub">'+heroSub+'</div>'+
+          '</div>'+
+          (tidyIds.length>=2?'<div class="aud-hero-acts"><button type="button" class="aud-bulk" data-abulk>넘침 '+tidyIds.length+'장 한 번에 맞춤</button></div>':'')+
+          '<button type="button" class="aud-x" data-ax aria-label="닫기">×</button>'+
         '</div>'+
-        '<div class="aud-list">'+itemsHtml+'</div>'+
+        '<div class="aud-body-wrap">'+bodyHtml+'</div>'+
         '<div class="aud-foot"><button type="button" data-are>다시 점검</button><button type="button" class="ok" data-ax>닫기</button></div>'+
       '</div>';
     }
     audEl.addEventListener('click',function(e){
-      if(e.target===audEl||e.target.hasAttribute('data-ax')) return closeAudit();
-      if(e.target.hasAttribute('data-are')) return paintAudit();
-      var go=e.target.closest('[data-ago]');
-      if(go){
-        var s=document.getElementById(go.getAttribute('data-ago'));
-        closeAudit(); if(s&&!s.hidden){ s.scrollIntoView({behavior:'instant',block:'start'}); markThumbCur(); inspMode0=''; schedInsp(); }
-        return;
+      if(e.target===audEl||e.target.closest('[data-ax]')) return closeAudit();
+      if(e.target.closest('[data-are]')) return paintAudit();
+      if(e.target.closest('[data-afold]')){ showMid=!showMid; return paintAudit(); }
+      if(e.target.closest('[data-abulk]')){
+        if(!edit) toggleEdit(true,true);
+        var res0=runDeckAudit();
+        var nFixed=0;
+        res0.issues.forEach(function(x){
+          if(x.fix==='tidy'&&x.slideId){
+            var s0=document.getElementById(x.slideId);
+            if(s0){ tidySlide(s0.querySelector('.stage')); nFixed++; }
+          }
+        });
+        if(nFixed) toast(nFixed+'개 장의 간격을 정리했습니다.',2000);
+        return paintAudit();
       }
       var fx=e.target.closest('[data-afix]');
       if(fx){
+        e.stopPropagation();
         var p=fx.getAttribute('data-afix').split(':'), act=p[0], sid=p[1];
         if(!edit) toggleEdit(true,true);
         if(act==='tidy'&&sid){ var s1=document.getElementById(sid); if(s1) tidySlide(s1.querySelector('.stage')); }
         else if(act==='split'&&sid){ var s2=document.getElementById(sid); if(s2) splitSlide(s2); }
         else if(act==='caution'){ addFromTpl('tpl-caution'); toast('유의사항 장을 추가했습니다.',2000); }
-        paintAudit();
+        return paintAudit();
+      }
+      var go=e.target.closest('[data-ago]');
+      if(go){
+        var s=document.getElementById(go.getAttribute('data-ago'));
+        closeAudit(); if(s&&!s.hidden){ s.scrollIntoView({behavior:'instant',block:'start'}); markThumbCur(); inspMode0=''; schedInsp(); }
+        return;
       }
     });
     audEl.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Escape') closeAudit(); });
@@ -24652,10 +25024,6 @@ html.tool:not(.is-mob) .ins>button{
   background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:8px 11px;
   font-size:12px;color:#1E3A8A;font-weight:700;margin:0 0 10px;line-height:1.45;
 }
-.db-pt-paste{
-  width:100%;min-height:54px;font:inherit;font-size:12px;padding:8px;border-radius:8px;
-  border:1px solid #CBD5E1;background:#fff;color:#0F172A;margin-bottom:8px;box-sizing:border-box;resize:vertical;
-}
 .db-pt-stat{font-size:12px;color:#0A3A78;font-weight:600;margin:0 0 8px}
 @media (max-width:560px){
   .db-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -26369,9 +26737,10 @@ html.tool:not(.is-mob) .ins>button{
 
     // 3) 월 납입보험료 (만 원 단위) — 실납입보험료 / 할인전보험료 / 주계약 행 / 월 N만원 / 파일명
     const mWon =
-      t.match(/(?:일시납\s*보험료|실납입보험료|할인전보험료|기본보험료|월\s*보험료|합계보험료|월\s*납입액?)\s*[:：]?\s*([\d,]+)\s*원/) ||
-      t.match(/주계약[^\n]{0,90}?(?:\d{1,2}\s*년\s*납|일시납)\s+([\d,]{5,13})(?:\s|원|$)/);
-    const mMan = t.match(/(?:월|일시납)\s*([\d,]{1,6})\s*만\s*원/);
+      t.match(/(?:일시납\s*보험료|실납입보험료|할인전보험료|합계보험료|월\s*납입\s*보험료|월\s*보험료|월\s*납입액?)\s*[:：]?\s*([\d,]+)\s*원(?![^\n]{0,4}(?:이상|이하|한도|초과))/) ||
+      t.match(/주계약[^\n]{0,120}?(?:\d{1,2}\s*년\s*납|일시납)\s+(?:월납\s+)?([\d,]{5,13})(?:\s|원|$)/) ||
+      t.match(/기본보험료\s*[:：]?\s*([\d,]+)\s*원(?![^\n]{0,4}(?:이상|이하|한도|초과))/);
+    const mMan = t.match(/(?:월\s*보험료|실납입보험료|합계보험료|기본보험료|월|일시납)\s*[:：]?\s*([\d,]{1,6})\s*만\s*원(?![^\n]{0,4}(?:이상|이하|한도|초과))/);
     const mUk = t.match(/일시납[^\d]{0,10}(\d+(?:\.\d+)?)\s*억/);
     const mFnWon = fn.match(/_(\d{5,11})_\d{8}\.pdf$/i);
     if (mWon) {
@@ -26397,60 +26766,99 @@ html.tool:not(.is-mob) .ins>button{
     const mRet = t.match(/(?:연금개시나이|연금개시연령|연금개시|개시나이|개시연령|은퇴)\s*[:：]?\s*(\d{2})\s*세/);
     if (mRet) out.retireAge = Number(mRet[1]);
 
-    // 6) 선택 펀드 (0% 초과 배분 펀드 추출)
-    const fundSec = t.match(/펀드선택내용([\s\S]{0,3500})/);
-    if (fundSec) {
-      const picked = [];
-      const fRe = /([A-Za-z0-9가-힣\(\)\[\]·\-\s]{3,38}?)\s+([1-9]\d{0,2})\s*%/g;
-      let fm;
-      while ((fm = fRe.exec(fundSec[1])) !== null) {
-        const fnm = fm[1].replace(/^.*?(?:투입비율|펀드명|수수료|%|\])\s*/, "").trim();
-        const pct = Number(fm[2]);
-        if (fnm.length >= 3 && pct > 0 && pct <= 100 && !/합계|소계|보수|수수료|위험/.test(fnm)) {
-          picked.push(`${fnm} ${pct}%`);
-          if (picked.length >= 3) break;
-        }
-      }
-      if (picked.length) out.selectedFund = picked.join(", ");
-      // v122: 구조화 펀드 목록 (0% 초과, 최대 6개) + 내장 펀드 코드 매칭
-      const sf = [], seen = {};
-      const fRe2 = /([A-Za-z0-9가-힣\(\)\[\]·\-&\s]{3,38}?)\s+([1-9]\d{0,2})\s*%/g;
-      let m2;
-      while ((m2 = fRe2.exec(fundSec[1])) !== null && sf.length < 6) {
-        const nm = m2[1].replace(/^.*(?:투입비율|펀드명|수수료|%)\s*/, "").trim(), pc = Number(m2[2]);
-        if (nm.length < 3 || pc <= 0 || pc > 100 || /합계|소계|보수|수수료|위험/.test(nm)) continue;
-        const code = window.WSM_FUND && window.WSM_FUND.match ? window.WSM_FUND.match(nm) : null;
-        if (code && seen[code]) continue;
-        if (code) seen[code] = 1;
-        sf.push({ rawName: nm, code: code || "", pct: pc });
-      }
-      if (sf.length) out.selectedFunds = sf;
-    }
-
-    // 7) 추가납입 예시 월 납입금액
+    // 6) 추가납입 예시 월 납입금액
     const mExtra = t.match(/추가납입[\s\S]{0,220}?월\s*납입금액\s*[:：]?\s*([\d,]+)\s*원/);
     if (mExtra) {
       const ev = Number(mExtra[1].replace(/,/g, ""));
       if (ev >= 10000 && ev <= 50000000) out.extraMonthly = Math.round(ev / 10000);
     }
 
-    // 8) 상품유형 자동 인식 (변연 월납 연강형/기본형 · 일시납 기본형/연강형, 변종 미담/미약, 변액저축 2608)
+    // 7) 상품유형 자동 인식 (표지·상단 계약정보 우선 검사 → 하단 세법 각주의 '일시납/기본형' 오인식 방지)
     const prodSrc = t + " " + fn;
-    if (/미담|美談/.test(prodSrc)) out.prodKey = "vul_midam";
-    else if (/미래의\s*약속|미약/.test(prodSrc)) out.prodKey = "vul_miyak";
-    else if (/변액저축|2608/.test(prodSrc)) out.prodKey = "vs_2608";
-    else if (/일시납/.test(prodSrc) && /(?:종신연금|조기집중)/.test(prodSrc) && (out.monthly >= 10000 || /한도\s*없|무제한/.test(prodSrc))) out.prodKey = /(?:연금액\s*강화형|연강형)/.test(prodSrc) ? "va_life_plus" : "va_life_basic";
-    else if (/일시납/.test(prodSrc) && /(?:연금액\s*강화형|연강형)/.test(prodSrc)) out.prodKey = "va_lump_plus";
-    else if (/일시납/.test(prodSrc) && /(?:미래를\s*부탁해|미래를\s*응원해|변액연금)/.test(prodSrc)) out.prodKey = "va_lump_basic";
-    else if (/연금액\s*강화형|연강형/.test(prodSrc)) out.prodKey = "va_plus";
-    else if (/(?:미래를\s*부탁해|미래를\s*응원해|변액연금)/.test(prodSrc) && /기본형/.test(prodSrc)) out.prodKey = "va_basic";
-    else if (/(?:미래를\s*부탁해|미래를\s*응원해|변액연금)/.test(prodSrc)) out.prodKey = "va_plus";
-    else if (/변액종신/.test(prodSrc)) out.prodKey = "vul_midam";
+    const headSrc = fn + " " + t.slice(0, 2200);
+    const explicitLump = /(?:납입기간|납입방법|납입주기)\s*[:：]?\s*일시납|주계약[^\n]{0,90}일시납|일시납\s*(?:기본형|연금액\s*강화형|연강형|보험료)/.test(prodSrc);
+    const isLumpContract = explicitLump || (!out.payYears && (/일시납/.test(headSrc) || /일시납[^\d]{0,8}\d+(?:\.\d+)?\s*억(?![^\n]{0,6}(?:이하|한도|초과))/.test(prodSrc)));
+    const detectProd = (src) => {
+      if (/미담|美談/.test(src)) return "vul_midam";
+      if (/미래의\s*약속|미약/.test(src)) return "vul_miyak";
+      if (/변액저축|2608/.test(src)) return "vs_2608";
+      if (isLumpContract && /(?:종신연금|조기집중)/.test(prodSrc) && (out.monthly >= 10000 || /한도\s*없|무제한/.test(prodSrc))) {
+        return /(?:연금액\s*강화형|연강형)/.test(src) ? "va_life_plus" : "va_life_basic";
+      }
+      if (isLumpContract && /(?:연금액\s*강화형|연강형)/.test(src)) return "va_lump_plus";
+      if (isLumpContract && /(?:미래를\s*부탁해|미래를\s*응원해|변액연금)/.test(src)) return "va_lump_basic";
+      if (/연금액\s*강화형|연강형/.test(src)) return "va_plus";
+      if (/(?:미래를\s*부탁해|미래를\s*응원해|변액연금)/.test(src) && /기본형/.test(src)) return "va_basic";
+      if (/(?:미래를\s*부탁해|미래를\s*응원해|변액연금)/.test(src)) return "va_plus";
+      if (/변액종신/.test(src)) return "vul_midam";
+      return "";
+    };
+    out.prodKey = detectProd(headSrc) || detectProd(prodSrc) || undefined;
+    if (!out.prodKey) delete out.prodKey;
+    if (isLumpContract) out.payYears = 1;
 
-    // 8-2) 생활자금 개시나이 (변액종신 가입안내서)
+    // 7-2) 생활자금 개시나이 (변액종신 가입안내서)
     if (!out.retireAge) {
       const mLiv = t.match(/생활자금[^\d]{0,20}(\d{2})\s*세/);
       if (mLiv) out.retireAge = Number(mLiv[1]);
+    }
+
+    // 8) 선택 펀드 (0% 초과 배분 펀드 추출 — 행 단위 우선 + 텍스트 폴백, 소수점·로마자Ⅱ·+ 기호 지원)
+    const cleanFundNm = (s) => String(s || "")
+      .replace(/^.*?(?:투입비율|펀드명|수수료|위험등급|펀드유형|%)\s*/, "")
+      .replace(/^(?:\d{1,2}\s+)?(?:(?:매우|다소)?(?:높은|낮은|보통)위험\s*\(\d등급\)|[1-6]등급)\s*/, "")
+      .replace(/\s*(?:(?:매우|다소)?(?:높은|낮은|보통)위험\s*\(\d등급\)|[1-6]등급)\s*$/, "")
+      .replace(/^(?:주식형|채권형|혼합형|재간접형|자산배분형)\s+/, "")
+      .trim();
+    const sf = [], seenCodes = {}, seenNames = {};
+    const pushFundCandidate = (rawNm, pctNum) => {
+      const nm = cleanFundNm(rawNm);
+      const pc = Math.round(Number(pctNum));
+      if (nm.length < 3 || !/[가-힣A-Za-z]/.test(nm) || !pc || pc <= 0 || pc > 100 || /합계|소계|보수|수수료|위험|환급|예시|수익률|사업비|최저보증/.test(nm)) return;
+      let code = window.WSM_FUND && window.WSM_FUND.match ? window.WSM_FUND.match(nm) : null;
+      if (code && out.prodKey && window.WSM_FUND && window.WSM_FUND.catalog) {
+        const fObj = window.WSM_FUND.byCode[code];
+        const allowed = filterFundsForProd(window.WSM_FUND.catalog.funds, out.prodKey);
+        if (fObj) {
+          const nk = normFundNm(fObj.name);
+          const pref = allowed.find(x => normFundNm(x.name) === nk);
+          if (pref) code = pref.code;
+        }
+      }
+      if (code && seenCodes[code]) return;
+      if (!code && seenNames[nm]) return;
+      if (code) seenCodes[code] = 1;
+      seenNames[nm] = 1;
+      sf.push({ rawName: nm, code: code || "", pct: pc });
+    };
+    const fundHdrRe = /(?:펀드\s*선택\s*내용|펀드\s*선택\s*현황|펀드\s*별?\s*투입\s*비율|펀드\s*배분(?:\s*비율)?|선택\s*펀드|펀드\s*구성)/;
+    if (Array.isArray(rows) && rows.length) {
+      let inFundSec = false, scanLeft = 0;
+      for (let ri = 0; ri < rows.length && sf.length < 6; ri++) {
+        const line = (Array.isArray(rows[ri]) ? rows[ri].join(" ") : String(rows[ri] || "")).replace(/\s+/g, " ").trim();
+        if (!inFundSec) {
+          if (fundHdrRe.test(line)) { inFundSec = true; scanLeft = 45; }
+          else continue;
+        } else {
+          if (scanLeft-- <= 0 || /해약환급금|예시표|계약자적립액/.test(line) || /\d{1,2}\s*년\s+\d{1,2}\s*세\s+[\d,]{5,}/.test(line)) { inFundSec = false; continue; }
+        }
+        const mRow = line.match(/([A-Za-z0-9가-힣Ⅱ\(\)\[\]·\-&+\s]{3,60}?)\s+([1-9]\d{0,2}(?:\.\d+)?)\s*%/);
+        if (mRow) pushFundCandidate(mRow[1], mRow[2]);
+      }
+    }
+    if (!sf.length) {
+      const fundSec = t.match(/(?:펀드\s*선택\s*내용|펀드\s*선택\s*현황|펀드\s*별?\s*투입\s*비율|펀드\s*배분(?:\s*비율)?|선택\s*펀드|펀드\s*구성)([\s\S]{0,4500})/);
+      if (fundSec) {
+        const fRe2 = /([A-Za-z0-9가-힣Ⅱ\(\)\[\]·\-&+\s]{3,42}?)\s+([1-9]\d{0,2}(?:\.\d+)?)\s*%/g;
+        let m2;
+        while ((m2 = fRe2.exec(fundSec[1])) !== null && sf.length < 6) {
+          pushFundCandidate(m2[1], m2[2]);
+        }
+      }
+    }
+    if (sf.length) {
+      out.selectedFunds = sf;
+      out.selectedFund = sf.slice(0, 3).map(x => `${(x.code && window.WSM_FUND && window.WSM_FUND.byCode[x.code]) ? window.WSM_FUND.byCode[x.code].name : x.rawName} ${x.pct}%`).join(", ");
     }
 
     // 9) 공식 해약환급금 예시표 추출 (기본보험료 기준: 경과기간·나이·납입누계·-2.5%(-1%)·2.5%·3.75%)
@@ -26458,14 +26866,16 @@ html.tool:not(.is-mob) .ins>button{
     const seenYrs = new Set();
     const parseSurrLine = (lineStr) => {
       const s = String(lineStr || "").replace(/\s+/g, " ").trim();
-      const m = s.match(/(\d{1,2})\s*년\s+(\d{1,2})\s*세\s+([\d,]{5,})\s+([\d,]{4,})\s+([\d.]+)%?\s+([\d,]{4,})\s+([\d.]+)%?\s+([\d,]{4,})\s+([\d.]+)%?/);
+      const m = s.match(/(\d{1,2})\s*년\s+(\d{1,2})\s*세\s+([\d,]{5,})\s+(0|[\d,]{4,})\s+([\d.]+)%?\s+(0|[\d,]{4,})\s+([\d.]+)%?\s+(0|[\d,]{4,})\s+([\d.]+)%?/);
       if (!m) return;
       const yr = Number(m[1]), ageV = Number(m[2]);
       const paidWon = Number(m[3].replace(/,/g, ""));
       const negWon  = Number(m[4].replace(/,/g, ""));
       const r25Won  = Number(m[6].replace(/,/g, ""));
       const r375Won = Number(m[8].replace(/,/g, ""));
-      const expectPaid = out.monthly && out.payYears ? Math.min(yr, out.payYears) * 12 * out.monthly * 10000 : 0;
+      const expectPaid = isLumpContract
+        ? (out.monthly ? out.monthly * 10000 : 0)
+        : (out.monthly && out.payYears ? Math.min(yr, out.payYears) * 12 * out.monthly * 10000 : 0);
       if (expectPaid && Math.abs(paidWon - expectPaid) > expectPaid * 0.25) return;
       if (!seenYrs.has(yr) && yr >= 1 && yr <= 65) {
         seenYrs.add(yr);
@@ -26482,7 +26892,7 @@ html.tool:not(.is-mob) .ins>button{
       rows.forEach(r => parseSurrLine(Array.isArray(r) ? r.join(" ") : r));
     }
     if (!officialRows.length) {
-      const surrRe = /(\d{1,2})\s*년\s+(\d{1,2})\s*세\s+([\d,]{5,})\s+([\d,]{4,})\s+([\d.]+)%?\s+([\d,]{4,})\s+([\d.]+)%?\s+([\d,]{4,})\s+([\d.]+)%?/g;
+      const surrRe = /(\d{1,2})\s*년\s+(\d{1,2})\s*세\s+([\d,]{5,})\s+(0|[\d,]{4,})\s+([\d.]+)%?\s+(0|[\d,]{4,})\s+([\d.]+)%?\s+(0|[\d,]{4,})\s+([\d.]+)%?/g;
       let sm;
       while ((sm = surrRe.exec(t)) !== null) parseSurrLine(sm[0]);
     }
@@ -27124,7 +27534,7 @@ html.tool:not(.is-mob) .ins>button{
     const fundText = (p.selectedFund || "").trim();
 
     const payEndAge = isLump ? age : (age + payYears);
-    const bonusAge = prodInfo.key === "va_lump_plus" ? Math.min(retireAge, age + 10) : Math.min(retireAge, payEndAge + 5);
+    const bonusAge = (prodInfo.key === "va_lump_plus" || prodInfo.key === "va_life_plus") ? Math.min(retireAge, age + 10) : Math.min(retireAge, payEndAge + 5);
     const deferYears = Math.max(0, retireAge - payEndAge);
     const totalPrincipal = isLump ? monthly : (monthly * 12 * payYears);
     const totalWithExtra = isLump ? (monthly + extraMonthly) : ((monthly + extraMonthly) * 12 * payYears);
@@ -27156,7 +27566,14 @@ html.tool:not(.is-mob) .ins>button{
         }
       }
       const whoTag = name ? `${name} 고객님 (${age}세 ${gender}) · ` : (hasParsed ? `${age}세 ${gender} 기준 · ` : `${age}세 기준 · `);
-      const fundTag = fundText ? `${fundText}` : "글로벌 MVP 펀드";
+      const FWc = window.WSM_FUND;
+      const activeCodes = Array.isArray(p.fundCodes) && p.fundCodes.length ? p.fundCodes : (Array.isArray(p.selectedFunds) ? p.selectedFunds.map(x => x.code).filter(Boolean) : []);
+      const activeW = Object.assign({}, p.fundWeights || {});
+      (p.selectedFunds || []).forEach(x => { if (x.code && activeW[x.code] == null) activeW[x.code] = x.pct; });
+      const activeFundStr = (FWc && activeCodes.length)
+        ? activeCodes.slice(0, 3).map(c => (FWc.byCode[c] ? FWc.byCode[c].name : c) + (activeW[c] ? ` ${activeW[c]}%` : "")).join(", ")
+        : "";
+      const fundTag = activeFundStr || fundText || "글로벌 MVP 펀드";
       const lead = s1.querySelector(".lead");
       if (lead) {
         lead.innerHTML = `${whoTag}${prodInfo.cat} ${prodInfo.short} · ${premLabel} · ${fundTag} · <span data-k="branch"></span> <span data-k="planner"></span>`;
@@ -27195,7 +27612,7 @@ html.tool:not(.is-mob) .ins>button{
         if (yr === 0) return `${a}세(시작)`;
         if (yr === totalYrs) return `${a}세(${prodInfo.isVul ? "목표" : "개시"})`;
         if (!isLump && yr === payYears) return `${a}세(완납)`;
-        if ((prodInfo.key === "va_plus" && yr === payYears + 5) || (prodInfo.key === "va_lump_plus" && yr === 10)) return `${a}세(보너스)`;
+        if ((prodInfo.key === "va_plus" && yr === payYears + 5) || ((prodInfo.key === "va_lump_plus" || prodInfo.key === "va_life_plus") && yr === 10)) return `${a}세(보너스)`;
         return `${a}세(${yr}년)`;
       });
       const mkSeries = (lbl, rate) => {
@@ -27270,7 +27687,7 @@ html.tool:not(.is-mob) .ins>button{
       svgHtml = svgHtml
         .replace(/24~54세/g, isLump ? `${age}세 일시납` : `${age}~${payEndAge}세`)
         .replace(/월 50만 원 · 30년 적립/g, isLump ? `일시납 ${fmtUkMan(monthly)} 거치` : `월 ${monthly}만 원 · ${payYears}년 적립`)
-        .replace(/54~59세 \+5,076만/g, prodInfo.key === "va_plus" ? `${payEndAge}~${bonusAge}세 보너스 +${fmtShortUk(bonusInfo.total)}` : (prodInfo.key === "va_lump_plus" ? `${age + 5}~${age + 10}세 보너스 +${fmtShortUk(bonusInfo.total)}` : `${payEndAge}~${retireAge}세 장기 거치`))
+        .replace(/54~59세 \+5,076만/g, prodInfo.key === "va_plus" ? `${payEndAge}~${bonusAge}세 보너스 +${fmtShortUk(bonusInfo.total)}` : ((prodInfo.key === "va_lump_plus" || prodInfo.key === "va_life_plus") ? `${age + 5}~${age + 10}세 보너스 +${fmtShortUk(bonusInfo.total)}` : `${payEndAge}~${retireAge}세 장기 거치`))
         .replace(/65세~/g, `${retireAge}세~`)
         .replace(/24세 시작/g, `${age}세 시작`)
         .replace(/54세 완납 \(6% 4\.1억\)/g, isLump ? `${age + 5}세 거치 (6% ${v6Pay})` : `${payEndAge}세 완납 (6% ${v6Pay})`)
@@ -27289,7 +27706,7 @@ html.tool:not(.is-mob) .ins>button{
       ? [
           { label: `3년 (${age + 3}세)`, yr: 3 },
           { label: `5년 (${age + 5}세)`, yr: 5 },
-          { label: `10년 (${age + 10}세${prodInfo.key === "va_lump_plus" ? " · 보너스" : " · 비과세"})`, yr: 10 },
+          { label: `10년 (${age + 10}세${(prodInfo.key === "va_lump_plus" || prodInfo.key === "va_life_plus") ? " · 보너스" : " · 비과세"})`, yr: 10 },
           { label: `${totalYrs}년 (${retireAge}세 · 개시)`, yr: totalYrs, hero: true },
           { label: `${totalYrs + 10}년 (${retireAge + 10}세 · 예시)`, yr: totalYrs + 10 }
         ]
@@ -28112,7 +28529,7 @@ html.tool:not(.is-mob) .ins>button{
         }
         const curM = isLump ? Math.max(500, Number(ptState.monthly) || 5000) : Math.max(10, Number(ptState.monthly) || 30);
         if (isLump && ptState.monthly < 500) ptState.monthly = 5000;
-        if (!isLump && ptState.monthly > 1000) ptState.monthly = 30;
+        if (!isLump && ptState.monthly > 5000) ptState.monthly = 30;
         const maxEx = curM * curProd.extraLimitMult;
         const curEx = Math.min(maxEx, Math.max(0, Number(ptState.extraMonthly) || 0));
         ptState.extraMonthly = curEx;
@@ -28129,6 +28546,7 @@ html.tool:not(.is-mob) .ins>button{
 
         const pInfo = ptState.parsed || {};
         const tags = [];
+        if (pInfo.prodKey && PT_PRODUCTS[pInfo.prodKey]) tags.push(`상품: ${PT_PRODUCTS[pInfo.prodKey].cat} ${PT_PRODUCTS[pInfo.prodKey].short}`);
         if (pInfo.name) tags.push(`고객: ${pInfo.name}`);
         if (pInfo.age) tags.push(`${pInfo.age}세${pInfo.gender ? " " + pInfo.gender : ""}`);
         if (pInfo.monthly) tags.push(isLump ? `일시납 ${fmtUkMan(pInfo.monthly)}` : `월 ${pInfo.monthly.toLocaleString("ko-KR")}만 원`);
@@ -28259,7 +28677,6 @@ html.tool:not(.is-mob) .ins>button{
             '<p>가상·실제 가입설계서 PDF 올리기 (클릭 또는 드롭)</p>' +
             '<small>PDF를 올리면 상품(변액저축 포함)·납기·보험료·공식 해약환급금까지 자동 반영됩니다</small>' +
           '</label>' +
-          '<textarea class="db-pt-paste" id="db-pt-paste" placeholder="또는 가입설계서 내용을 여기에 붙여넣으세요 (선택)"></textarea>' +
           parsedBox +
           `<p class="db-pt-stat" id="db-pt-stat">${flowNote}</p>` +
           `<details class="db-flow"${ptState.flowOpen ? " open" : ""}><summary>장표 흐름 미리보기 (PART 01~05) · 카드에 마우스를 올리면 크게 보여요</summary><div id="db-pt-flow"></div></details>` +
@@ -28321,6 +28738,7 @@ html.tool:not(.is-mob) .ins>button{
             }
             if (!np.terms.includes(ptState.payYears)) ptState.payYears = np.defaultTerm;
             if (ptState.retireAge < ptState.age + (np.isLump ? 5 : ptState.payYears)) ptState.retireAge = ptState.age + (np.isLump ? 10 : ptState.payYears);
+            if (ptState.parsed) { delete ptState.parsed.prodKey; delete ptState.parsed.officialRows; }
             renderSub();
           });
         });
@@ -28372,41 +28790,63 @@ html.tool:not(.is-mob) .ins>button{
         const applyParsed = (txt, srcLabel, rows, meta) => {
           const parsed = parseProposalText(txt, rows, meta, srcLabel);
           if (parsed.prodKey && PT_PRODUCTS[parsed.prodKey]) ptState.prodKey = parsed.prodKey;
-          if (parsed.payYears) ptState.payYears = parsed.payYears;
+          const np = PT_PRODUCTS[ptState.prodKey] || PT_PRODUCTS.va_plus;
+          if (np.isLump) {
+            ptState.payYears = 1;
+          } else if (parsed.payYears) {
+            ptState.payYears = np.terms.includes(parsed.payYears) ? parsed.payYears : np.defaultTerm;
+          } else if (!np.terms.includes(ptState.payYears)) {
+            ptState.payYears = np.defaultTerm;
+          }
           if (parsed.monthly) ptState.monthly = parsed.monthly;
           if (parsed.age) ptState.age = parsed.age;
-          if (parsed.retireAge) ptState.retireAge = parsed.retireAge;
-          if (parsed.extraMonthly) ptState.extraMonthly = 0;
+          if (parsed.retireAge) {
+            ptState.retireAge = parsed.retireAge;
+          } else {
+            const minRet = ptState.age + (np.isLump ? (np.minDefer || 2) : (ptState.payYears + (np.minDefer || 0)));
+            ptState.retireAge = np.isVul ? Math.max(ptState.age + ptState.payYears + 10, 65) : Math.max(minRet, np.isLump ? Math.max(ptState.age + 10, 60) : 60);
+          }
+          ptState.extraMonthly = 0;
+          ptState.fundCodes = [];
+          ptState.fundWeights = {};
           if (parsed.selectedFunds && parsed.selectedFunds.some(x => x.code)) {
-            ptState.fundCodes = []; ptState.fundWeights = {};
             parsed.selectedFunds.forEach(x => { if (x.code && !ptState.fundCodes.includes(x.code)) { ptState.fundCodes.push(x.code); ptState.fundWeights[x.code] = x.pct; } });
           }
-          ptState.parsed = Object.assign({}, ptState.parsed, parsed);
+          pruneFundsForProd(ptState.prodKey, ptState);
+          ptState.parsed = parsed;
           renderSub();
           const newStat = subEl.querySelector("#db-pt-stat");
-          const found = Object.keys(parsed).filter(k => k !== "officialRows").length + (parsed.officialRows ? 1 : 0);
+          const found = Object.keys(parsed).filter(k => k !== "officialRows" && k !== "selectedFunds").length + (parsed.officialRows ? 1 : 0);
           if (newStat) {
             newStat.textContent = found
-              ? `"${srcLabel}"에서 ${found}개 항목을 자동 추출했습니다.`
-              : `"${srcLabel}"에서 자동 인식된 수치가 없어 선택한 상품 템플릿으로 생성됩니다.`;
+              ? `"${srcLabel}"에서 ${found}개 항목을 자동 추출해 반영했습니다.`
+              : `"${srcLabel}"에서 자동 인식된 수치가 없어 위 선택 기준으로 생성됩니다.`;
           }
         };
 
+        const setPtStat = (msg) => {
+          const el = subEl.querySelector("#db-pt-stat");
+          if (el) el.textContent = msg;
+        };
         const fileIn = subEl.querySelector("#db-pt-file");
         const handleFile = (file) => {
           if (!file) return;
-          statEl.textContent = `"${file.name}" 분석 중...`;
+          if (!/\.(pdf|txt)$/i.test(file.name || "")) {
+            setPtStat("PDF 또는 TXT 가입설계서 파일만 올릴 수 있습니다.");
+            return;
+          }
+          setPtStat(`"${file.name}" 분석 중...`);
           if (/\.pdf$/i.test(file.name) && window.WSM && window.WSM.extractPdf) {
             file.arrayBuffer().then(buf => window.WSM.extractPdf(buf)).then(res => {
               const allTxt = (res && res.fullText) || (res && Array.isArray(res.rows) ? res.rows.map(r => (Array.isArray(r) ? r.join(" ") : String(r))).join("\n") : "");
               if (!allTxt.trim() && res && res.scanned) {
-                statEl.textContent = "스캔 이미지형 PDF라 텍스트가 없습니다. PDF 내용을 복사해 붙여넣어 주세요.";
+                setPtStat("스캔 이미지형 PDF라 텍스트를 읽을 수 없습니다. 텍스트가 포함된 가입설계서 PDF를 올려 주세요.");
                 return;
               }
               applyParsed(allTxt, file.name, res && res.rows, res && res.meta);
             }).catch((err) => {
               console.error("PT PDF parse error:", err);
-              statEl.textContent = "PDF 분석 중 오류가 발생했습니다. 내용을 복사해 붙여넣거나 바로 생성해 주세요.";
+              setPtStat("PDF 분석 중 오류가 발생했습니다. 위에서 상품·수치를 직접 선택해 생성해 주세요.");
             });
           } else {
             file.text().then(txt => applyParsed(txt, file.name));
@@ -28420,9 +28860,6 @@ html.tool:not(.is-mob) .ins>button{
           e.preventDefault(); dropEl.style.borderColor = "#94A3B8";
           const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
           if (f) handleFile(f);
-        });
-        subEl.querySelector("#db-pt-paste").addEventListener("input", (e) => {
-          if ((e.target.value || "").trim().length > 10) applyParsed(e.target.value, "붙여넣은 내용");
         });
         ptGo.addEventListener("click", () => {
           const params = curParams();
@@ -28834,7 +29271,7 @@ html.tool:not(.is-mob) .ins>button{
   }
 
   /* 펀드명 → 코드: 코드 일치 → 정규화 이름 일치 → 포함 일치(ETF·AI 접두어 같으면 가산) */
-  function normFundName(x){ return String(x || "").toLowerCase().replace(/\(n[0-9a-z]{3}\)/g, "").replace(/[\s\(\)\[\]·\-_.,/&+%]/g, ""); }
+  function normFundName(x){ return String(x || "").toLowerCase().replace(/Ⅱ/g, "ii").replace(/\(n[0-9a-z]{3}\)/g, "").replace(/[\s\(\)\[\]·\-_.,/&+%]/g, ""); }
   function matchFund(raw){
     raw = String(raw || "").trim(); if (!raw) return null;
     var mc = raw.toUpperCase().match(/\b([NUVW][0-9A-Z]{3})\b/); if (mc && BYCODE[mc[1]]) return mc[1];
@@ -28842,7 +29279,7 @@ html.tool:not(.is-mob) .ins>button{
     var best = null, bs = -1, kEtf = /etf/.test(k), kAi = /ai/.test(k);
     CAT.funds.forEach(function(f){
       var n = normFundName(f.name), sc = -1;
-      if (n === k) sc = 1000;
+      if (n === k) sc = /^N/.test(f.code) ? 1005 : 1000;
       else if (n.indexOf(k) > -1 || k.indexOf(n) > -1) {
         sc = 500 - Math.abs(n.length - k.length);
         if (/etf/.test(n) === kEtf) sc += 40; else sc -= 200;
