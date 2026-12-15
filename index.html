@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v176', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v177', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -12558,13 +12558,13 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     var L=A.rwList;
     if(L===undefined||L===null) h+='<p class="wc-load">보낸 보상을 불러오는 중…</p>';
     else if(!L.length) h+='<p class="wc-empty">아직 보낸 보상이 없어요.</p>';
-    else h+='<ul class="wc-list">'+L.slice(0,20).map(function(x){
+    else h+='<button type="button" class="wc-fold" data-wc="adm-rwfold" aria-expanded="'+(!!A.rwOpen)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>보낸 보상 '+Math.min(20,L.length)+'건 '+(A.rwOpen?'접기':'전체 보기')+'</button>'+(!A.rwOpen?'':'<ul class="wc-list">'+L.slice(0,20).map(function(x){
       var who=x.target?(x.target_name||'회원 한 명'):'전체 회원';
       var hMatch=String(x.item||'').match(/^heart:(\d+)$/);
       var hCnt=+(x.hearts||(hMatch&&hMatch[1])||0);
       var what=[(+x.coins?(+x.coins).toLocaleString('ko-KR')+'코인':''),(hCnt?'하트 '+hCnt+'개':''),(x.egg_kind?(x.egg_name||(P.filter(function(k){ return k.id===x.egg_kind; })[0]||{}).nm||x.egg_kind):'')].filter(Boolean).join(' + ');
       return '<li><div><b>'+esc(x.note||'보상')+'</b><span>'+esc(who)+' · '+esc(what)+' · '+when(x.created_at)+(typeof x.claimed==='number'?' · '+x.claimed+'명 받음':'')+'</span></div></li>';
-    }).join('')+'</ul>';
+    }).join('')+'</ul>');
     return h+'</section>';
   }
   function rwLoad(){
@@ -13877,6 +13877,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     }
     if(a==='adm-n2prev'){ var dn3=admNoticeEnsure(); noticePopStructured(Object.assign({v2:true},dn3),noticePack(dn3),true); return; }
     if(a==='adm-reward') return admReward();
+    if(a==='adm-rwfold'){ C.adm.rwOpen=!C.adm.rwOpen; render(); return; }
     if(a==='adm-bump') return admBump();
     if(a==='adm-maint') return admMaint();
     if(a==='adm-revoke') return admRevoke();
@@ -18067,9 +18068,51 @@ html.pm .pet-strike{display:none!important}
       best:myBest||null, medals:myMd,
       note:'<p class="pc-note">친구가 [친구 목장]에서 내 목장에 들어오면 이 카드가 목장 아래에 함께 보여요.</p>'});
     return '<div class="ps-sec first al">'+card+'</div><div class="ps-sec al"><h4>훈장 진열장</h4><p class="ps-sub">받은 훈장은 목장 왼쪽 아래에 작게 걸려요.</p>'+shelf+'</div>'+
+      lwHTML()+
       '<div class="ps-sec al"><h4>게임 기록 <span class="ps-num">이번 주 기록은 월요일 0시에 새로 시작 · 마감까지 '+weekLeftTxt()+'</span></h4>'+wk+'</div>'+
       '<div class="ps-sec al"><h4>나의 기록</h4><div class="al-tiles">'+tiles.map(function(t){ return '<div><small>'+t[0]+'</small><b>'+t[1]+'</b></div>'; }).join('')+'</div></div>'+
       '<div class="ps-sec al"><h4>목장 추억</h4>'+(tl.length?'<ol class="al-tl">'+tl.map(function(m){ return '<li class="k-'+esc(m.k||'etc')+'"><time>'+esc(m.d)+'</time><span>'+esc(m.t)+'</span></li>'; }).join('')+'</ol>':'')+'</div>';
+  }
+  /* v177: 내 프로필 · 지난주 순위 (rpc leaderboard_last_week, 없으면 내 기록만) */
+  var LW={wk:'',rows:{},busy:false,off:false,err:false,open:''};
+  function prevWeekKey(){ return weekKey(Date.parse(weekKey()+'T00:00:00+09:00')-864e5); }
+  function lwModes(){ return [{id:'week',nm:'주간 합산',unit:'점'},{id:'xpw',nm:'주간 경험치',unit:' XP'}].concat(MG_LIST.map(function(g){ return {id:g.id,nm:g.nm.replace(/\s*\(.*\)$/,''),unit:g.unit}; })); }
+  function lwLoad(force){
+    var n=NET(), u=n&&n.user?n.user():'', pk=prevWeekKey();
+    if(!u||!n.rpc||LW.busy||LW.off) return;
+    if(!force&&LW.wk===pk) return;
+    LW.busy=true; LW.err=false; LW.wk=pk;
+    var modes=lwModes(), left=modes.length, rows={};
+    modes.forEach(function(md){
+      n.rpc('leaderboard_last_week',{p_mode:md.id,p_limit:10}).then(function(d){ rows[md.id]=Array.isArray(d)?d:[]; done(); },function(e){ if(missing(e)) LW.off=true; else LW.err=true; done(); });
+    });
+    function done(){ if(--left>0) return; LW.busy=false; LW.rows=rows; if(shop&&tab==='album') paintShop(); }
+  }
+  function lwMine(id){
+    var pk=prevWeekKey(), g=gwNorm(S.gw), x=xwNorm(S.xw), gp=g.pw&&g.pw.wk===pk?g.pw:null;
+    if(id==='xpw') return x.pw&&x.pw.wk===pk?x.pw.n:0;
+    if(id==='week') return gp?mgPts(gp.s):0;
+    return gp?(gp.s[id]||0):0;
+  }
+  function lwDate(k){ var d=new Date(k+'T00:00:00+09:00'), e=new Date(d.getTime()+6*864e5); var f=function(t){ return (t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일'; }; d=new Date(d.getTime()+9*3600e3); e=new Date(e.getTime()+9*3600e3); return f(d)+' ~ '+f(e); }
+  function lwHTML(){
+    var n=NET(), u=n&&n.user?n.user():'', pk=prevWeekKey(), srv=!!u&&!LW.off&&LW.wk===pk&&!LW.busy&&!LW.err;
+    lwLoad();
+    var adm=isAdmin(), num=function(v,un){ return v?v.toLocaleString('ko-KR')+un:'-'; };
+    var body=lwModes().map(function(md){
+      var rows=srv?(LW.rows[md.id]||[]):null, R=rows?rkExtract(rows):null;
+      if(R&&adm) R.top=R.top.filter(function(r){ return !r.is_me; }).map(function(r,i){ return Object.assign({},r,{rank:i+1}); });
+      var me=R&&!adm?R.me:null, mine=me?rkScore(md.id,me):lwMine(md.id), first=R&&R.top[0];
+      var rk=adm?'<span class="lw-dim">제외</span>':me&&+me.rank>0?'<b class="num">'+me.rank+'</b>위':'-';
+      var open=LW.open===md.id&&R&&R.top.length;
+      var tr='<tr'+(me&&+me.rank>0&&+me.rank<=3?' class="lw-hi"':'')+'><td>'+esc(md.nm)+'</td>'+(srv?'<td class="num">'+rk+'</td>':'')+'<td class="num">'+num(mine,md.unit)+'</td>'+
+        (srv?'<td>'+(first?(R.top.length>1?'<button type="button" class="lw-top" data-lw-open="'+md.id+'" aria-expanded="'+(!!open)+'">':'<span class="lw-top">')+esc(String(first.name||'회원'))+' <small class="num">'+num(rkScore(md.id,first),md.unit)+'</small>'+(R.top.length>1?'</button>':'</span>'):'<span class="lw-dim">기록 없음</span>')+'</td>':'')+'</tr>';
+      if(open) tr+='<tr class="lw-list"><td colspan="4"><ol>'+R.top.slice(0,10).map(function(r){ return '<li'+(r.is_me&&!adm?' class="me"':'')+'><i class="num">'+r.rank+'</i><span>'+esc(String(r.name||'회원'))+'</span><b class="num">'+num(rkScore(md.id,r),md.unit)+'</b></li>'; }).join('')+'</ol></td></tr>';
+      return tr;
+    }).join('');
+    var head='<thead><tr><th>순위</th>'+(srv?'<th>내 순위</th>':'')+'<th>내 기록</th>'+(srv?'<th>1위</th>':'')+'</tr></thead>';
+    var note=!u?'<p class="ps-sub">로그인하면 지난주 순위를 볼 수 있어요.</p>':LW.busy?'<p class="ps-sub">지난주 순위를 불러오는 중이에요.</p>':LW.off?'<p class="ps-sub">지난주 순위 서버를 준비하고 있어요. 지금은 내 기록만 보여요.</p>':LW.err?'<p class="ps-sub">지난주 순위를 불러오지 못했어요. <button type="button" class="mk-link" data-lw-retry>다시 불러오기</button></p>':'';
+    return '<div class="ps-sec al lw"><h4>지난주 순위 <span class="ps-num">'+lwDate(pk)+'</span></h4>'+note+'<table class="al-tbl lw-tbl">'+head+'<tbody>'+body+'</tbody></table></div>';
   }
   /* v138: 찾기 막대(이름 찾기·보유 필터·정렬) */
   var FIND={}, LF={own:'all',sort:'base',g:'all'};
@@ -20146,10 +20189,16 @@ html.pm .pet-strike{display:none!important}
   function xwAdd(n){ n=Math.floor(+n||0); if(n<=0) return; S.xw=xwNorm(S.xw); S.xw.n=Math.min(99999,S.xw.n+n); }
   function weekLeft(){ var k=weekKey(), end=Date.parse(k+'T00:00:00+09:00')+7*864e5; return Math.max(0,end-Date.now()); }
   function weekLeftTxt(){ var ms=weekLeft(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), mi=Math.floor(ms%36e5/6e4); return d?d+'일 '+h+'시간':h?h+'시간 '+mi+'분':Math.max(1,mi)+'분'; }
+  /* v177: 새 주로 넘어갈 때 지난주 기록을 pw{wk,s,n}로 남김(내 프로필 지난주 순위·서버 정산용) */
+  function gwScores(src){ var o={}; if(obj(src)) MG_LIST.forEach(function(x){ var k=x.id, v=Math.floor(+src[k]||0); if(v>0&&v<100000000) o[k]=v; }); return o; }
+  function gwPw(wk,src,n){ return {wk:wk,s:gwScores(src),n:Math.max(0,Math.min(9999,Math.floor(+n||0)))}; }
   function gwNorm(g){ var b={wk:weekKey(),s:{},n:0}; if(!obj(g)) return b; var pay=g.pay?1:0;
-    if(g.wk!==b.wk){ if(typeof g.wk==='string'&&g.wk<b.wk&&(+g.n||0)>=GW_PART.n) pay=1; if(pay) b.pay=1; return b; }
+    if(g.wk!==b.wk){ if(typeof g.wk==='string'&&g.wk<b.wk&&(+g.n||0)>=GW_PART.n) pay=1; if(pay) b.pay=1;
+      if(typeof g.wk==='string'&&g.wk<b.wk){ var pw=gwPw(g.wk,g.s,g.n); if(pw.n||Object.keys(pw.s).length) b.pw=pw; }
+      return b; }
     if(pay) b.pay=1; b.n=Math.max(0,Math.min(9999,Math.floor(+g.n||0)));
-    if(obj(g.s)) MG_LIST.forEach(function(x){ var k=x.id, v=Math.floor(+g.s[k]||0); if(v>0&&v<100000000) b.s[k]=v; }); return b; }
+    if(obj(g.pw)&&typeof g.pw.wk==='string'&&g.pw.wk<b.wk) b.pw=gwPw(g.pw.wk,g.pw.s,g.pw.n);
+    b.s=gwScores(g.s); return b; }
   function gwPay(){ S.gw=gwNorm(S.gw); if(!S.gw.pay) return; delete S.gw.pay; S.coins+=GW_PART.c; save(); paint(); paintShop(); toast('지난주 게임 '+GW_PART.n+'판 이상 참여 보상 · +'+GW_PART.c+' 코인'); }
   function gwBump(gid,score){ S.gw=gwNorm(S.gw); if(!mgDef(gid)) return; S.gw.n=(S.gw.n||0)+1; if(score>(S.gw.s[gid]||0)) S.gw.s[gid]=score; }
   function myWeekTotal(){ S.gw=gwNorm(S.gw); return mgPts(S.gw.s); }
@@ -21012,7 +21061,7 @@ html.pm .pet-strike{display:none!important}
         '<div class="mb-form-row">'+
           '<label class="mb-sec"><input type="checkbox" id="wsm-mb-sec" checked>'+mbIco('',MBI.lock)+'주인만 보기(비밀 편지)</label>'+
           '<div class="mb-acts">'+
-            '<button type="button" class="rc-mini" data-mb-heart="'+esc(targetKey)+'" data-mb-nm="'+esc(targetName)+'"'+(sentHeart?' disabled':'')+' title="내 하트는 줄지 않고 상대에게 하트 1개가 생겨요">'+mbIco('hrt',MBI.heart)+(sentHeart?'오늘 하트 선물함':'하트 선물 (하루 1번)')+'</button>'+
+            '<button type="button" class="rc-mini" data-mb-heart="'+esc(targetKey)+'" data-mb-nm="'+esc(targetName)+'"'+(sentHeart?' disabled':'')+' title="상대에게 하트 1개, 나도 하트 1개 (보너스는 하루 3번까지, 하트 6개까지)">'+mbIco('hrt',MBI.heart)+(sentHeart?'오늘 하트 선물함':'하트 선물 (하루 1번)')+'</button>'+
             '<button type="button" class="rc-mini" data-mb-coin="'+esc(targetKey)+'" data-mb-nm="'+esc(targetName)+'"'+(sentCoin>=50?' disabled':'')+' title="내 코인은 줄지 않고 상대에게 10코인이 생겨요 (하루 50코인 한도)">'+mbIco('cn',MBI.coin)+'10코인 선물 ('+sentCoin+'/50)</button>'+
             '<button type="button" class="ps-btn buy" data-mb-send="'+esc(targetKey)+'" data-mb-nm="'+esc(targetName)+'">편지 넣기</button>'+
           '</div>'+
@@ -21034,6 +21083,16 @@ html.pm .pet-strike{display:none!important}
     if(!shop) return;
     if(MG.running||(MG.cur&&tab==='games')){ var cb=shop.querySelector('[data-ps-coins]'); if(cb) cb.textContent=coinLabel(); return; }
     paintShop();
+  }
+  /* v177: 하트를 선물하면 나도 1개 (하루 HP_SEND_DAY번, 하트 HP_MAX개 넘게는 안 채워짐, 서버가 보내기를 받아 준 뒤에만) */
+  var HP_SEND_DAY=3;
+  function hpSendBack(nm){
+    var d=S.daily[dayK()]||(S.daily[dayK()]={}), used=d.hpSend||0;
+    if(used>=HP_SEND_DAY){ toast(nm+'님에게 하트를 보냈어요 · 선물 보너스는 오늘 '+HP_SEND_DAY+'번을 다 받았어요'); return; }
+    var h=hpSync();
+    if(h.n>=HP_MAX){ toast(nm+'님에게 하트를 보냈어요 · 내 하트가 가득 차 있어 보너스는 다음에 받아요'); return; }
+    d.hpSend=used+1; h.n=Math.min(HP_MAX,h.n+1); if(h.n>=HP_MAX) h.at=Date.now();
+    save(); paint(); paintShopSoft(); toast(nm+'님에게 하트를 보냈어요 · 나도 하트 +1 (오늘 '+d.hpSend+'/'+HP_SEND_DAY+')');
   }
   function mailRecv(p){
     if(!p||!p.kind) return;
@@ -22668,8 +22727,8 @@ html.pm .pet-strike{display:none!important}
         if(dH['mh_'+v]){ toast('오늘 이미 하트를 선물했어요.'); return; }
         dH['mh_'+v]=1;
         var nmH=b.getAttribute('data-mb-nm')||'친구';
-        var nH=mbNet(); if(nH&&MB.err!=='missing') nH.rpc('mail_send',{p_rid:v,p_kind:'heart',p_txt:'',p_secret:true}).then(function(r){ r=Array.isArray(r)?r[0]:r; if(r&&r.error==='limit') toast('오늘은 이미 하트를 선물했어요.'); },function(e){ if(missing(e)) MB.err='missing'; });
-        gainXp('mail',10,30); save(); paintShop(); toast(nmH+'님에게 하트 1개를 선물했어요 (내 하트는 줄지 않아요)'); return;
+        var nH=mbNet(); if(nH&&MB.err!=='missing') nH.rpc('mail_send',{p_rid:v,p_kind:'heart',p_txt:'',p_secret:true}).then(function(r){ r=Array.isArray(r)?r[0]:r; if(r&&r.error==='limit'){ toast('오늘은 이미 하트를 선물했어요.'); return; } if(r&&r.error) return; hpSendBack(nmH); },function(e){ if(missing(e)) MB.err='missing'; });
+        gainXp('mail',10,30); save(); paintShop(); toast(nmH+'님에게 하트 1개를 선물했어요'); return;
       }
       if((v=b.getAttribute('data-mb-coin'))){
         var dC=S.daily[dayK()]||(S.daily[dayK()]={});
@@ -22749,6 +22808,8 @@ html.pm .pet-strike{display:none!important}
       if(b.hasAttribute('data-rv-reload')){ RV.err=''; rvLoad(true); return; }
       if(b.hasAttribute('data-ps-rk')){ rankLoad(true); return; }
       if((v=b.getAttribute('data-rk-mode'))){ RK.mode=v; RK.pv=null; paintShop(); rankLoad(); return; }
+      if((v=b.getAttribute('data-lw-open'))){ LW.open=LW.open===v?'':v; paintShop(); return; }
+      if(b.hasAttribute('data-lw-retry')){ lwLoad(true); paintShop(); return; }
       if((v=b.getAttribute('data-rk-gspan'))){ RK.gspan=(v==='all'?'all':'week'); RK.pv=null; paintShop(); rankLoad(); return; }
       if((v=b.getAttribute('data-rk-pv'))){
         var pva=v.split('|'), nPv={ctx:pva[0],spec:pva[1],title:pva.slice(2).join('|')};
@@ -27380,6 +27441,28 @@ html .toolbar #bAudit.aud-high,html .toolbar #bMore.aud-high{background:#F26522!
   .rc-zone-pill{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;padding:4px 8px}
   .rc-stage .rc-hint{font-size:11px}
 }
+</style>
+<style id="wsm-lw177">
+.lw-tbl td:nth-child(n+2),.lw-tbl th:nth-child(n+2){white-space:nowrap}
+.lw-tbl tr.lw-hi td{background:#FFF7ED}
+.lw-tbl .lw-dim{color:#94A3B8;font-size:12px}
+.lw-top{border:0;background:none;padding:0;font:inherit;color:#111827;text-align:left;cursor:pointer}
+button.lw-top{text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
+button.lw-top:hover{text-decoration-color:#0E2A47}
+.lw-tbl .lw-top small{display:inline;color:#5B6472;font-size:12px;margin-left:2px}
+.lw-list td{padding:4px 8px 10px;background:#F7F8FA}
+.lw-list ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lw-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;font-size:12.5px}
+.lw-list li i{font-style:normal;font-weight:700;color:#5B6472}
+.lw-list li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lw-list li.me{background:#fff;box-shadow:0 0 0 1px #F26522}
+@media (max-width:640px){.lw-tbl{font-size:12px}.lw-tbl td,.lw-tbl th{padding:6px 4px}}
+</style>
+<style id="wsm-rwfold177">
+.wc-fold{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 10px;border:1px solid #D5DAE1;border-radius:8px;background:#fff;color:#1F2A37;font:600 13px/1 inherit;cursor:pointer}
+.wc-fold:hover{border-color:#0E2A47;color:#0E2A47}
+.wc-fold svg{width:12px;height:12px;transition:transform .15s ease-out}
+.wc-fold[aria-expanded=true] svg{transform:rotate(180deg)}
 </style>
 </body>
 </html>
