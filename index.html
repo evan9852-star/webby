@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v160', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v161', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -24734,6 +24734,23 @@ html.tool:not(.is-mob) .ins>button{
         list.forEach(sl => parts.push({ id: sl.id, step: S.label, badge: S.label + " · " + m.label, note: sl.note || "", html: sl.html }));
       });
     });
+    if (stage === "AP") { // v161: AP 맨 앞 표지 · 맨 끝 마무리
+      const secNm = SEC_ORDER.filter(sk => dbState.sectors.includes(sk) || AP_SECTORS[sk].mods.some(k => dbState.modules.includes(k))).map(sk => AP_SECTORS[sk].label);
+      const secTxt = secNm.length ? secNm.join(" · ") : "주식 · 배당 · 부동산 · 연금";
+      parts.unshift({ id: "ap_cover", step: "", badge: "표지", note: "AP 표지: 오늘 살펴볼 상품군(" + secTxt + ")을 먼저 안내합니다.",
+        html: `<section class="slide dark" id="ap_cover" data-label="표지">
+  <p class="eyebrow r" style="--i:0"><span data-k="date"></span> · 자산 섹터별 안내</p>
+  <h1 class="r" style="--i:1">내 돈에 맞는<br><span class="o">상품군 비교</span></h1>
+  <p class="lead r" style="--i:2">${secTxt} · <span data-k="branch"></span> <span data-k="planner"></span></p>
+</section>` });
+      parts.push({ id: "ap_end", step: "", badge: "마무리", note: "AP 마무리: 오늘 본 상품군 가운데 먼저 시작할 계좌를 고르고 다음 상담 일정을 정합니다.",
+        html: `<section class="slide dark" id="ap_end" data-label="마무리 · Q&amp;A">
+  <p class="eyebrow r" style="--i:0">오늘 살펴본 상품군 · ${secTxt}</p>
+  <h1 class="r" style="--i:1">Q &amp; A</h1>
+  <p class="lead r" style="--i:2">궁금한 점을 편하게 질문해 주세요. 먼저 시작할 계좌와 다음 상담 일정을 함께 정하겠습니다.</p>
+  <p class="lead r" style="--i:3"><span data-k="branch"></span> <span data-k="planner"></span></p>
+</section>` });
+    }
     if (stage === "C") parts.push({ id: "c_close", step: "최종정리", note: "C(클로징): 선택한 상품군 최종 정리 및 실행 전 필수 확인.", html: buildCloseSlide(dbState.modules) });
     return parts;
   }
@@ -25189,20 +25206,17 @@ html.tool:not(.is-mob) .ins>button{
          <p class="fineprint r" style="--i:3">* 약관상 공제비용·보너스 기준 시뮬레이션 예시이며, 투자 수익률과 거치기간에 따라 역전 시점이 달라집니다.</p>`);
 
       // 3) 4가지 연금지급형태
-      pushSlide("sp_3", "4가지 연금지급형태", "상품특성", false,
-        "연금개시 전날까지 자유롭게 선택·변경 가능한 4가지 연금지급형태(조기집중 종신·확정·상속·투자실적)를 비교합니다.",
-        `<p class="sub r" style="--i:0">미래에셋생명 변액연금보험 · 연금개시 전날까지 선택 및 변경 가능</p>
-         <h2 class="r" style="--i:1">은퇴 시점 상황에 맞춰 <span class="hl">4가지 수령 방식</span>을 고릅니다</h2>
-         <table class="ftbl t-zebra r" style="--i:2">
-           <thead><tr><th>지급 형태</th><th>핵심 수령 방식</th><th>가입·개시 시 유의사항</th></tr></thead>
-           <tbody>
-             <tr class="hero"><td><b>조기집중 종신연금형</b></td><td>기대여명 기간 <b>2~3배</b> 집중 수령, 이후 1배 종신</td><td>개시 후 중도 해지 불가 · 45~85세 개시</td></tr>
-             <tr><td><b>확정연금형</b></td><td>5 · 10 · 15 · 20년 또는 100세까지 확정 수령</td><td>20~90세 개시 · 공시이율 적용</td></tr>
-             <tr><td><b>상속연금형</b></td><td>생존 중 이자 수령, 사망 시 적립액 유가족 승계</td><td>종신형 또는 만기(10·15·20·30년) 선택</td></tr>
-             <tr><td><b>투자실적연금형</b></td><td>연금 개시 후에도 <b>특별계정(펀드) 운용</b> 지속</td><td>기간확정(5년↑)·균등분할 · <b>최저보증 없음</b></td></tr>
-           </tbody>
-         </table>
-         <div class="keyline r" style="--i:3">공시이율 최저보증(10년 미만 1.0% · 10년 이상 0.5%) 적용 — 단, <b>투자실적연금형은 실적 연동(최저보증 없음)</b></div>`);
+      pushSlide("sp_3", "투자실적연금형", "상품특성", false,
+        "4가지 연금지급형태 중 투자실적연금형을 강조합니다. 연금 개시 후에도 72종 펀드 운용·연 12회 펀드 변경이 이어지며, 최저보증이 없어 실적에 따라 연금액이 달라집니다.",
+        `<p class="sub r" style="--i:0">미래에셋생명 변액연금보험 · 4가지 연금지급형태 중 투자실적연금형</p>
+         <h2 class="r" style="--i:1">연금 받는 중에도 <span class="hl">펀드 운용</span>이 이어집니다</h2>
+         <div class="rail c3 r" style="--i:2">
+           <div><p class="stat accent">72<span class="u">종</span></p><p class="cap"><b>개시 후에도 펀드 운용</b>은퇴 뒤에도 시장 성장에 계속 참여</p></div>
+           <div><p class="stat">12<span class="u">회</span></p><p class="cap"><b>연 12회 펀드 변경 무료</b>받는 중에도 펀드 변경 · 자동재배분</p></div>
+           <div><p class="stat">5<span class="u">년↑</span></p><p class="cap"><b>기간확정 · 균등분할</b>정한 기간 동안 적립금을 나눠 수령</p></div>
+         </div>
+         <div class="keyline r" style="--i:3">다른 3가지(조기집중 종신 · 확정 · 상속)는 공시이율 적용 · <b>투자실적연금형은 실적 연동(최저보증 없음)</b></div>
+         <p class="fineprint r" style="--i:4">* 연금액은 펀드 실적에 따라 달라지며 원금 손실이 생길 수 있습니다. 개시 전날까지 수령 방식을 바꿀 수 있고, 세부 요건은 약관을 따릅니다.</p>`);
 
       // 4) 추가납입 200% (수수료 0%) 효과
       const fee1 = 21.13;
@@ -25280,20 +25294,17 @@ html.tool:not(.is-mob) .ins>button{
          </table>
          <p class="fineprint r" style="--i:3">* 약관상 공제비용·보너스 구조 기준 시뮬레이션 예시치입니다.</p>`);
 
-      pushSlide("sp_4", "4가지 연금지급형태", "상품특성", false,
-        "변액연금 기본형에서도 조기집중 종신·확정·상속·투자실적연금형 4가지 수령 방식을 개시 전날까지 자유롭게 선택할 수 있습니다.",
-        `<p class="sub r" style="--i:0">미래에셋생명 변액연금보험 · 연금개시 전날까지 선택 및 변경 가능</p>
-         <h2 class="r" style="--i:1">은퇴 시점 상황에 맞춰 <span class="hl">4가지 수령 방식</span>을 고릅니다</h2>
-         <table class="ftbl t-zebra r" style="--i:2">
-           <thead><tr><th>지급 형태</th><th>핵심 수령 방식</th><th>가입·개시 시 유의사항</th></tr></thead>
-           <tbody>
-             <tr class="hero"><td><b>조기집중 종신연금형</b></td><td>기대여명 기간 <b>2~3배</b> 집중 수령, 이후 1배 종신</td><td>개시 후 중도 해지 불가 · 45~85세 개시</td></tr>
-             <tr><td><b>확정연금형</b></td><td>5 · 10 · 15 · 20년 또는 100세까지 확정 수령</td><td>20~90세 개시 · 공시이율 적용</td></tr>
-             <tr><td><b>상속연금형</b></td><td>생존 중 이자 수령, 사망 시 적립액 유가족 승계</td><td>종신형 또는 만기(10·15·20·30년) 선택</td></tr>
-             <tr><td><b>투자실적연금형</b></td><td>연금 개시 후에도 <b>특별계정(펀드) 운용</b> 지속</td><td>기간확정(5년↑)·균등분할 · <b>최저보증 없음</b></td></tr>
-           </tbody>
-         </table>
-         <div class="keyline r" style="--i:3">공시이율 최저보증(10년 미만 1.0% · 10년 이상 0.5%) — <b>투자실적연금형은 실적 연동(최저보증 없음)</b></div>`);
+      pushSlide("sp_4", "투자실적연금형", "상품특성", false,
+        "기본형에서도 투자실적연금형을 고를 수 있습니다. 연금 개시 후에도 72종 펀드 운용·연 12회 펀드 변경이 이어지며, 최저보증이 없어 실적에 따라 연금액이 달라집니다.",
+        `<p class="sub r" style="--i:0">미래에셋생명 변액연금보험 · 4가지 연금지급형태 중 투자실적연금형</p>
+         <h2 class="r" style="--i:1">연금 받는 중에도 <span class="hl">펀드 운용</span>이 이어집니다</h2>
+         <div class="rail c3 r" style="--i:2">
+           <div><p class="stat accent">72<span class="u">종</span></p><p class="cap"><b>개시 후에도 펀드 운용</b>은퇴 뒤에도 시장 성장에 계속 참여</p></div>
+           <div><p class="stat">12<span class="u">회</span></p><p class="cap"><b>연 12회 펀드 변경 무료</b>받는 중에도 펀드 변경 · 자동재배분</p></div>
+           <div><p class="stat">5<span class="u">년↑</span></p><p class="cap"><b>기간확정 · 균등분할</b>정한 기간 동안 적립금을 나눠 수령</p></div>
+         </div>
+         <div class="keyline r" style="--i:3">다른 3가지(조기집중 종신 · 확정 · 상속)는 공시이율 적용 · <b>투자실적연금형은 실적 연동(최저보증 없음)</b></div>
+         <p class="fineprint r" style="--i:4">* 연금액은 펀드 실적에 따라 달라지며 원금 손실이 생길 수 있습니다. 개시 전날까지 수령 방식을 바꿀 수 있고, 세부 요건은 약관을 따릅니다.</p>`);
 
       pushSlide("sp_5", "추납 200% · 납입유연 · 비과세", "상품특성", false,
         "기본형에 추가납입(수수료 0%)을 결합하면 1~7년 실효 사업비가 3%대까지 내려가며, 납입유연·비과세 혜택까지 동일하게 누립니다.",
@@ -26229,7 +26240,7 @@ html.tool:not(.is-mob) .ins>button{
     }
 
     const cfgL = { display: { title: title }, slides: slidesCfg };
-    if (stage === "PT") { // v124: 표지 상담일만 오늘 날짜(펀드 기준일은 공시 데이터 그대로)
+    if (stage === "PT" || stage === "AP") { // v124: 표지 상담일만 오늘 날짜(펀드 기준일은 공시 데이터 그대로) · v161 AP 표지도
       const d = new Date(), z = n => ("0" + n).slice(-2);
       cfgL.planner = { date: d.getFullYear() + ". " + z(d.getMonth() + 1) + ". " + z(d.getDate()) };
     }
