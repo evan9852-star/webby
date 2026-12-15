@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v159', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v160', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -15685,7 +15685,7 @@ html.pm .pet-strike{display:none!important}
     {id:'tea',nm:'티타임',p:60},{id:'ade',nm:'아이스 아메리카노',p:80},{id:'bung',nm:'붕어빵 나누기',p:100}];
   var BASIC=['cheek','hifive','nap'];
   /* v109: 펫 데이터를 읽을 때(norm) 쓰는 상수는 맨 위에 — 아래에 두면 새로고침 때 gwNorm·hpNorm이 오류를 내 펫 데이터가 초기화됨 */
-  var MG_W={pingpong:2,blockblast:1,crossy:80,stairs:8,apple:100}; var BOOST={c:[{m:1.5,p:30},{m:1.8,p:50},{m:2,p:70}],x:[{m:1.5,p:40},{m:1.8,p:70},{m:2,p:100}]}, BOOST_MS=600000, BOOST_MAX=6, BOOST_XDAY=3; var HEART_SHOP_COST=20, PROP_GACHA_COST=50, PROP_GACHA_DUP=20, DUEL_STAKE=20, XMAS_END=Date.parse('2026-12-25T23:59:59+09:00');
+  var MG_W={pingpong:2,blockblast:1,crossy:80,stairs:8,apple:130}; var BOOST={c:[{m:1.5,p:30},{m:1.8,p:50},{m:2,p:70}],x:[{m:1.5,p:40},{m:1.8,p:70},{m:2,p:100}]}, BOOST_MS=600000, BOOST_MAX=6, BOOST_XDAY=3; var HEART_SHOP_COST=20, PROP_GACHA_COST=50, PROP_GACHA_DUP=20, DUEL_STAKE=20, XMAS_END=Date.parse('2026-12-25T23:59:59+09:00');
   var GACHA_HP_P=0.05;
   var HP_MAX=6, HP_MS=300000, HP_WORK={imp:{n:2,day:3,nm:'자료로 덱 만들기'},exp:{n:1,day:2,nm:'덱 내보내기'}};
   var LIM={login:[15,1,'출석'],import_deck:[10,2,'덱 가져오기'],export_deck:[10,2,'덱 내보내기'],save_deck:[5,2,'덱 저장'],social:[5,2,'동료와 놀기']};
@@ -19952,20 +19952,20 @@ html.pm .pet-strike{display:none!important}
   function rkModeDef(id){ for(var i=0;i<RK_MODES.length;i++) if(RK_MODES[i].id===id) return RK_MODES[i]; return RK_MODES[0]; }
   /* v107: 합산·주간 순위 배수 — 볼링은 단독 순위 전용 (v149: 핑퐁 ×2로 합산 복귀) */
   function mgPts(o){ var t=0; Object.keys(MG_W).forEach(function(k){ t+=(+(o&&o[k])||0)*MG_W[k]; }); return Math.round(t); }
-  function mgWTxt(){ return '핑퐁 ×2 · 블록 ×1 · 계단 ×8 · 길 건너기 ×80 · 사과게임 ×100 (볼링은 단독 순위)'; }
+  function mgWTxt(){ return '핑퐁 ×2 · 블록 ×1 · 계단 ×8 · 길 건너기 ×80 · 사과게임 ×130 (볼링은 단독 순위)'; }
   function rkMultBarHTML(){
     return '<div class="rk-mult-bar"><b>합산 배수</b>'+
       '<span class="rk-mult-chip">핑퐁 <em>×2</em></span>'+
       '<span class="rk-mult-chip">블록 <em>×1</em></span>'+
       '<span class="rk-mult-chip">계단 <em>×8</em></span>'+
       '<span class="rk-mult-chip">길 건너기 <em>×80</em></span>'+
-      '<span class="rk-mult-chip">사과게임 <em>×100</em></span>'+
+      '<span class="rk-mult-chip">사과게임 <em>×130</em></span>'+
       '<span class="rk-mult-chip">볼링 <em>단독 순위</em></span>'+
       '</div>';
   }
   function rkGuideHTML(){
     return '<div class="rk-guide">'+
-      '<div class="rk-guide-c"><b>이번 주 합산</b><span>매주 월요일 0시 초기화 · 4개 게임 주간 최고 기록을 배수로 환산해 더해요</span></div>'+
+      '<div class="rk-guide-c"><b>이번 주 합산</b><span>매주 월요일 0시 초기화 · 5개 게임 주간 최고 기록을 배수로 환산해 더해요</span></div>'+
       '<div class="rk-guide-c"><b>게임별 주간</b><span>6개 게임 모두 매주 1~5위 한정 보상을 따로 드려요 (볼링 포함)</span></div>'+
       '<div class="rk-guide-c"><b>게임 합산 · 경험치</b><span>초기화 없이 누적되는 명예 순위예요 · 최고 기록은 추억 앨범에 남아요</span></div>'+
     '</div>';
