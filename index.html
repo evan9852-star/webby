@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v175', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v176', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -27359,6 +27359,27 @@ html .toolbar #bAudit.aud-high,html .toolbar #bMore.aud-high{background:#F26522!
 .st-m{zoom:var(--mz);width:min(660px,calc(94vw / var(--mz)))!important;max-width:none!important;max-height:calc(90dvh / var(--mz))!important}
 .imp-m{zoom:var(--mz);width:min(1160px,calc(95vw / var(--mz)));max-height:calc(92dvh / var(--mz))}
 .imp-gate .cm{zoom:var(--mz);max-width:calc(94vw / var(--mz))}
+</style>
+<style id="wsm-mob176">
+/* v176: 목장 안내 문구가 어떤 배경에서도 읽히게 */
+.rc-stage .rc-hint{left:10px;right:10px;bottom:8px;width:fit-content;max-width:calc(100% - 20px);padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.86)!important;color:#334155!important;font-size:12px;line-height:1.45;z-index:2}
+/* v176: 휴대폰(세로)에서 펫 창이 화면 밖으로 넘치지 않게 */
+@media (max-width:640px){
+  .pet-shop{overflow-x:hidden}
+  .ps-hd{flex-wrap:wrap;row-gap:8px;column-gap:8px}
+  .ps-hd h3{order:0;flex:1 1 auto;min-width:0;display:flex;align-items:center;white-space:nowrap}
+  .ps-hd .lv-pill{flex:none;white-space:nowrap;margin-left:6px}
+  .ps-hd .ps-bal{order:1;flex:none;white-space:nowrap}
+  .ps-hd .ps-x{order:2;flex:none}
+  .ps-hd::after{content:"";order:3;flex-basis:100%;height:0}
+  .ps-hd .ps-mode-btn{order:4;flex:1 1 0;min-width:0;justify-content:center;height:32px;padding:0 8px}
+  .ps-adm-bar{margin:8px -14px 0;padding:0 14px}
+  .ps-tabs{gap:16px}
+  .rc-zone-nav{top:8px;left:8px;right:8px;gap:6px}
+  .rc-zone-btn{flex:none;white-space:nowrap;height:26px;padding:0 8px;font-size:11px}
+  .rc-zone-pill{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;padding:4px 8px}
+  .rc-stage .rc-hint{font-size:11px}
+}
 </style>
 </body>
 </html>
