@@ -12029,7 +12029,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v168', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v169', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20488,6 +20488,7 @@ html.pm .pet-strike{display:none!important}
   }
   function mkClaimServer(){
     var n=NET(); if(!n||!n.rpc||!n.user()) return;
+    if(mkDuelLock()) return;
     n.rpc('pet_market_claim',{}).then(function(rows){
       if(!Array.isArray(rows)||!rows.length) return;
       var gotEgg=0, gotCoin=0;
@@ -20532,8 +20533,12 @@ html.pm .pet-strike{display:none!important}
     var mm=Math.floor(rem/60), ss=rem%60;
     return rem>0?(mm+':'+(ss<10?'0':'')+ss):'마감';
   }
+  /* v169: 결투 중(수락~정산)에는 거래소 등록·입찰·구매·취소·낙찰 수령을 막음 — 강탈 대상 알을 거래소로 빼돌리거나 목장을 채워 강탈 알이 사라지는 것 방지 */
+  function mkDuelLock(){ return typeof DUEL!=='undefined'&&DUEL&&['ACCEPTED','IN_GAME','STEAL_PICK','STEAL_WAIT'].indexOf(DUEL.state)>=0; }
+  function mkDuelBlock(){ if(!mkDuelLock()) return false; toast('결투가 끝난 뒤에 거래소를 쓸 수 있어요'); return true; }
   function mkFindById(id){ for(var i=0;i<MK.items.length;i++) if(String(MK.items[i].id)===String(id)) return MK.items[i]; return null; }
   function mkCreate(eggId,mode,price,wantKind,buyout,mins){
+    if(mkDuelBlock()) return;
     var eg=eggById(eggId);
     if(!eg||eg.id===S.ranch.main||S.ranch.eggs.length<=1){ toast('대표 알을 제외하고 2마리 이상일 때 등록할 수 있어요'); return; }
     price=Math.max(0,Math.min(99999,Math.floor(+price||0)));
@@ -20561,6 +20566,7 @@ html.pm .pet-strike{display:none!important}
     },function(e){ toast('등록하지 못했어요: '+(e&&e.message||'오류')); });
   }
   function mkBid(id,step){
+    if(mkDuelBlock()) return;
     var it=mkFindById(id); if(!it||it.mode!=='auction') return;
     var minBid=(it.bidder_id?(+it.cur_bid||+it.price)+5:(+it.price||5));
     var amt=step?Math.max(minBid,(+it.cur_bid||+it.price)+step):minBid;
@@ -20586,6 +20592,7 @@ html.pm .pet-strike{display:none!important}
     },function(e){ toast('입찰 실패: '+(e&&e.message||'이미 더 높은 입찰이 있어요')); marketLoad(true); });
   }
   function mkBuy(id){
+    if(mkDuelBlock()) return;
     var it=mkFindById(id); if(!it) return;
     var cost=it.mode==='auction'?(+it.buyout||0):(+it.price||0);
     if(it.mode==='auction'&&!cost) return;
@@ -20626,6 +20633,7 @@ html.pm .pet-strike{display:none!important}
     },function(e){ toast('거래 실패: '+(e&&e.message||'이미 종료된 매물이에요')); marketLoad(true); });
   }
   function mkCancel(id){
+    if(mkDuelBlock()) return;
     var it=mkFindById(id); if(!it) return;
     if(!confirm('이 등록을 취소하고 알을 돌려받을까요?')) return;
     if(MK.demo){
@@ -22237,6 +22245,7 @@ html.pm .pet-strike{display:none!important}
         }
       }
       save(); paint(); paintShop();
+      setTimeout(mkClaimServer,1500);
     }
     if(DUEL.flash) DUEL.flash(title);
     if(outcome!=='draw'&&(reason==='ok'||reason==='miss')&&triedK){
