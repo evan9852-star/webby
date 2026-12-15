@@ -12046,7 +12046,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v164', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v165', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -15934,6 +15934,7 @@ html.pm .pet-strike{display:none!important}
     var mbsz=+d.mbS; mbsz=(isFinite(mbsz)&&mbsz>=RC_PSZ[0]-.001&&mbsz<=RC_PSZ[1]+.001&&Math.abs(mbsz-1)>.001)?Math.round(mbsz*100)/100:0;
     var outD={theme:zt[0],zt:zt,ownedThemes:ot,ownedProps:op,placed:pl,cap:cap,zone:zn,mbSkin:mbs,mbHide:d.mbHide?1:0,mbPos:mbp,ownedMbSkins:oms};
     if(mbsz) outD.mbS=mbsz; /* v148: 우체통 크기 배율 */
+    var mbr=Math.floor(+d.mbRead||0); if(mbr>0) outD.mbRead=mbr; /* v165: 우체통 읽음 시각 */
     return outD;
   }
   function blankRanch(){ return {eggs:[{id:'e0',k:'cream',n:''}],main:'e0',out:['e0'],dex:['cream'],maxOut:4,decor:blankDecor()}; }
@@ -20908,19 +20909,26 @@ html.pm .pet-strike{display:none!important}
   }
   function mailListFor(targetKey){
     if(targetKey==='me'){
-      if(MB.inbox) return MB.inbox.filter(function(m){ return m.kind==='note'; }).map(function(m){ return {id:m.id,from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,at:String(m.created_at||'').slice(0,10)}; });
+      if(MB.inbox) return MB.inbox.filter(function(m){ return m.kind==='note'; }).map(function(m){ return {id:m.id,from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,at:String(m.created_at||'').slice(0,10),ts:Date.parse(m.created_at)||0}; });
       return (Array.isArray(S.mail)?S.mail:[]).filter(function(m){ return m.to==='me'; });
     }
     var pb=MB.pub[targetKey];
-    if(pb) return pb.items.map(function(m){ return {id:m.id,from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,mine:!!m.mine,at:String(m.created_at||'').slice(0,10)}; });
+    if(pb) return pb.items.map(function(m){ return {id:m.id,from:m.from_name||'회원',txt:m.txt||'',secret:!!m.secret,mine:!!m.mine,at:String(m.created_at||'').slice(0,10),ts:Date.parse(m.created_at)||0}; });
     return (Array.isArray(S.mail)?S.mail:[]).filter(function(m){ return m.to===targetKey; }).map(function(m){ return Object.assign({mine:true},m); });
   }
   function mailCount(targetKey){
     if(targetKey!=='me'&&MB.pub[targetKey]) return MB.pub[targetKey].count;
     return mailListFor(targetKey).length;
   }
+  /* v165: 주인이 [모두 읽음]을 누른 뒤 온 편지만 숫자로 (decor.mbRead, 친구 목장에도 그대로 보임) */
+  function mbReadAt(targetKey){ var dc=targetKey==='me'?(S.ranch&&S.ranch.decor):(RV.data&&RV.data.ranch&&RV.data.ranch.decor); return +(dc&&dc.mbRead)||0; }
+  function mbUnread(targetKey){
+    var r=mbReadAt(targetKey); if(!r) return mailCount(targetKey);
+    if(targetKey!=='me'&&!(MB.pub[targetKey]&&MB.pub[targetKey].items)) return 0;
+    return mailListFor(targetKey).filter(function(m){ return (+m.ts||+m._ts||Date.parse(m.at)||0)>r; }).length;
+  }
   function mbBoxHTML(targetKey,skinOverride){
-    var st=mailStage(mailCount(targetKey)), c=mailCount(targetKey);
+    var st=mailStage(mailCount(targetKey)), c=mbUnread(targetKey);
     var dc=targetKey==='me'?(S.ranch&&S.ranch.decor):(RV.data&&RV.data.ranch&&RV.data.ranch.decor);
     var sk=skinOverride||(dc&&dc.mbSkin)||'red';
     var pos=dc&&dc.mbPos&&isFinite(+dc.mbPos.x)&&isFinite(+dc.mbPos.y)?dc.mbPos:null;
@@ -20969,8 +20977,8 @@ html.pm .pet-strike{display:none!important}
     var note=MB.err==='missing'?'<p class="mb-note">편지함 서버를 준비하고 있어요. 지금은 이 기기에서 쓴 편지만 보여요.</p>':'';
     var resetBtn=isMe&&dc.mbPos?'<button type="button" class="rc-mini" data-mb-pos-reset title="우체통을 기본 위치로 돌려놓아요">위치 초기화</button>':'';
     var visBtn=isMe?'<button type="button" class="rc-mini" data-mb-toggle-vis aria-pressed="'+(!dc.mbHide)+'">'+(dc.mbHide?'목장 우체통 꺼짐':'목장 우체통 켜짐')+'</button>':'';
-    return '<section class="mb-panel'+(inModal?' in-modal':'')+'"><div class="mb-hd"><span class="mb-hd-ic">'+mbSvg(st.lv,sk)+'</span><div class="mb-hd-t"><b>'+(isMe?'내 목장 우체통':esc(targetName)+'님 목장 우체통')+'</b><small>'+st.nm+' · 편지 '+mailCount(targetKey)+'통'+(isMe?' · 우체통을 끌어 위치를 옮길 수 있어요':'')+'</small></div>'+
-      '<div class="mb-hd-acts">'+resetBtn+visBtn+(inModal?'<button type="button" class="mb-x" data-mb-close aria-label="닫기">닫기</button>':'')+'</div></div>'+note+(isMe?mbSkinRowHTML():'')+form+mbCards(list,isMe)+'</section>';
+    return '<section class="mb-panel'+(inModal?' in-modal':'')+'"><div class="mb-hd"><span class="mb-hd-ic">'+mbSvg(st.lv,sk)+'</span><div class="mb-hd-t"><b>'+(isMe?'내 목장 우체통':esc(targetName)+'님 목장 우체통')+'</b><small>'+st.nm+' · 편지 '+mailCount(targetKey)+'통'+(isMe&&mbUnread('me')?' · 새 편지 '+mbUnread('me')+'통':'')+(isMe?' · 우체통을 끌어 위치를 옮길 수 있어요':'')+'</small></div>'+
+      '<div class="mb-hd-acts">'+(isMe?'<button type="button" class="rc-mini" data-mb-readall'+(mbUnread('me')?'':' disabled')+'>모두 읽음</button>':'')+resetBtn+visBtn+(inModal?'<button type="button" class="mb-x" data-mb-close aria-label="닫기">닫기</button>':'')+'</div></div>'+note+(isMe?mbSkinRowHTML():'')+form+mbCards(list,isMe)+'</section>';
   }
   function mbModalHTML(){
     var k=MB.open, isMe=k==='me', nm=isMe?'내':((RV.data&&RV.data.name)||RV.name||'친구');
@@ -22560,6 +22568,7 @@ html.pm .pet-strike{display:none!important}
         S.dexMs.push(mn); if(!isAdmin()) S.coins+=dm.c;
         save(); paint(); paintShop(); toast('도감 '+mn+'종 ['+dm.t+'] 보상 +'+dm.c+'코인!'); return;
       }
+      if(b.hasAttribute('data-mb-readall')){ var dcR=S.ranch.decor||(S.ranch.decor=blankDecor()); dcR.mbRead=Date.now(); save(); paintShop(); toast('편지를 모두 읽음으로 바꿨어요'); return; }
       if((v=b.getAttribute('data-mb-open'))){ MB.open=v; if(v==='me'){ markMailSeen(); mbLoadInbox(true); } else mbLoadPub(v); paintShop(); var tx=shop.querySelector('.mb-dlg #wsm-mb-txt'); if(tx) tx.focus(); return; }
       if(b.hasAttribute('data-mb-close')){ MB.open=''; paintShop(); return; }
       if((v=b.getAttribute('data-mb-sz'))!==null&&v!==undefined&&b.hasAttribute('data-mb-sz')){
