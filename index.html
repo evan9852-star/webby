@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v177', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v178', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -13872,7 +13872,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(a==='adm-n2del'){ var dn2=admNoticeEnsure(), di=+b.getAttribute('data-i'); if(dn2.secs.length>1){ dn2.secs.splice(di,1); render(); } return; }
     if(a==='adm-n2clear'){ C.adm.n2={cat:'공지',tag:'',title:'',sum:'',secs:[{h:'',b:''},{h:'',b:''}]}; C.adm.non=false; render(); return; }
     if(a==='adm-n2tpl'){
-      C.adm.n2={cat:'업데이트',tag:'v143 · '+new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'.'),title:'Webby 업데이트 안내',sum:'새로운 기능과 디자인 개선 내용을 확인해 보세요',secs:[{h:'주요 기능',b:'- 크아 물풍선 대전 강탈 알 직접 선택 (일반 45% · 레어 30% · 에픽 10% · 전설 1%)\n- 강탈 성공/실패 연출 팝업 추가'},{h:'개선 사항',b:'- 순위표·도감 알 디자인 통일 및 에픽/레어 알 업그레이드\n- 관리자 하트 지급 및 도감 진행도·보유 상태 제어 추가'}]};
+      C.adm.n2={cat:'업데이트',tag:'v143 · '+new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'.'),title:'Webby 업데이트 안내',sum:'새로운 기능과 디자인 개선 내용을 확인해 보세요',secs:[{h:'주요 기능',b:'- 크아 물풍선 대전 강탈 알 직접 선택 (기본 일반 35% · 레어 15% · 에픽 5% · 전설 1%, 타이밍 최대 일반 50% · 레어 22% · 에픽 10% · 전설 5%)\n- 강탈 성공/실패 연출 팝업 추가'},{h:'개선 사항',b:'- 순위표·도감 알 디자인 통일 및 에픽/레어 알 업그레이드\n- 관리자 하트 지급 및 도감 진행도·보유 상태 제어 추가'}]};
       render(); return;
     }
     if(a==='adm-n2prev'){ var dn3=admNoticeEnsure(); noticePopStructured(Object.assign({v2:true},dn3),noticePack(dn3),true); return; }
@@ -17939,11 +17939,14 @@ html.pm .pet-strike{display:none!important}
   /* v129: 전설 알 얻는 곳 — 오로라: 알 뽑기 0.2%·합성 / 무지개 갈기 말: 주간 1위 보상 / 적토마: 상점 5,000코인·알 뽑기 0.2% */
   var GACHA_LEG={aurora:0.002,red_hare:0.002}, FUSE_LEG=['aurora'], SHOP_EGG={id:'red_hare',p:5000,until:Date.parse('2027-01-01T00:00:00+09:00')};
   var LEG_HOW={aurora:'알 뽑기 0.2% · 합성에서 아주 드물게',rainbow_horse:'주간 1위 보상으로만 받아요',snow_king:'12월 21일~27일 주간 1위 보상으로만 받아요',red_hare:'2027년 1월 1일 0시까지 상점 5,000코인 · 알 뽑기 0.2%'};
+  /* v178: 에픽·전설은 지금 목장에 있는 알이 다시 나오지 않음(일반·레어는 중복 가능). 에픽을 다 가졌는데 에픽이 걸리면 null → 코인 환급 */
+  function gachaOwned(){ var o={}; S.ranch.eggs.forEach(function(e){ o[e.k]=1; }); return o; }
   function rollEggKind(){
-    var lu=Math.random(), lacc=0, lk=Object.keys(GACHA_LEG);
-    for(var li=0;li<lk.length;li++){ lacc+=GACHA_LEG[lk[li]]; if(lu<lacc) return eggKind(lk[li]); }
+    var own=gachaOwned(), lu=Math.random(), lacc=0, lk=Object.keys(GACHA_LEG);
+    for(var li=0;li<lk.length;li++){ lacc+=GACHA_LEG[lk[li]]; if(lu<lacc){ if(!own[lk[li]]) return eggKind(lk[li]); break; } }
     var r=Math.random()*100, gr=r<GRADES.e.w?'e':r<(GRADES.e.w+GRADES.r.w)?'r':'c';
-    var pool=EGGS.filter(function(x){ return x.gr===gr; });
+    var pool=EGGS.filter(function(x){ return x.gr===gr&&(gr!=='e'||!own[x.id]); });
+    if(!pool.length) return null;
     return pool[Math.floor(Math.random()*pool.length)]||EGGS[0];
   }
   function doGacha(){
@@ -17953,6 +17956,10 @@ html.pm .pet-strike{display:none!important}
     var stg=shop&&shop.querySelector('.gc-stage'); if(stg) stg.classList.add('gc-shake');
     setTimeout(function(){
       var kd=rollEggKind();
+      if(!kd){
+        if(!isAdmin()) S.coins+=GACHA_COST; gainXp('gacha',5,25); save(); paint();
+        gachaBusy=false; gachaLast={refund:1}; toast('에픽 알을 모두 갖고 있어 '+GACHA_COST+'코인을 돌려드렸어요'); paintShop(); return;
+      }
       var isNew=S.ranch.dex.indexOf(kd.id)<0;
       if(isNew) S.ranch.dex.push(kd.id);
       gainXp('gacha',5,25); if(isNew) gainXp('dex',20,60);
@@ -18365,9 +18372,10 @@ html.pm .pet-strike{display:none!important}
   }
   function gachaHTML(){
     var full=S.ranch.eggs.length>=MAX_RANCH, dis=gachaBusy||!canPay(GACHA_COST)||full;
-    var pv=gachaBusy?svg('crack',{},'cream'):gachaLast?svg('egg',{},gachaLast.kd.id):svg('ready',{},'gold');
+    var pv=gachaBusy?svg('crack',{},'cream'):gachaLast&&gachaLast.kd?svg('egg',{},gachaLast.kd.id):svg('ready',{},'gold');
     var res='<p>코인으로 새 알을 뽑아 목장에 데려와요.</p>';
     if(gachaBusy) res='<b>알을 고르는 중이에요</b>';
+    else if(gachaLast&&gachaLast.refund) res='<div class="gc-name">'+gradeBadge('e')+'<b>에픽 당첨</b></div><p>에픽 알을 모두 갖고 있어 '+GACHA_COST+'코인을 돌려드렸어요.</p>';
     else if(gachaLast){
       var g=gachaLast.kd;
       res='<div class="gc-name">'+gradeBadge(g.gr)+'<b>'+esc(g.nm)+'</b>'+(gachaLast.isNew?'<span class="gc-new">새 알</span>':'<span class="gc-dup">중복 · 경험치 +5</span>')+'</div>'+
@@ -18390,7 +18398,7 @@ html.pm .pet-strike{display:none!important}
         '<tr><td>'+gradeBadge('r')+'</td><td class="r">27%</td><td class="r">'+cnt.r+'종</td></tr>'+
         '<tr><td>'+gradeBadge('e')+'</td><td class="r">7.6%</td><td class="r">'+cnt.e+'종</td></tr>'+
         Object.keys(GACHA_LEG).map(function(id){ return '<tr><td>'+gradeBadge('l')+' '+esc(eggKind(id).nm)+'</td><td class="r">'+(GACHA_LEG[id]*100)+'%</td><td class="r">1종</td></tr>'; }).join('')+
-      '</tbody></table><p class="ps-sub">뽑을 때마다 5% 확률로 하트 1개</p></details>'+
+      '</tbody></table><p class="ps-sub">뽑을 때마다 5% 확률로 하트 1개 · 에픽·전설은 지금 가진 알이 다시 나오지 않아요(에픽을 모두 가졌으면 코인 환급)</p></details>'+
     '</div>';
   }
   /* v128: 알 합성 — 같은 등급 2~5마리. 많이 넣을수록 성공 확률↑(100% 아님). 실패하면 넣은 알 중 1마리만 남음 */
@@ -21315,7 +21323,7 @@ html.pm .pet-strike{display:none!important}
     }
     var draft=DUEL.draftStake||DUEL_STAKE, myChk=duelCanJoin(draft);
     var rules='<div class="du-lb-rules">'+
-      '<span><b>참가 조건</b> 알 2개 이상 보유(대표 알 1개 보호) · <b>강탈 규칙</b> 승자가 패자 알 1마리 선택, 판당 1회 판정 (일반 45% · 레어 30% · 에픽 10% · 전설 1%) · <b>재대결</b> 정산 후 양쪽 수락 시 진행</span>'+
+      '<span><b>참가 조건</b> 알 2개 이상 보유(대표 알 1개 보호) · <b>강탈 규칙</b> 승자가 패자 알 1마리 선택, 판당 1회 판정 (기본 일반 35% · 레어 15% · 에픽 5% · 전설 1%, 타이밍 최대 일반 50% · 레어 22% · 에픽 10% · 전설 5%) · <b>재대결</b> 정산 후 양쪽 수락 시 진행</span>'+
       '<span>내 전적 <b>'+((S.stat&&S.stat.duelW)||0)+'승 '+((S.stat&&S.stat.duelD)||0)+'무 '+((S.stat&&S.stat.duelL)||0)+'패</b></span></div>';
     var topPanel='';
     if(!logged){
@@ -22040,11 +22048,14 @@ html.pm .pet-strike{display:none!important}
       }
     }
   }
-  /* v143/v144: 강탈은 경기당 1회, 승자가 패자의 알 선택 후 새총 타이밍 맞추기 — 일반 45%, 레어 30%, 에픽 10%, 전설 1% (+GREAT/EXCELLENT 보너스) */
-  function duelStealProb(gr){ return gr==='l'?0.01:gr==='e'?0.10:gr==='r'?0.30:0.45; }
+  /* v143/v144: 강탈은 경기당 1회, 승자가 패자의 알 선택 후 새총 타이밍 맞추기 — v178: STEAL_P 참고 */
+  /* v178: 재운 결정 — 강탈 확률은 등급별 알 뽑기 확률보다 낮게. [기본, 최대(EXCELLENT)], GREAT는 그 중간 */
+  var STEAL_P={c:[0.35,0.50],r:[0.15,0.22],e:[0.05,0.10],l:[0.01,0.05]};
+  function duelStealProb(gr){ return (STEAL_P[gr]||STEAL_P.c)[0]; }
   function duelStealBonus(gr,tier){
-    if(tier==='excellent') return gr==='l'?0.04:0.20;
-    if(tier==='great') return gr==='l'?0.02:0.10;
+    var t=STEAL_P[gr]||STEAL_P.c, span=Math.round((t[1]-t[0])*1000)/1000;
+    if(tier==='excellent') return span;
+    if(tier==='great') return Math.round(span*500)/1000;
     return 0;
   }
   function duelStealPctTxt(gr){ var p=duelStealProb(gr); return (p*100).toFixed(0)+'%'; }
@@ -22102,7 +22113,7 @@ html.pm .pet-strike{display:none!important}
         '<div class="du-sg-target"><i class="du-sg-ref"></i><i class="du-sg-ring t-gd" data-sg-ring></i><div class="du-sg-egg pet-mini" data-sg-egg>'+svg('egg',{},ek||'cream')+'</div></div>'+
         '<i class="du-sg-ball" data-sg-ball></i>'+slingSvg+
       '</div>'+
-      '<p class="du-sg-sub" data-sg-sub>링이 알 가까이 줄어들 때 누르거나 <b>Space</b>를 눌러 발사하세요!<br>기본 <b>'+basePct+'%</b> · GREAT <b>+'+(kd.gr==='l'?2:10)+'%</b> · EXCELLENT <b>+'+(kd.gr==='l'?4:20)+'%</b></p>'+
+      '<p class="du-sg-sub" data-sg-sub>링이 알 가까이 줄어들 때 누르거나 <b>Space</b>를 눌러 발사하세요!<br>기본 <b>'+basePct+'%</b> · GREAT <b>+'+Math.round(duelStealBonus(kd.gr,'great')*1000)/10+'%</b> · EXCELLENT <b>+'+Math.round(duelStealBonus(kd.gr,'excellent')*100)+'%</b></p>'+
       '<div class="du-sg-acts"><button type="button" class="du-sg-btn" data-sg-fire>발사!</button></div>'+
     '</div>';
     document.body.appendChild(ov);
@@ -22206,7 +22217,7 @@ html.pm .pet-strike{display:none!important}
     };
     DUEL.showResult({
       html:'<div class="du-res-top"><strong>강탈할 알을 골라 주세요</strong><span data-dl-rt>15초</span></div>'+
-        '<div class="du-res-meta">상대 대표 알을 제외한 보유 알이에요. <b>1마리만</b> 선택해 확률 강탈에 도전해요 (일반 45% · 레어 30% · 에픽 10% · 전설 1%).</div>'+
+        '<div class="du-res-meta">상대 대표 알을 제외한 보유 알이에요. <b>1마리만</b> 선택해 확률 강탈에 도전해요 (기본 일반 35% · 레어 15% · 에픽 5% · 전설 1%, 타이밍 최대 일반 50% · 레어 22% · 에픽 10% · 전설 5%).</div>'+
         '<div class="du-steal-grid">'+btns+'</div>'+
         '<div class="du-res-acts"><button type="button" class="ps-btn" data-dl-skip>포기 (코인만 받기)</button></div>',
       bind:function(card){
