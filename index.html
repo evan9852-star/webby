@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v172', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v173', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -26165,7 +26165,8 @@ html.tool:not(.is-mob) .ins>button{
     addBase("s9", "MVP펀드", "2026.06.30 기준 MVP 대표 펀드 수익률·변동성 및 상품별 의무편입 기준(과거 성과 비보장 고지).");
     if (fCodes.length) {
       const groups = [];
-      if (fCodes.length <= 2) groups.push(fCodes); else for (let i = 0; i < fCodes.length; i += 2) groups.push(fCodes.slice(i, i + 2));
+      /* v173: 고른 펀드는 최대한 한 장에 (6개까지 한 장, 그 이상은 6개씩) */
+      if (fCodes.length <= 6) groups.push(fCodes); else for (let i = 0; i < fCodes.length; i += 6) groups.push(fCodes.slice(i, i + 6));
       groups.forEach((g, gi) => {
         const id = "s_fund_sel_" + (gi + 1), part = groups.length > 1 ? ` (${gi + 1}/${groups.length})` : "";
         finalSlides.push({
@@ -26865,15 +26866,16 @@ html.tool:not(.is-mob) .ins>button{
       "<div style=\"display:grid;grid-template-columns:1.3fr 1fr;gap:12px 14px;margin-top:auto\">" + facts[0] + facts[1] + facts[2] + "</div>" +
       (showDesc && f.desc ? "<p style=\"font-size:14px;line-height:1.5;color:var(--n600,#4A5568);margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden\"><b style=\"color:var(--n800,#1c2533)\">운용 요약</b> · " + esc(f.desc) + "</p>" : "") + "</div>";
   }
-  function fundRows(funds){
+  function fundRows(funds, W){
+    W = W || {}; var D = funds.length >= 5, D6 = funds.length >= 6; /* v173: 5개 이상이면 촘촘하게 */
     var G = "display:grid;grid-template-columns:2.3fr repeat(3,1fr) 1.5fr .9fr 1fr;gap:10px;align-items:center";
     var hd = ["펀드", "3개월", "1년", "3년", "투자 범위", "환헤지", "순자산"];
     return "<div style=\"" + G + ";padding:0 20px 8px\">" + hd.map(function(h, i){ return "<span style=\"" + LAB + (i && i < 4 ? ";text-align:right" : "") + "\">" + h + "</span>"; }).join("") + "</div>" +
       funds.map(function(f){
-        return "<div style=\"" + CARD + ";" + G + ";padding:12px 20px;margin-bottom:8px\">" +
-          "<div><p style=\"font-size:18px;font-weight:800;color:var(--navy,#0A3A78);margin:0;line-height:1.25\">" + esc(f.name) + "</p><p style=\"font-size:13px;color:var(--n500,#6B7585);margin:3px 0 0\">" + esc(f.code) + " · " + esc(f.cat || "") + " &nbsp;" + riskBadge(f.risk) + "</p></div>" +
-          [f.r3m, f.r1y, f.r3y].map(function(v){ return "<b style=\"text-align:right;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:" + rc(v) + "\">" + pct(v) + "</b>"; }).join("") +
-          "<span style=\"font-size:14.5px;color:var(--n800,#1c2533);line-height:1.35\">주식 " + rng(f.sMin, f.sMax) + "<br>채권 " + rng(f.bMin, f.bMax) + "</span>" +
+        return "<div style=\"" + CARD + ";" + G + ";padding:" + (D6 ? "6px 18px" : D ? "8px 18px" : "12px 20px") + ";margin-bottom:" + (D ? 6 : 8) + "px\">" +
+          "<div><p style=\"font-size:" + (D ? 16 : 18) + "px;font-weight:800;color:var(--navy,#0A3A78);margin:0;line-height:1.25\">" + esc(f.name) + "</p><p style=\"font-size:13px;color:var(--n500,#6B7585);margin:3px 0 0\">" + esc(f.code) + " · " + esc(f.cat || "") + (W[f.code] ? " · <b style=\"color:var(--orange-ink,#B85400)\">" + esc(W[f.code]) + "%</b>" : "") + " &nbsp;" + (D6 ? "" : riskBadge(f.risk)) + "</p></div>" +
+          [f.r3m, f.r1y, f.r3y].map(function(v){ return "<b style=\"text-align:right;font-size:" + (D ? 19 : 22) + "px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:" + rc(v) + "\">" + pct(v) + "</b>"; }).join("") +
+          "<span style=\"font-size:" + (D ? 13 : 14.5) + "px;color:var(--n800,#1c2533);line-height:" + (D ? 1.25 : 1.35) + "\">주식 " + rng(f.sMin, f.sMax) + "<br>채권 " + rng(f.bMin, f.bMax) + "</span>" +
           "<span style=\"font-size:15px;font-weight:700\">" + (f.hedge == null ? "-" : f.hedge + "%") + "</span>" +
           "<span style=\"font-size:15px;font-weight:700\">" + (f.nav == null ? "-" : Number(f.nav).toLocaleString("ko-KR") + "억") + "</span></div>";
       }).join("");
@@ -26881,13 +26883,13 @@ html.tool:not(.is-mob) .ins>button{
   function lineupHtml(codes, o){
     o = o || {}; var W = o.weights || {};
     var funds = codes.map(function(c){ return BYCODE[c]; }).filter(Boolean), n = funds.length;
-    var body = n === 1 ? fundCard(funds[0], true, W[funds[0].code]) : n >= 4 ? fundRows(funds) :
+    var body = n === 1 ? fundCard(funds[0], true, W[funds[0].code]) : n >= 3 ? fundRows(funds, W) :
       "<div style=\"display:grid;grid-template-columns:repeat(" + n + ",minmax(0,1fr));gap:" + (n > 3 ? 12 : 18) + "px\">" + funds.map(function(f){ return fundCard(f, false, W[f.code], o.desc); }).join("") + "</div>";
     var wl = codes.map(function(c){ return W[c] || ""; }).join(",");
     return "<section class=\"slide\"" + (o.id ? " id=\"" + esc(o.id) + "\"" : "") + " data-label=\"" + esc(o.label || "변액 펀드 라인업") + "\" data-wf-lineup=\"" + esc(codes.join(",")) + "\"" +
       (o.id ? " data-fund-codes=\"" + esc(codes.join(",")) + "\" data-fund-weights=\"" + esc(wl) + "\"" : "") + ">" +
       "<p class=\"sub r\" style=\"--i:0\">" + (o.sub ? esc(o.sub) + " · " : "변액 펀드 라인업 · ") + "공시실 " + esc(fmtD(CAT.asOf)) + " 기준</p>" +
-      "<h2 class=\"r\" style=\"--i:1;margin-bottom:22px\">" + (o.title || (n === 1 ? "변액 펀드 <span class=\"hl\">한눈에 보기</span>" : "선택한 펀드 " + n + "개 <span class=\"hl\">한눈에 비교</span>")) + "</h2>" +
+      "<h2 class=\"r\" style=\"--i:1;margin-bottom:" + (n >= 5 ? 12 : 22) + "px\">" + (o.title || (n === 1 ? "변액 펀드 <span class=\"hl\">한눈에 보기</span>" : "선택한 펀드 " + n + "개 <span class=\"hl\">한눈에 비교</span>")) + "</h2>" +
       "<div class=\"r\" style=\"--i:2\">" + body + "</div>" +
       foot("출처: 미래에셋생명 변액보험 공시실 펀드 자료(" + esc(fmtD(CAT.asOf)) + " 기준). 수익률은 누적 기간수익률, 투자 범위는 약관상 편입 한도입니다.") +
       "</section>";
