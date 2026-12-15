@@ -12040,7 +12040,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v156', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v157', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -22508,20 +22508,20 @@ html.pm .pet-strike{display:none!important}
       }
       if((v=b.getAttribute('data-mb-del'))){
         var nD=mbNet(); if(!nD) return;
-        nD.rpc('mail_hide',{p_id:+v}).then(function(){ if(MB.inbox) MB.inbox=MB.inbox.filter(function(m){ return String(m.id)!==v; }); toast('편지를 지웠어요.'); paintShop(); },function(){ toast('지우지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        nD.rpc('mail_hide',{p_id:+v}).then(function(r){ r=Array.isArray(r)?r[0]:r; if(r&&r.error){ toast('지우지 못했어요.'); return; } if(MB.inbox) MB.inbox=MB.inbox.filter(function(m){ return String(m.id)!==v; }); toast('편지를 지웠어요.'); paintShop(); },function(){ toast('지우지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
         return;
       }
       if((v=b.getAttribute('data-mb-blk'))){
         var nmB=b.getAttribute('data-mb-who')||'이 회원';
         if(!confirm(nmB+'님을 차단할까요?\n이 회원이 보낸 편지가 모두 사라지고 앞으로 내 목장에 편지·선물을 보낼 수 없어요.')) return;
         var nB=mbNet(); if(!nB) return;
-        nB.rpc('mail_block',{p_id:+v}).then(function(){ MB.inbox=null; MB.inboxAt=0; mbLoadInbox&&mbLoadInbox(true); toast(nmB+'님을 차단했어요.'); },function(){ toast('차단하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        nB.rpc('mail_block',{p_id:+v}).then(function(r){ r=Array.isArray(r)?r[0]:r; if(r&&r.error){ toast('차단하지 못했어요.'); return; } MB.inbox=null; MB.inboxAt=0; mbLoadInbox&&mbLoadInbox(true); toast(nmB+'님을 차단했어요.'); },function(){ toast('차단하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
         return;
       }
       if((v=b.getAttribute('data-mb-rep'))){
         if(!confirm('이 편지를 신고할까요? 신고가 모이면 자동으로 가려져요.')) return;
         var nR=mbNet(); if(!nR) return;
-        nR.rpc('mail_report',{p_id:+v}).then(function(){ toast('신고했어요. 확인해서 가릴게요.'); b.disabled=true; },function(){ toast('신고하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        nR.rpc('mail_report',{p_id:+v}).then(function(r){ r=Array.isArray(r)?r[0]:r; if(r&&r.error){ toast(r.error==='new_account'?'가입한 지 하루가 지나야 신고할 수 있어요.':r.error==='limit'?'오늘 신고할 수 있는 횟수를 모두 썼어요.':'신고하지 못했어요.'); return; } toast('신고했어요. 확인해서 가릴게요.'); b.disabled=true; },function(){ toast('신고하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
         return;
       }
       if((v=b.getAttribute('data-mb-send'))){
