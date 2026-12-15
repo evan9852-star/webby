@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v170', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v171', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -20555,9 +20555,14 @@ html.pm .pet-strike{display:none!important}
   function mkDuelLock(){ return typeof DUEL!=='undefined'&&DUEL&&['ACCEPTED','IN_GAME','STEAL_PICK','STEAL_WAIT'].indexOf(DUEL.state)>=0; }
   function mkDuelBlock(){ if(!mkDuelLock()) return false; toast('결투가 끝난 뒤에 거래소를 쓸 수 있어요'); return true; }
   function mkFindById(id){ for(var i=0;i<MK.items.length;i++) if(String(MK.items[i].id)===String(id)) return MK.items[i]; return null; }
+  /* v171: 거래소 등록 수수료(돌려받지 않음) — 내보내기 값의 약 20% */
+  var MK_FEE={c:3,r:6,e:16,l:40};
+  function mkFee(k){ var g=eggKind(k).gr; return MK_FEE[g]||MK_FEE.c; }
   function mkCreate(eggId,mode,price,wantKind,buyout,mins){
     if(mkDuelBlock()) return;
     var eg=eggById(eggId);
+    var fee=eg?mkFee(eg.k):0;
+    if(eg&&!canPay(fee)){ toast('등록 수수료 '+fee+'코인이 모자라요'); return; }
     if(!eg||eg.id===S.ranch.main||S.ranch.eggs.length<=1){ toast('대표 알을 제외하고 2마리 이상일 때 등록할 수 있어요'); return; }
     price=Math.max(0,Math.min(99999,Math.floor(+price||0)));
     buyout=Math.max(0,Math.min(99999,Math.floor(+buyout||0)));
@@ -20569,17 +20574,19 @@ html.pm .pet-strike{display:none!important}
       S.ranch.out=S.ranch.out.filter(function(x){ return x!==eg.id; });
       var list=mkDemoLoad();
       list.unshift({id:'dm'+Date.now().toString(36),mode:mode,seller_id:'me',seller_name:(NET()&&NET().myName&&NET().myName())||'나',egg_kind:eg.k,egg_name:eg.n||'',price:price,cur_bid:mode==='auction'?price:0,bidder_id:'',bidder_name:'',buyout:mode==='auction'?buyout:0,want_kind:mode==='trade'?wantKind:'',ends_at:mode==='auction'?new Date(Date.now()+mins*60000).toISOString():''});
+      if(!isAdmin()) S.coins=Math.max(0,S.coins-fee);
       mkDemoSave(list); MK.form=false; save(); paint(); marketLoad(true);
-      toast('체험 거래소에 '+eggTitle(eg)+'을(를) 올렸어요');
+      toast('체험 거래소에 '+eggTitle(eg)+'을(를) 올렸어요 (수수료 '+fee+'코인)');
       return;
     }
     var n=NET(); if(!n||!n.rpc) return;
     n.rpc('pet_market_create',{p_mode:mode,p_egg_kind:eg.k,p_egg_name:eg.n||'',p_price:price,p_want_kind:mode==='trade'?(wantKind||''):'',p_buyout:mode==='auction'?buyout:0,p_minutes:mins}).then(function(){
       S.ranch.eggs=S.ranch.eggs.filter(function(x){ return x.id!==eg.id; });
       S.ranch.out=S.ranch.out.filter(function(x){ return x!==eg.id; });
+      if(!isAdmin()) S.coins=Math.max(0,S.coins-fee);
       MK.form=false; save(); paint();
       mkBroadcast((n.myName?n.myName():'회원')+'님이 '+eggKind(eg.k).nm+'을(를) '+(mode==='auction'?'경매에 올렸어요!':'거래소에 등록했어요!'));
-      toast(eggTitle(eg)+'을(를) 거래소에 올렸어요');
+      toast(eggTitle(eg)+'을(를) 거래소에 올렸어요 (수수료 '+fee+'코인)');
       marketLoad(true);
     },function(e){ toast('등록하지 못했어요: '+(e&&e.message||'오류')); });
   }
@@ -20698,6 +20705,7 @@ html.pm .pet-strike{display:none!important}
             ?'<label>즉시구매가 (0이면 없음)<input id="mk-f-buyout" type="number" min="0" max="99999" value="80"></label><label>경매 시간<select id="mk-f-mins"><option value="3">3분</option><option value="5" selected>5분</option><option value="10">10분</option><option value="30">30분</option></select></label>'
             :'<label>교환 희망 알 (선택)<select id="mk-f-want">'+wantOpts+'</select></label>')+
         '</div>'+
+        '<p class="mk-fee">등록 수수료 일반 3 · 레어 6 · 에픽 16 · 전설 40코인 (취소해도 돌려받지 않아요). 거래소에 올린 알도 크아 대결에서 질 때 강탈 후보에 들어가요.</p>'+
         '<div class="mk-form-acts"><button type="button" class="ps-btn" data-mk-toggle-form>취소</button><button type="button" class="ps-btn buy" data-mk-submit>올리기</button></div>'+
       '</div>';
     }
@@ -21961,7 +21969,7 @@ html.pm .pet-strike{display:none!important}
     var outcome=DUEL.stealOutcome||(DUEL.role==='host'?'guest':'host');
     var pkt={act:'settle',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,stealId:'',stealK:'',triedK:'',gr:'',prob:0,aimTier:aimTier||'good',reason:skipReason||'miss'};
     if(!skipReason){
-      var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; });
+      var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; }).concat(DUEL.lst||[]);
       var pick=null;
       for(var i=0;i<pool.length;i++) if(eggId&&pool[i].id===eggId){ pick=pool[i]; break; }
       if(!pick&&eggK){ for(var j=0;j<pool.length;j++) if(pool[j].k===eggK){ pick=pool[j]; break; } }
@@ -21971,6 +21979,23 @@ html.pm .pet-strike{display:none!important}
         var prob=Math.min(0.95,duelStealProb(gr)+bonus), hit=Math.random()<prob;
         pkt.triedK=pick.k; pkt.gr=gr; pkt.prob=prob; pkt.aimTier=aimTier||'good'; pkt.reason=hit?'ok':'miss';
         if(hit){ pkt.stealId=pick.id; pkt.stealK=pick.k; }
+        if(hit&&pick.mk){
+          /* 거래소 매물이 강탈되면 등록을 취소(입찰 코인은 서버가 입찰자에게 돌려줌)한 뒤 넘김. 이미 팔렸으면 강탈 실패 처리 */
+          var nn=NET();
+          var fin=function(ok){
+            if(!ok){ pkt.stealId=''; pkt.stealK=''; pkt.reason='sold'; }
+            else { pkt.mk=1; DUEL.lst=(DUEL.lst||[]).filter(function(x){ return x.id!==pick.id; }); }
+            duelSend(Object.assign({},pkt,{to:DUEL.peerUid}));
+            if(DUEL.role==='host') duelSendSpecs(pkt);
+            duelApplySettlement(pkt);
+            if(ok) setTimeout(function(){ marketLoad(true); },800);
+          };
+          if(!nn||!nn.rpc){ fin(false); return; }
+          nn.rpc('pet_market_cancel',{p_id:pick.mid,p_reason:'steal'}).then(function(){ fin(true); },function(){
+            nn.rpc('pet_market_cancel',{p_id:pick.mid}).then(function(){ fin(true); },function(){ fin(false); });
+          });
+          return;
+        }
       }
     }
     duelSend(Object.assign({},pkt,{to:DUEL.peerUid}));
@@ -22076,6 +22101,7 @@ html.pm .pet-strike{display:none!important}
       var kd=eggKind(e.k), pct=duelStealPctTxt(kd.gr), isNew=!hasDex(e.k);
       return '<button type="button" class="du-steal-btn" data-dl-pick-id="'+esc(e.id)+'" data-dl-pick-k="'+esc(e.k)+'">'+
         (isNew?'<span class="du-steal-new">미보유</span>':'')+
+        (e.mk?'<span class="du-steal-mk">거래소</span>':'')+
         '<span class="ps-pv pet-mini">'+svg('egg',{},e.k)+'</span>'+
         '<span class="du-steal-nm">'+esc(kd.nm)+'</span>'+
         '<span class="du-steal-prob">'+GRADES[kd.gr].nm+' '+pct+'</span></button>';
@@ -22141,7 +22167,7 @@ html.pm .pet-strike{display:none!important}
       if(DUEL.pingIv){ clearInterval(DUEL.pingIv); DUEL.pingIv=0; }
       if(DUEL.liveIv){ clearInterval(DUEL.liveIv); DUEL.liveIv=0; }
       if(!DUEL.peerHasRoom){ duelResolveSteal('','','full'); return; }
-      var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; }).slice(0,24).map(function(e){ return {id:e.id,k:e.k}; });
+      var pool=S.ranch.eggs.filter(function(e){ return e.id!==S.ranch.main; }).slice(0,24).map(function(e){ return {id:e.id,k:e.k}; }).concat((DUEL.lst||[]).map(function(x){ return {id:x.id,k:x.k,mk:1}; }));
       if(!pool.length){ duelResolveSteal('','','none'); return; }
       DUEL.state='STEAL_WAIT'; DUEL.resLeft=15;
       var sp={act:'steal_pool',duelId:DUEL.id,outcome:outcome,winnerUid:DUEL.peerUid,loserUid:uid,pool:pool};
@@ -22232,6 +22258,8 @@ html.pm .pet-strike{display:none!important}
           } else {
             stealHtml='<div class="du-res-steal"><span>목장이 가득 차 알은 받지 못했어요</span></div>';
           }
+        } else if(reason==='sold'){
+          stealHtml='<div class="du-res-steal"><span>고른 알이 방금 거래소에서 팔려 강탈하지 못했어요</span></div>';
         } else if(reason==='full'){
           stealHtml='<div class="du-res-steal"><span>내 목장이 가득 차 이번 판은 코인만 정산됐어요</span></div>';
         } else if(reason==='skip'){
@@ -22247,8 +22275,10 @@ html.pm .pet-strike{display:none!important}
         coinTxt='-'+stakeN+'코인'+(xpL?' · +'+xpL+' XP':'');
         if(stealK){
           var idx=-1;
-          for(var i=0;i<S.ranch.eggs.length;i++) if(S.ranch.eggs[i].id!==S.ranch.main&&((stealId&&S.ranch.eggs[i].id===stealId)||(!stealId&&S.ranch.eggs[i].k===stealK))){ idx=i; break; }
-          if(idx>=0){
+          if(String(stealId).indexOf('mk_')!==0) for(var i=0;i<S.ranch.eggs.length;i++) if(S.ranch.eggs[i].id!==S.ranch.main&&((stealId&&S.ranch.eggs[i].id===stealId)||(!stealId&&S.ranch.eggs[i].k===stealK))){ idx=i; break; }
+          if(String(stealId).indexOf('mk_')===0){
+            stealHtml='<div class="du-res-steal"><span class="ps-pv pet-mini">'+svg('egg',{},stealK)+'</span><span>거래소에 올린 <b>'+esc(eggKind(stealK).nm)+'</b>을(를) 빼앗겼어요. 등록은 취소됐어요</span></div>';
+          } else if(idx>=0){
             var remId=S.ranch.eggs[idx].id;
             S.ranch.eggs.splice(idx,1);
             S.ranch.out=S.ranch.out.filter(function(id){ return id!==remId; });
@@ -22360,7 +22390,16 @@ html.pm .pet-strike{display:none!important}
     }
     duelReset();
   }
+  /* v171: 내가 거래소에 올린 알도 강탈 후보 — 경기 시작 때 목록을 받아 둠(결투 중엔 거래소가 잠겨 바뀌지 않음) */
+  function duelLoadListings(){
+    DUEL.lst=[];
+    var n=NET(); if(MK.demo||!n||!n.rpc||!n.user||!n.user()) return;
+    n.rpc('pet_market_list',{}).then(function(d){
+      DUEL.lst=(Array.isArray(d)?d:[]).filter(function(it){ return it&&it.seller_id===uid&&it.egg_kind; }).slice(0,12).map(function(it){ return {id:'mk_'+it.id,k:it.egg_kind,mid:it.id,mk:1}; });
+    },function(){});
+  }
   function duelStartMatch(peerEggK,seed,peerName,keepSpecs,stake){
+    duelLoadListings();
     DUEL.state='IN_GAME'; DUEL.settled=false; DUEL.rematchMe=false; DUEL.rematchOp=false; DUEL.seed=seed|0;
     if(stake) DUEL.stake=Math.max(10,Math.min(200,Math.floor(+stake)));
     if(!keepSpecs) DUEL.specs=[];
@@ -27254,5 +27293,7 @@ html .toolbar #bAudit.aud-high,html .toolbar #bMore.aud-high{background:#F26522!
 .deck-menu [data-mm="audit"].aud-high{color:#B54708}
 .deck-menu [data-mm="audit"] b{font-variant-numeric:tabular-nums;margin-left:4px}
 </style>
+<style id="wsm-mk171">.du-steal-mk{position:absolute;top:4px;left:4px;padding:1px 4px;border-radius:4px;background:#F26522;color:#fff;font-size:9.5px;font-weight:800;line-height:1.3}
+.mk-fee{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--psub,#6B7280)}</style>
 </body>
 </html>
