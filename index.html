@@ -12047,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v178', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v179', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -17939,14 +17939,14 @@ html.pm .pet-strike{display:none!important}
   /* v129: 전설 알 얻는 곳 — 오로라: 알 뽑기 0.2%·합성 / 무지개 갈기 말: 주간 1위 보상 / 적토마: 상점 5,000코인·알 뽑기 0.2% */
   var GACHA_LEG={aurora:0.002,red_hare:0.002}, FUSE_LEG=['aurora'], SHOP_EGG={id:'red_hare',p:5000,until:Date.parse('2027-01-01T00:00:00+09:00')};
   var LEG_HOW={aurora:'알 뽑기 0.2% · 합성에서 아주 드물게',rainbow_horse:'주간 1위 보상으로만 받아요',snow_king:'12월 21일~27일 주간 1위 보상으로만 받아요',red_hare:'2027년 1월 1일 0시까지 상점 5,000코인 · 알 뽑기 0.2%'};
-  /* v178: 에픽·전설은 지금 목장에 있는 알이 다시 나오지 않음(일반·레어는 중복 가능). 에픽을 다 가졌는데 에픽이 걸리면 null → 코인 환급 */
+  /* v179: 재운 결정 — 에픽·전설은 지금 목장에 있는 알이 또 나오면 알 대신 코인(에픽 200, 전설 500). 일반·레어는 중복 그대로 */
+  var GACHA_DUP_COIN={e:200,l:500};
   function gachaOwned(){ var o={}; S.ranch.eggs.forEach(function(e){ o[e.k]=1; }); return o; }
   function rollEggKind(){
-    var own=gachaOwned(), lu=Math.random(), lacc=0, lk=Object.keys(GACHA_LEG);
-    for(var li=0;li<lk.length;li++){ lacc+=GACHA_LEG[lk[li]]; if(lu<lacc){ if(!own[lk[li]]) return eggKind(lk[li]); break; } }
+    var lu=Math.random(), lacc=0, lk=Object.keys(GACHA_LEG);
+    for(var li=0;li<lk.length;li++){ lacc+=GACHA_LEG[lk[li]]; if(lu<lacc) return eggKind(lk[li]); }
     var r=Math.random()*100, gr=r<GRADES.e.w?'e':r<(GRADES.e.w+GRADES.r.w)?'r':'c';
-    var pool=EGGS.filter(function(x){ return x.gr===gr&&(gr!=='e'||!own[x.id]); });
-    if(!pool.length) return null;
+    var pool=EGGS.filter(function(x){ return x.gr===gr; });
     return pool[Math.floor(Math.random()*pool.length)]||EGGS[0];
   }
   function doGacha(){
@@ -17956,9 +17956,10 @@ html.pm .pet-strike{display:none!important}
     var stg=shop&&shop.querySelector('.gc-stage'); if(stg) stg.classList.add('gc-shake');
     setTimeout(function(){
       var kd=rollEggKind();
-      if(!kd){
-        if(!isAdmin()) S.coins+=GACHA_COST; gainXp('gacha',5,25); save(); paint();
-        gachaBusy=false; gachaLast={refund:1}; toast('에픽 알을 모두 갖고 있어 '+GACHA_COST+'코인을 돌려드렸어요'); paintShop(); return;
+      if(GACHA_DUP_COIN[kd.gr]&&gachaOwned()[kd.id]){
+        var dc=GACHA_DUP_COIN[kd.gr];
+        if(!isAdmin()) S.coins+=dc; gainXp('gacha',5,25); save(); paint();
+        gachaBusy=false; gachaLast={kd:kd,dup:dc}; toast(kd.nm+' 중복 · 알 대신 '+dc+'코인을 받았어요'); paintShop(); return;
       }
       var isNew=S.ranch.dex.indexOf(kd.id)<0;
       if(isNew) S.ranch.dex.push(kd.id);
@@ -18375,7 +18376,7 @@ html.pm .pet-strike{display:none!important}
     var pv=gachaBusy?svg('crack',{},'cream'):gachaLast&&gachaLast.kd?svg('egg',{},gachaLast.kd.id):svg('ready',{},'gold');
     var res='<p>코인으로 새 알을 뽑아 목장에 데려와요.</p>';
     if(gachaBusy) res='<b>알을 고르는 중이에요</b>';
-    else if(gachaLast&&gachaLast.refund) res='<div class="gc-name">'+gradeBadge('e')+'<b>에픽 당첨</b></div><p>에픽 알을 모두 갖고 있어 '+GACHA_COST+'코인을 돌려드렸어요.</p>';
+    else if(gachaLast&&gachaLast.dup) res='<div class="gc-name">'+gradeBadge(gachaLast.kd.gr)+'<b>'+esc(gachaLast.kd.nm)+'</b><span class="gc-dup">중복</span></div><p>이미 목장에 있는 알이라 알 대신 <b>'+gachaLast.dup+'코인</b>을 받았어요.</p>';
     else if(gachaLast){
       var g=gachaLast.kd;
       res='<div class="gc-name">'+gradeBadge(g.gr)+'<b>'+esc(g.nm)+'</b>'+(gachaLast.isNew?'<span class="gc-new">새 알</span>':'<span class="gc-dup">중복 · 경험치 +5</span>')+'</div>'+
@@ -18398,7 +18399,7 @@ html.pm .pet-strike{display:none!important}
         '<tr><td>'+gradeBadge('r')+'</td><td class="r">27%</td><td class="r">'+cnt.r+'종</td></tr>'+
         '<tr><td>'+gradeBadge('e')+'</td><td class="r">7.6%</td><td class="r">'+cnt.e+'종</td></tr>'+
         Object.keys(GACHA_LEG).map(function(id){ return '<tr><td>'+gradeBadge('l')+' '+esc(eggKind(id).nm)+'</td><td class="r">'+(GACHA_LEG[id]*100)+'%</td><td class="r">1종</td></tr>'; }).join('')+
-      '</tbody></table><p class="ps-sub">뽑을 때마다 5% 확률로 하트 1개 · 에픽·전설은 지금 가진 알이 다시 나오지 않아요(에픽을 모두 가졌으면 코인 환급)</p></details>'+
+      '</tbody></table><p class="ps-sub">뽑을 때마다 5% 확률로 하트 1개 · 에픽·전설이 중복되면 알 대신 에픽 '+GACHA_DUP_COIN.e+'코인 · 전설 '+GACHA_DUP_COIN.l+'코인</p></details>'+
     '</div>';
   }
   /* v128: 알 합성 — 같은 등급 2~5마리. 많이 넣을수록 성공 확률↑(100% 아님). 실패하면 넣은 알 중 1마리만 남음 */
