@@ -5398,7 +5398,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
       '<button type="button" role="menuitem" data-mm="export">내보내기 · PDF<small>발표용 / 배포용 HTML · PDF 저장</small></button>'+
       '<button type="button" role="menuitem" data-mm="import">자료로 덱 만들기<small>PDF · 엑셀 · AI 결과 붙여넣기</small></button>'+
       '<button type="button" role="menuitem" data-mm="calc">계산기</button>'+
-      '<button type="button" role="menuitem" data-mm="audit">덱 품질 점검</button>'+
+      '<button type="button" role="menuitem" data-mm="audit"'+((audN&&(audN.crit||audN.high))?' class="'+(audN.crit?'aud-crit':'aud-high')+'"':'')+'>덱 품질 점검'+((audN&&(audN.crit||audN.high))?' <b>'+(audN.crit+audN.high)+'건</b>':'')+'</button>'+
       '<button type="button" role="menuitem" data-mm="set">설정</button>'+
       '<button type="button" role="menuitem" data-mm="help">도움말</button>';
     body.appendChild(moreMenu);
@@ -5435,7 +5435,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     }
     syncMobileUI();
     buildDocbar(); buildInsp(); buildThGrip(); buildIpGrip(); toggleEdit(!isMobileUI(),true); buildThumbs(); paintInsp();
-    if(!ins) buildIns(); layoutTop(); markSlideCur(); paintStatus(); autoInit(); if(!isMobileUI()){ try{ toggleDeckNote(true); }catch(_){} }
+    if(!ins) buildIns(); layoutTop(); markSlideCur(); paintStatus(); autoInit(); auditSched(); if(!isMobileUI()){ try{ toggleDeckNote(true); }catch(_){} }
   }
 
   /* ── 도움말 ── */
@@ -5515,7 +5515,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     return c.innerHTML+'\u0000'+JSON.stringify(CFG)+'\u0000'+document.getElementById('userfont').textContent.length;
   }
   function commit(){ if(restoring||!document.getElementById('bEdit')) return; var x=snap(); if(HIST[HI]===x) return;
-    HIST=HIST.slice(0,HI+1); HIST.push(x); if(HIST.length>100) HIST.shift(); HI=HIST.length-1; schedThumbs(); autoSched(); if(AS.softRec&&x.split('\u0000')[0]!==AS.softBase) AS.softRec=null; paintStatus(); schedInsp(); if(WSM_H.change&&!WSM_H.loading) WSM_H.change(); }
+    HIST=HIST.slice(0,HI+1); HIST.push(x); if(HIST.length>100) HIST.shift(); HI=HIST.length-1; schedThumbs(); autoSched(); auditSched(); if(AS.softRec&&x.split('\u0000')[0]!==AS.softBase) AS.softRec=null; paintStatus(); schedInsp(); if(WSM_H.change&&!WSM_H.loading) WSM_H.change(); }
   function isCaretIn(el){
     if(!el) return false;
     var s=getSelection(); if(!s||!s.rangeCount) return false;
@@ -7782,7 +7782,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     out.push(cancerTxCostSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
     // 8-A3. 1~5종 대표 수술 예시 (수술 부족 시 기본 ON)
     out.push(surgTierGuideSlide({step:'보완 방향', srcFoot:srcFoot}));
-    // 8-A4. 권역별 상급종합병원 지도 (기본 ON)
+    // 8-A4. 권역별 상급종합병원 지도 (v170: 기본 OFF, 카드 필터로 제외)
     out.push(tertiaryHospMapSlide({step:'보완 방향', srcFoot:srcFoot}));
 
     // 8-B. 선택 영역 참고 표 (기본 OFF: 사망·후유장해·치매·간병·입원·치아, 필요 시 체크박스로 ON)
@@ -8438,7 +8438,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
         }
       });
     }
-    if(on('contracts',false)){
+    if(on('contracts')){
       gap.forEach(function(s){ if(s.kind==='contracts'){ var c=Object.assign({},s); c.step='현황 진단'; out.push(c); } });
     }
 
@@ -8527,7 +8527,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     if(on('cancer_tx_cost', ctxInfo.autoOn)){
       out.push(cancerTxCostSlide({step:'보완 설계', srcFoot:srcFoot, bItems:bItems, info:ctxInfo}));
     }
-    if(on('hosp_map', true)){
+    if(on('hosp_map', false)){
       out.push(tertiaryHospMapSlide({step:'보완 설계', srcFoot:srcFoot}));
     }
 
@@ -9612,7 +9612,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
   var COMBO_SET=[['cover','표지'],['gap','현황 · 강점'],['contracts','보유계약 표'],['ba','보완 요약 · Before/After'],['rationale','특약 구성 근거'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['special','치료비 · 수술 특화'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['delay','상령일 · 지연 비용'],['prop_detail','제안 전체 담보 표'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의 · 정리']];
   /* 파일 검수 상태: 모달을 닫았다 열어도 유지, 슬라이드를 만들면 비움 */
   var RV={srcs:[], busy:0, useCombo:true, combo:{}, partDiv:true, coverTitle:'', maskPii:true};
-  function setCards(src){ src.cards={}; (CARD_SET[src.mode]||[]).forEach(function(c){ src.cards[c[0]]=true; }); }
+  function setCards(src){ src.cards={}; (CARD_SET[src.mode]||[]).forEach(function(c){ src.cards[c[0]]=true; }); if('hosp_map' in src.cards) src.cards.hosp_map=false; /* v170: 상급종합병원 지도 기본 OFF */ }
   function isPdfDocLike(rows){
     if(!rows||rows.length<4) return false;
     var multiCol=rows.filter(function(r){ return r.filter(Boolean).length>=3; }).length;
@@ -10068,7 +10068,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
       if(hasA&&hasB){
         var bSrc=RV.srcs.filter(function(x){ return x.mode==='B'; })[0];
         if(typeof RV.combo.pension==='undefined') RV.combo.pension=!(bSrc&&bSrc.lr&&bSrc.lr.pensions&&bSrc.lr.pensions.length>0);
-        if(typeof RV.combo.contracts==='undefined') RV.combo.contracts=false;
+        if(typeof RV.combo.contracts==='undefined') RV.combo.contracts=true; /* v170: 보유계약 표 기본 ON */
         if(typeof RV.combo.prop_detail==='undefined') RV.combo.prop_detail=true;
         if(typeof RV.combo.rationale==='undefined') RV.combo.rationale=true;
         if(typeof RV.combo.cancer_role==='undefined') RV.combo.cancer_role=true;
@@ -10077,9 +10077,9 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
         var aSrcC=RV.srcs.filter(function(x){ return x.mode==='A'; })[0];
         var hasSurgC=!!((aSrcC&&/1[-~]5종|1[-~]7종|\d종수술/.test(aSrcC.text||''))||(bSrc&&bSrc.lr&&(bSrc.lr.items||[]).some(function(it){ return it.cat==='수술'&&it.st==='부족'; })));
         if(typeof RV.combo.surg_guide==='undefined') RV.combo.surg_guide=hasSurgC;
-        if(typeof RV.combo.hosp_map==='undefined') RV.combo.hosp_map=true;
+        if(typeof RV.combo.hosp_map==='undefined') RV.combo.hosp_map=false;
         if(typeof RV.combo.delay==='undefined') RV.combo.delay=true;
-        var cRatOn=RV.combo.rationale!==false, cCanOn=RV.combo.cancer_role!==false, cTxOn=RV.combo.cancer_tx_cost===true, cSgOn=RV.combo.surg_guide===true, cHmOn=RV.combo.hosp_map!==false, cDelOn=RV.combo.delay!==false, cPenOn=RV.combo.pension!==false, cPropOn=RV.combo.prop_detail!==false;
+        var cRatOn=RV.combo.rationale!==false, cCanOn=RV.combo.cancer_role!==false, cTxOn=RV.combo.cancer_tx_cost===true, cSgOn=RV.combo.surg_guide===true, cHmOn=RV.combo.hosp_map===true, cDelOn=RV.combo.delay!==false, cPenOn=RV.combo.pension!==false, cPropOn=RV.combo.prop_detail!==false;
         var hasPenC=bSrc&&bSrc.lr&&bSrc.lr.pensions&&bSrc.lr.pensions.length>0;
         var cTxSub=ctxInfoC.autoOn?('진단금 충분 · '+ctxInfoC.lackNames.slice(0,2).join('·')+' 부족 감지 · 기본 ON'):'진단금 충분 + 암수술·항암 부족 시 자동 ON';
         var cPills='<div class="rv-lr-opts">'+
@@ -10113,7 +10113,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
         if(mk.length) h+='<p class="rv-meta">자료에서 읽은 정보: '+mk.map(function(k){ return k[1]+' '+esc(s.meta[k[0]]); }).join(' · ')+'</p>';
         if(s.mode==='B'&&s.lr&&!(hasA&&RV.useCombo)){
           var ctxInfoB=cancerTxGapInfo(s.lr.items);
-          var txOn=s.cards.cancer_tx_cost===true, hmOn=s.cards.hosp_map!==false, estOn=s.cards.mcare_est!==false, penOn=s.cards.pension!==false, optOn=s.cards.opt_detail===true;
+          var txOn=s.cards.cancer_tx_cost===true, hmOn=s.cards.hosp_map===true, estOn=s.cards.mcare_est!==false, penOn=s.cards.pension!==false, optOn=s.cards.opt_detail===true;
           var hasPen=s.lr.pensions&&s.lr.pensions.length>0;
           var optCnt=s.lr.items.filter(function(it){ return it.st==='부족'&&LR_CORE_CATS.indexOf(it.cat)<0; }).length;
           var txSub=ctxInfoB.autoOn?('진단금 충분 · '+ctxInfoB.lackNames.slice(0,2).join('·')+' 부족 감지 · 기본 ON'):'진단금 충분 + 암수술·항암 부족 시 자동 ON';
@@ -11242,6 +11242,24 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     issues.sort(function(a,b){ return ord[a.sev]-ord[b.sev]||(a.slideIdx-b.slideIdx); });
     return {totalSlides:active.length, issues:issues};
   }
+  /* v170: 점검에 걸리는 항목이 있으면 [점검] 버튼 색으로 알림 — 치명=빨강, 높음=주황 (보통만 있으면 그대로) */
+  var audT=0, audN={crit:0,high:0};
+  function auditSched(){ if(audT) clearTimeout(audT); audT=setTimeout(auditMark,1500); }
+  function auditMark(){
+    audT=0;
+    var res; try{ res=runDeckAudit(); }catch(_){ return; }
+    var nC=0,nH=0; res.issues.forEach(function(x){ if(x.sev==='crit') nC++; else if(x.sev==='high') nH++; });
+    var cls=nC?'aud-crit':nH?'aud-high':'', n=nC+nH;
+    ['bAudit','bMore'].forEach(function(id){
+      var b=document.getElementById(id); if(!b) return;
+      b.classList.remove('aud-crit','aud-high'); if(cls) b.classList.add(cls);
+      if(id==='bAudit'){
+        b.textContent=n?('점검 '+n):'점검';
+        b.title=n?('점검할 항목 '+n+'건 (치명 '+nC+' · 높음 '+nH+')'):'디자인 가이드 · 금융 실무 기준으로 현재 덱 자동 점검';
+      }
+    });
+    audN={crit:nC,high:nH};
+  }
   function openAudit(){
     if(audEl){ closeAudit(); return; }
     try{ if(window.WSM_PET&&window.WSM_PET.work) window.WSM_PET.work('audit'); }catch(_){}
@@ -11296,7 +11314,7 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
     audEl.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Escape') closeAudit(); });
     paintAudit();
   }
-  function closeAudit(){ if(audEl&&audEl.parentNode) audEl.parentNode.removeChild(audEl); audEl=null; }
+  function closeAudit(){ if(audEl&&audEl.parentNode) audEl.parentNode.removeChild(audEl); audEl=null; auditSched(); }
 
   on('bHelp',openHelp);
   on('bImport',openImport);
@@ -12029,7 +12047,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   var SB_URL='https://ubytpgikuotxnjzbnhrx.supabase.co';
   var SB_ANON_KEY='sb_publishable_2GBJp6aYZHNZqzX-_qK1zQ_52Meb_j5';
   var SDK_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
-  var VERSION='v169', DEBOUNCE=1800, BIG=2*1024*1024;
+  var VERSION='v170', DEBOUNCE=1800, BIG=2*1024*1024;
   var RESET_REDIRECT='https://evan9852-star.github.io/webby/';
   var W=window.WSM; if(!W) return;
   var configured=!!(SB_URL&&SB_ANON_KEY);
@@ -27228,6 +27246,13 @@ html.pm.pm-touch .pm-exit::before{content:'';width:14px;height:14px;background:l
 .st-bs:disabled{opacity:.45;cursor:not-allowed}
 .st-on{display:block;margin:0 0 8px;font-size:13px;color:#C2410C}
 .st-cnt{font-weight:400;color:#6B625A;font-size:12px;margin-left:6px}
+</style>
+<style id="wsm-aud170">
+html .toolbar #bAudit.aud-crit,html .toolbar #bMore.aud-crit{background:#D92D20!important;border-color:#D92D20!important;color:#fff!important}
+html .toolbar #bAudit.aud-high,html .toolbar #bMore.aud-high{background:#F26522!important;border-color:#F26522!important;color:#fff!important}
+.deck-menu [data-mm="audit"].aud-crit{color:#B42318}
+.deck-menu [data-mm="audit"].aud-high{color:#B54708}
+.deck-menu [data-mm="audit"] b{font-variant-numeric:tabular-nums;margin-left:4px}
 </style>
 </body>
 </html>
