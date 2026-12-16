@@ -192,8 +192,9 @@ body{font-family:var(--font-body);
 h1{font-size:var(--t-cover);font-weight:800;line-height:1.14;letter-spacing:-.035em}
 h2{font-size:var(--t-h2);font-weight:800;line-height:1.2;letter-spacing:-.03em;max-width:100%;word-break:keep-all;text-wrap:balance}
 .hl{color:var(--orange-ink)}
-h1 .hl,h2 .hl,h3 .hl,h1 .o,h2 .o{white-space:nowrap}
-h1 .hl.hl-wrap,h2 .hl.hl-wrap,h3 .hl.hl-wrap,h1 .o.hl-wrap,h2 .o.hl-wrap{white-space:normal;word-break:keep-all}
+h1 .hl,h2 .hl,h3 .hl,h1 .o,h2 .o,.sign p.v strong,.sign p.v b,.key b,.key strong,.keyline b,.keyline strong,.lead b,.lead strong,.caution li b,.caution li strong,mark.wsm-hl{white-space:nowrap}
+h1 .hl.hl-wrap,h2 .hl.hl-wrap,h3 .hl.hl-wrap,h1 .o.hl-wrap,h2 .o.hl-wrap,.sign p.v strong.hl-wrap,.sign p.v b.hl-wrap,.key b.hl-wrap,.key strong.hl-wrap,.keyline b.hl-wrap,.keyline strong.hl-wrap,.lead b.hl-wrap,.lead strong.hl-wrap,.caution li b.hl-wrap,.caution li strong.hl-wrap,mark.wsm-hl.hl-wrap{white-space:normal;word-break:keep-all}
+.sign p.v,.key,.keyline,.lead,.caution li,.rail .cap{word-break:keep-all}
 .slide:not(.dark) .rail .hl,.slide:not(.dark) .list .hl,.slide:not(.dark) .ftbl td .hl,.slide:not(.dark) .cap .hl,.slide:not(.dark) .lead .hl,.slide:not(.dark) .keyline .hl,.slide:not(.dark) .key .hl{color:var(--n900);font-weight:800}
 .dark .hl,.o{color:var(--d-accent)}
 .dark h1 .o{color:var(--orange)}
@@ -2203,21 +2204,21 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 </section>
 
 <section class="slide" id="ot3" data-label="왜 투자해야 하는가">
-  <h2 class="r" style="--i:0">명목 임금은 올라도 세금과 체감물가 때문에 실질 구매력은 줄어듭니다</h2>
+  <h2 class="r" style="--i:0">명목 임금은 올라도 세금과 체감물가 때문에 <span class="hl">실질 구매력</span>은 줄어듭니다</h2>
   <div class="blk-chart r" style="--i:1" data-block="chart" data-spec='{"type":"hbar","hi":1,"h":230,"max":8,"labels":["최저임금 인상률","평균 임금인상률","평균 물가상승률"],"series":[{"name":"연평균","values":[6.2,3.5,2.1],"raw":["연평균 약 6.2%","연평균 약 3.5%","연평균 2.1%"]}]}'></div>
   <div class="key r" style="--i:2">자산 규모보다 중요한 것은 <b>은퇴 이후에도 매달 들어오는 현금흐름</b>입니다</div>
   <p class="fineprint r" style="--i:3">* 지표상 평균 물가와 달리 세금·4대보험료 및 식비·주거비 체감물가 상승을 함께 고려해야 합니다.</p>
 </section>
 
 <section class="slide" id="ot4" data-label="투자와 복리 · 72법칙">
-  <h2 class="r" style="--i:0">실질 구매력 방어와 경제적 자립을 위해 복리의 시간을 먼저 확보해야 합니다</h2>
+  <h2 class="r" style="--i:0">실질 구매력 방어와 경제적 자립을 위해 <span class="hl">복리의 시간</span>을 먼저 확보해야 합니다</h2>
   <div class="blk-chart r" style="--i:1" data-block="chart" data-spec='{"type":"line","hi":0,"h":250,"labels":["1년","5년","10년","15년","20년"],"series":[{"name":"연 10% 복리","values":[110,161,259,418,673],"raw":["110","161","259","418","673"]},{"name":"연 10% 단리","values":[110,150,200,250,300],"raw":["110","150","200","250","300"]},{"name":"연 5% 복리","values":[105,128,163,208,265],"raw":["105","128","163","208","265"]}]}'></div>
   <div class="keyline r" style="--i:2"><b>72법칙:</b> 72 ÷ 연 수익률(%) = 원금이 2배가 되는 기간 (연 8%면 약 9년)</div>
   <p class="fineprint r" style="--i:3">* 원금 100원 기준 단리 vs 복리 비교 예시(세전 · 비용 미차감).</p>
 </section>
 
 <section class="slide" id="ot5" data-label="주식 투자 세금 체계">
-  <h2 class="r" style="--i:0">종목 수익률만큼 중요한 것이 어떤 계좌에서 세금을 줄이느냐입니다</h2>
+  <h2 class="r" style="--i:0">종목 수익률만큼 중요한 것이 어떤 계좌에서 <span class="hl">세금을 줄이느냐</span>입니다</h2>
   <table class="ftbl t-zebra r" style="--i:1">
     <thead><tr><th>구분</th><th>국내 주식</th><th>국내 상장 ETF</th><th>해외 직접투자 (미국 주식)</th></tr></thead>
     <tbody>
@@ -2280,7 +2281,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 </section>
 
 <section class="slide" id="ot9" data-label="세제적격의 한계 선고지">
-  <h2 class="r" style="--i:0">세제적격은 중도해지 패널티와 연금 수령 한도를 먼저 계산해야 합니다</h2>
+  <h2 class="r" style="--i:0">세제적격은 <span class="hl">중도해지 패널티</span>와 연금 수령 한도를 먼저 계산해야 합니다</h2>
   <div class="caution r" style="--i:1">
     <p class="ct">납입 전 반드시 확인할 세 가지 한계</p>
     <ul>
@@ -2294,17 +2295,17 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 </section>
 
 <section class="slide" id="ot10" data-label="세제비적격 · 주기별 매칭">
-  <h2 class="r" style="--i:0">자금 사용 시기에 맞춰 단기·중기·장기 바구니를 나누어야 합니다</h2>
+  <h2 class="r" style="--i:0">자금 사용 시기에 맞춰 <span class="hl">단기·중기·장기 바구니</span>를 나누어야 합니다</h2>
   <div class="rail c3 r" style="--i:1">
     <div><p class="sub" style="margin-bottom:8px">단기 (1~3년)</p><p class="item">일반계좌 · 파킹통장</p><p class="cap"><b>결혼자금 · 비상금</b>언제든 꺼내 쓸 유동성 확보 및 해외주식 연 250만원 공제 활용</p></div>
     <div><p class="sub" style="margin-bottom:8px">중기 (3~10년)</p><p class="item">중개형 ISA</p><p class="cap"><b>주택·창업 시드머니</b>3년 만기 유지로 비과세·분리과세 확보 후 목적 자금 활용</p></div>
-    <div><p class="sub" style="margin-bottom:8px">장기 (10년 이상)</p><p class="item accent">연금저축·IRP + 비적격</p><p class="cap"><b>은퇴 · 노후 현금흐름</b>세제적격(세액공제)과 비적격 변액(5년납·10년 유지 비과세 요건) 병행</p></div>
+    <div><p class="sub" style="margin-bottom:8px">장기 (10년 이상)</p><p class="item">연금저축·IRP + 비적격</p><p class="cap"><b>은퇴 · 노후 현금흐름</b>세제적격(세액공제)과 비적격 변액(5년납·10년 유지 비과세 요건) 병행</p></div>
   </div>
   <p class="fineprint r" style="--i:2">* 변액보험 비과세는 관련 세법 요건(월적립식 한도, 5년 이상 납입, 10년 이상 유지 등) 충족 시 적용되며, 초기 사업비와 중도해지 손실을 함께 확인해야 합니다. (2026년 세법 기준)</p>
 </section>
 
 <section class="slide" id="ot11" data-label="단일 vs 분산 시뮬레이션">
-  <h2 class="r" style="--i:0">같은 금액을 넣어도 세금 바구니를 나누면 은퇴 후 월 현금흐름이 달라집니다</h2>
+  <h2 class="r" style="--i:0">같은 금액을 넣어도 <span class="hl">세금 바구니를 나누면</span> 은퇴 후 월 현금흐름이 달라집니다</h2>
   <div class="sign r" style="--i:1">
     <div class="col">
       <p class="label">ISA 단독 투자 (월 약 166만원 · 20년)</p>
@@ -2322,19 +2323,19 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 </section>
 
 <section class="slide" id="ot12" data-label="3대 금융기관 비교">
-  <h2 class="r" style="--i:0">진정한 분산 투자는 은행·증권·보험 3대 금융기관의 역할을 나누는 것입니다</h2>
+  <h2 class="r" style="--i:0">진정한 분산 투자는 은행·증권·보험 3대 금융기관의 <span class="hl">역할을 나누는 것</span>입니다</h2>
   <table class="ftbl t-zebra r" style="--i:1">
     <thead><tr><th>금융기관</th><th>안정성</th><th>유동성</th><th>수익성</th><th>세제 효율</th><th>대표 상품</th></tr></thead>
     <tbody>
       <tr><td>은행</td><td>높음 (O)</td><td>높음 (O)</td><td>낮음 (X)</td><td>일반 과세</td><td>예금 · 적금 · 주택청약</td></tr>
       <tr><td>증권사</td><td>변동 (X)</td><td>보통 (△)</td><td><b>높음 (O)</b></td><td>계좌별 상이 (△)</td><td>주식 · ETF · 펀드 · ISA</td></tr>
-      <tr class="hero"><td>보험사</td><td>장기 밸런스 (△)</td><td>장기 유지 (△)</td><td>장기 복리 (△)</td><td><b>요건 시 비과세</b></td><td>연금 · 변액보험</td></tr>
+      <tr><td>보험사</td><td>장기 밸런스 (△)</td><td>장기 유지 (△)</td><td>장기 복리 (△)</td><td><b>요건 시 비과세</b></td><td>연금 · 변액보험</td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="slide" id="ot13" data-label="5개 계좌 총정리 · 다음 준비">
-  <h2 class="r" style="--i:0">다섯 가지 계좌의 세제와 인출 조건을 정리하고 2회차 준비물을 안내합니다</h2>
+  <h2 class="r" style="--i:0">다섯 가지 계좌의 <span class="hl">세제와 인출 조건</span>을 정리하고 2회차 준비물을 안내합니다</h2>
   <table class="ftbl t-zebra r" style="--i:1">
     <thead><tr><th>계좌 유형</th><th>과세이연 · 절세</th><th>중도 인출</th><th>주 활용 자산</th></tr></thead>
     <tbody>
@@ -2342,7 +2343,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       <tr><td>중개형 ISA</td><td>200~400만 비과세 · 초과 9.9%</td><td>납입 원금 내 가능</td><td>국내 상장주 · 국내 상장 해외 ETF</td></tr>
       <tr><td>연금저축펀드</td><td>연 600만 세액공제 · 연금 저율과세</td><td>해지 시 16.5% 과세</td><td>글로벌 지수 ETF · 자산배분</td></tr>
       <tr><td>개인형 IRP</td><td>합산 900만 세액공제 · 연금 저율과세</td><td>법정 사유 외 불가</td><td>TDF · 안전자산 30% + ETF 70%</td></tr>
-      <tr class="hero"><td>변액보험</td><td>10년 유지 등 요건 충족 시 비과세</td><td>적립금 내 가능</td><td>장기 글로벌 자산배분 펀드</td></tr>
+      <tr><td>변액보험</td><td>10년 유지 등 요건 충족 시 비과세</td><td>적립금 내 가능</td><td>장기 글로벌 자산배분 펀드</td></tr>
     </tbody>
   </table>
   <p class="fineprint r" style="--i:2">* 2회차 맞춤 정리를 위해 ① 현금흐름표 작성 ② 원천징수영수증 ③ 금융감독원 통합연금포털(DB/DC 확인)을 준비해 주십시오. (2026년 세법 기준)</p>
@@ -2946,8 +2947,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     try{ silPaint(); }catch(_){}
     [].forEach.call(document.querySelectorAll('[data-k]'),function(n){ var k=n.getAttribute('data-k'); if(k in v && !(n===editingK&&isCaretIn(n))) n.textContent=v[k]; });
     renderBlocks(deck);
-    [].forEach.call(deck.querySelectorAll('h1 .hl,h2 .hl,h3 .hl,h1 .o,h2 .o'),function(el){
-      el.classList.toggle('hl-wrap',(el.textContent||'').trim().length>16);
+    [].forEach.call(deck.querySelectorAll('h1 .hl,h2 .hl,h3 .hl,h1 .o,h2 .o,.sign p.v strong,.sign p.v b,.key b,.key strong,.keyline b,.keyline strong,.lead b,.lead strong,.caution li b,.caution li strong,mark.wsm-hl'),function(el){
+      var inNarrow=!!(el.closest('h1,h2,h3,.sign,.rail'));
+      var limit=inNarrow?16:26;
+      el.classList.toggle('hl-wrap',(el.textContent||'').trim().length>limit);
     });
     document.title=d.title||'Webby';
     buildDots(); observe(); fitDoc(); if(pm){ fit(); show(cur); }
@@ -3446,31 +3449,174 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           out.push(t(hx0+Math.min(hx1-hx0,x*sc)+12,y+bh/2+f(6),f(17),800,ink(c),'',lab(si,ci))); });
       });
     } else if(type==='line'||type==='area'){
-      var t3=f(34), b3=f(42), ph=H-t3-b3-legH, pad=(mx-mn)*0.12||1, lo=mn>=0?Math.max(0,mn-pad*2):mn-pad, hv=MAX||(mx+pad), px0=70, px1=directLine?(W-200):(W-90);
-      if(type==='area') lo=Math.min(0,mn);
-      var Y=function(x){ return t3+(hv-x)/((hv-lo)||1)*ph; }, X=function(i){ return n>1?px0+(px1-px0)*i/(n-1):W/2; };
-      out.push('<line x1="40" y1="'+(t3+ph)+'" x2="'+(directLine?px1+16:W-40)+'" y2="'+(t3+ph)+'" stroke="#DCE3EB" stroke-width="2"/>');
-      if(lo>0){
-        out.push('<path d="M36,'+(t3+ph-6)+' L44,'+(t3+ph-2)+' L36,'+(t3+ph+2)+'" fill="none" stroke="#8A99AB" stroke-width="1.5"/>');
-        out.push(t(48,t3+ph-6,f(12),600,'#64748B','','축 시작: '+num(lo)+u));
+      if(H<355) H=Math.min(380,Math.max(355,Math.round(H*1.34)));
+      var dataMin=all.length?Math.min.apply(null,all):0;
+      var hasSubDiff=(multi && type==='line' && S.length>=2 && n>=2);
+      var t3=hasSubDiff?f(38):(multi?f(16):f(34)), b3=f(36), ph=H-t3-b3-legH;
+      var span=(mx-dataMin)||1, padTop=span*0.045;
+      var lo=0;
+      if(type==='area'){ lo=Math.min(0,dataMin); }
+      else if(dataMin<0){ lo=dataMin-span*0.08; }
+      else if(!MAX && dataMin>0 && dataMin/Math.max(mx,1e-9)>=0.10){
+        var rawLo=dataMin-span*0.04;
+        lo=rawLo>=10?Math.max(0,Math.floor(rawLo/10)*10):Math.max(0,Math.floor(rawLo*10)/10);
       }
-      L.forEach(function(lb,i){ out.push(t(X(i),t3+ph+f(28),f(14),600,'#3A4A5F','middle',lb)); });
+      var hv=MAX||(mx+padTop), px0=56, px1=directLine?(W-190):(W-68);
+      var Y=function(x){ return t3+(hv-x)/((hv-lo)||1)*ph; }, X=function(i){ return n>1?px0+(px1-px0)*i/(n-1):W/2; };
+      var fmtGap=function(dv){
+        var a=Math.abs(dv), sgn=dv>0?'+':'-';
+        if(u==='억'){
+          if(a<1){
+            var man=Math.round(a*10000/10)*10;
+            if(man<=0) return '';
+            return sgn+man.toLocaleString('ko-KR')+'만';
+          }
+          return sgn+(Math.round(a*10)/10).toLocaleString('ko-KR',{maximumFractionDigits:1})+'억';
+        }
+        return sgn+num(a)+u;
+      };
+      /* 연한 가로 가이드선 3줄 (배경) + X축 기준선 */
+      for(var gl=1;gl<=3;gl++){
+        var gy=t3+ph*(gl/4);
+        out.push('<line x1="36" y1="'+gy.toFixed(1)+'" x2="'+(directLine?px1+12:W-36)+'" y2="'+gy.toFixed(1)+'" stroke="#EEF2F6" stroke-width="1"/>');
+      }
+      out.push('<line x1="36" y1="'+(t3+ph)+'" x2="'+(directLine?px1+16:W-36)+'" y2="'+(t3+ph)+'" stroke="#DCE3EB" stroke-width="2"/>');
+      if(lo>0){
+        out.push('<path d="M32,'+(t3+ph-6)+' L40,'+(t3+ph-2)+' L32,'+(t3+ph+2)+'" fill="none" stroke="#8A99AB" stroke-width="1.5"/>');
+        out.push(t(44,t3+ph-6,f(11),600,'#64748B','','축 시작: '+num(lo)+u));
+      }
+      L.forEach(function(lb,i){ out.push(t(X(i),t3+ph+f(24),f(13.5),600,'#3A4A5F','middle',lb)); });
+
+      /* 다중 선형 그래프: (1) 충분한 간격(>=36px)에서 충돌 없는 반원 호 + (2) 모든 주요 시점의 차이 금액을 그래프 위쪽에 충돌 없이 표시 */
+      var gapOut=[], gapTopOut=[];
+      if(hasSubDiff){
+        var sTop=hi>=0&&hi<S.length?hi:0, sRef=sTop===0?1:0;
+        var interpY=function(si,qx){
+          var vals=S[si].values||[];
+          if(!vals.length) return t3+ph;
+          if(qx<=X(0)) return Y(v(si,0));
+          if(qx>=X(vals.length-1)) return Y(v(si,vals.length-1));
+          for(var k=0;k<vals.length-1;k++){
+            var x0=X(k), x1=X(k+1);
+            if(qx>=x0&&qx<=x1){ var r=(x1===x0)?0:(qx-x0)/(x1-x0); return Y(v(si,k)+(v(si,k+1)-v(si,k))*r); }
+          }
+          return Y(v(si,vals.length-1));
+        };
+        var stepX=n>1?(px1-px0)/(n-1):W;
+        var placedBoxes=[];
+        for(var gi=1;gi<n;gi++){
+          var xi=X(gi);
+          var lowestY=t3, topDotY=t3+ph;
+          for(var sl=0;sl<S.length;sl++){
+            var syl=Y(v(sl,gi));
+            if(syl>lowestY) lowestY=syl;
+            if(syl<topDotY) topDotY=syl;
+          }
+          if(gi<n-1 && (t3+ph)-lowestY>14){
+            gapOut.push('<line x1="'+xi.toFixed(1)+'" y1="'+(lowestY+6).toFixed(1)+'" x2="'+xi.toFixed(1)+'" y2="'+(t3+ph).toFixed(1)+'" stroke="#CBD5E1" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="2.5 3.5"/>');
+          }
+          var vA=v(sTop,gi), vB=v(sRef,gi), diffVal=vA-vB;
+          if(Math.abs(diffVal)<1e-6) continue;
+          var dTxt=fmtGap(diffVal);
+          var yA=Y(vA), yB=Y(vB), yHi=Math.min(yA,yB), yLo=Math.max(yA,yB), gapPx=yLo-yHi;
+          /* 최소 반원 표시 기준: 36px 미만(하나마나한 작은 간격)은 반원 생략 */
+          if(gapPx>=36){
+            var dotR=f(4.2), y1=yHi+dotR+2, y2=yLo-dotR-2, spanY=y2-y1;
+            if(spanY>=24){
+              var dir=-1;
+              if(gi<n-1){
+                var probe=Math.min(30,stepX*0.24);
+                var gR=Math.abs(interpY(sRef,xi+probe)-interpY(sTop,xi+probe));
+                var gL=Math.abs(interpY(sRef,xi-probe)-interpY(sTop,xi-probe));
+                dir=gR>=gL?1:-1;
+              }
+              /* 반원 호(rx)가 본 그래프 선과 절대 충돌하지 않도록 5개 샘플 지점에서 안전 반경 계산 */
+              var ry=spanY/2, midY0=(y1+y2)/2;
+              var rx=Math.min(26,Math.max(10,spanY*0.24));
+              for(var tryRx=rx;tryRx>=8;tryRx-=2){
+                var arcSafe=true;
+                for(var ak=1;ak<=5;ak++){
+                  var ang=Math.PI*(ak/6);
+                  var ax=xi+dir*tryRx*Math.sin(ang);
+                  var ay=midY0-ry*Math.cos(ang);
+                  for(var siA=0;siA<S.length;siA++){
+                    var lineY=interpY(siA,ax);
+                    if(Math.abs(ay-lineY)<5.5){ arcSafe=false; break; }
+                  }
+                  if(!arcSafe) break;
+                }
+                if(arcSafe){ rx=tryRx; break; }
+                rx=tryRx;
+              }
+              var sweep=dir>0?1:0;
+              var arcD='M'+xi.toFixed(1)+','+y1.toFixed(1)+' A'+rx.toFixed(1)+','+ry.toFixed(1)+' 0 0 '+sweep+' '+xi.toFixed(1)+','+y2.toFixed(1);
+              gapOut.push('<path d="'+arcD+' Z" fill="rgba(245,130,32,0.09)" stroke="none"/>');
+              gapOut.push('<line x1="'+xi.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+xi.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+C.ink+'" stroke-opacity="0.58" stroke-width="1.6" stroke-dasharray="3 3"/>');
+              gapOut.push('<path d="'+arcD+'" fill="none" stroke="'+acc+'" stroke-width="1.9" stroke-linecap="round"/>');
+            }
+          }
+          /* 차이 금액 배지: 그래프 위쪽(해당 시점 최고점 상단)에 선·점·인접 배지와 충돌 없이 배치 */
+          if(dTxt){
+            var fsLbl=f(11.5), padX=7, pillH=f(20), estW=Math.max(f(40),dTxt.length*fsLbl*0.64+padX*2);
+            var isEnd=(gi===n-1);
+            var cands=[
+              {cx:isEnd?xi-2:xi, cy:topDotY-f(18)},
+              {cx:xi-estW*0.36, cy:topDotY-f(18)},
+              {cx:isEnd?xi-2:xi, cy:topDotY-f(28)},
+              {cx:xi-estW*0.42, cy:topDotY-f(28)},
+              {cx:xi-estW*0.52, cy:topDotY-f(14)}
+            ];
+            for(var ci2=0;ci2<cands.length;ci2++){
+              var cc=cands[ci2];
+              var bx1=cc.cx-estW/2, bx2=cc.cx+estW/2, by1=cc.cy-pillH/2, by2=cc.cy+pillH/2;
+              var maxRight=isEnd?(px1+f(14)):(px1-4);
+              var ok=bx1>=12 && bx2<=maxRight && by1>=4 && by2<=topDotY-f(6);
+              if(ok){
+                for(var si2=0;si2<S.length&&ok;si2++){
+                  for(var s=0;s<=4;s++){
+                    var sx=bx1+(bx2-bx1)*s/4, sy=interpY(si2,sx);
+                    if(sy<=by2+4){ ok=false; break; }
+                  }
+                }
+              }
+              if(ok){
+                for(var bi=0;bi<placedBoxes.length;bi++){
+                  var pb=placedBoxes[bi];
+                  if(!(bx2<pb.x1-4||bx1>pb.x2+4||by2<pb.y1-3||by1>pb.y2+3)){ ok=false; break; }
+                }
+              }
+              if(ok){
+                placedBoxes.push({x1:bx1,x2:bx2,y1:by1,y2:by2});
+                if(topDotY-by2>f(12)){
+                  gapTopOut.push('<line x1="'+xi.toFixed(1)+'" y1="'+(by2+1).toFixed(1)+'" x2="'+xi.toFixed(1)+'" y2="'+(topDotY-f(6)).toFixed(1)+'" stroke="'+acc+'" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 2"/>');
+                }
+                gapTopOut.push('<rect x="'+bx1.toFixed(1)+'" y="'+by1.toFixed(1)+'" width="'+estW.toFixed(1)+'" height="'+pillH.toFixed(1)+'" rx="'+(pillH/2).toFixed(1)+'" fill="#FFF7ED" stroke="rgba(245,130,32,0.38)" stroke-width="1"/>');
+                gapTopOut.push('<text x="'+cc.cx.toFixed(1)+'" y="'+(cc.cy+fsLbl*0.35).toFixed(1)+'" font-size="'+fsLbl+'" font-weight="800" fill="'+C.ink+'" text-anchor="middle">'+esc(dTxt)+'</text>');
+                break;
+              }
+            }
+          }
+        }
+      }
+      if(gapOut.length) out.push(gapOut.join(''));
+
       var endLabels=[];
       S.forEach(function(s,si){
         var c=multi?(mute&&si>0?'#94A3B8':PAL[si%PAL.length]):base, pts=s.values.map(function(_,i){ return X(i).toFixed(1)+','+Y(v(si,i)).toFixed(1); });
         if(type==='area') out.push('<polygon points="'+X(0)+','+(t3+ph)+' '+pts.join(' ')+' '+X(s.values.length-1)+','+(t3+ph)+'" fill="'+c+'" fill-opacity=".14"/>');
         out.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>');
-        s.values.forEach(function(_,i){ var on=!multi&&i===hi; out.push('<circle cx="'+X(i)+'" cy="'+Y(v(si,i))+'" r="'+(on?f(7):f(4.5))+'" fill="'+(on?acc:'#fff')+'" stroke="'+(on?acc:c)+'" stroke-width="2.5"/>');
+        s.values.forEach(function(_,i){ var on=!multi&&i===hi; out.push('<circle cx="'+X(i)+'" cy="'+Y(v(si,i))+'" r="'+(on?f(7):f(4.2))+'" fill="'+(on?acc:'#fff')+'" stroke="'+(on?acc:c)+'" stroke-width="2.4"/>');
           if(!multi) out.push(t(X(i),Y(v(si,i))-f(14),f(15),800,on?ink(acc):ink(c),'middle',lab(si,i))); });
         if(directLine&&s.values.length){
           var li=s.values.length-1;
           endLabels.push({y:Y(v(si,li)),c:c,txt:(s.name||'')+' '+lab(si,li)});
         }
       });
+      if(gapTopOut.length) out.push(gapTopOut.join(''));
       if(endLabels.length){
         endLabels.sort(function(a,b){ return a.y-b.y; });
         for(var ei=1;ei<endLabels.length;ei++){ if(endLabels[ei].y-endLabels[ei-1].y<f(22)) endLabels[ei].y=endLabels[ei-1].y+f(22); }
-        endLabels.forEach(function(el0){ out.push(t(px1+18,Math.min(t3+ph-4,Math.max(t3+f(14),el0.y+f(5))),f(14),800,ink(el0.c),'',el0.txt)); });
+        endLabels.forEach(function(el0){ out.push(t(px1+16,Math.min(t3+ph-4,Math.max(t3+f(14),el0.y+f(5))),f(14),800,ink(el0.c),'',el0.txt)); });
       }
     } else if(type==='stack'){
       var sums=L.map(function(_,ci){ return S.reduce(function(a,s,si){ return a+Math.max(0,v(si,ci)); },0); }), smx=MAX||Math.max.apply(null,sums.concat([1]));
@@ -5578,7 +5724,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       }
     }
     var GAP=function(i){ return '<div class="th-gap" data-gi="'+i+'"><button type="button" class="th-gbtn" data-ta="gadd" tabindex="-1">+ 장 추가</button></div>'; };
-    thumbs.innerHTML='<p class="th-h">슬라이드 <span style="font-weight:600;color:var(--n400);font-size:10.5px">Shift 다중선택</span></p>'+
+    thumbs.innerHTML='<p class="th-h">슬라이드</p>'+
       '<div class="th-selbar"><b>0장 선택</b><button type="button" data-ta="sel-hide" title="선택한 장 숨기기/보이기">숨기기</button><button type="button" class="del" data-ta="sel-del" title="선택한 장 삭제">삭제</button><button type="button" data-ta="sel-clr" title="선택 해제">해제</button></div>'+
       '<div class="th-list">'+CFG.slides.map(function(it,i){ var s=document.getElementById(it.id); if(!s) return ''; if(it.on) n++;
       return GAP(i)+'<div class="th'+(it.on?'':' off')+(it.id===cid?' cur':'')+(thSel[it.id]?' sel':'')+'" tabindex="0" role="button" draggable="true" data-ti="'+i+'" data-id="'+it.id+'" title="'+esc(s.getAttribute('data-label')||'')+'">'+
@@ -7616,7 +7762,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       else if(k==='team'){ if(WSM_H.openTeam) WSM_H.openTeam(); }
     });
   }
-  WSM_H.openStart=openStart; window.__wsmOpenOt=openOtModal;
+  WSM_H.openStart=openStart; window.__wsmOpenOt=openOtModal; window.__wsmOtApi={bundles:OT_BUNDLES,calcIds:calcOtIds,items:otItems,load:loadOtDeck,append:appendOtDeck};
   WSM_H.canStart=function(){ return !recovEl&&!AS.softRec&&!otModal&&!startModal&&!document.querySelector('.cm-back'); };
   function openDeckMenu(btn){
     if(deckMenu) return closeDeckMenu();
@@ -12836,10 +12982,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var issues=[], steps=[], hasFinTopic=false, hasCaution=false;
     var active=CFG.slides.filter(function(it){ return it.on; });
     active.forEach(function(it){ var nm=(it.step||'').trim(); if(nm&&steps.indexOf(nm)<0) steps.push(nm); });
-    if(steps.length>5){
-      issues.push({sev:'high', slideIdx:-1, slideId:'', title:'상단 진행 트랙 단계가 '+steps.length+'개입니다 (권장 4~5개)',
-        desc:'단계 이름이 6개 이상이면 상단 목차가 두 줄로 넘쳐 본문을 가립니다. 유사한 단계를 4~5개로 묶으십시오.'});
-    }
+    /* 진행 트랙은 우측 상단에 현재 단계만 표시하므로 5개 초과 경고 생략 */
     active.forEach(function(it, idx){
       var sec=document.getElementById(it.id); if(!sec) return;
       var st=sec.querySelector('.stage')||sec, label=sec.getAttribute('data-label')||((idx+1)+'번 장');
@@ -18162,10 +18305,6 @@ html.pm .pet-strike{display:none!important}
   .mb-arr-pop .po-go{width:100%;height:34px;order:4}
 }
 /* 순위 안내 · 배수 · 한정 보상 미리보기 */
-.rk-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
-.rk-guide-c{padding:10px 12px;border:1px solid var(--pbd,#E5E8EE);border-radius:10px;background:#F8FAFC}
-.rk-guide-c b{display:block;font-size:12.5px;font-weight:700;color:var(--pn,#0E2A47);margin-bottom:3px}
-.rk-guide-c span{display:block;font-size:12px;line-height:1.5;color:var(--pt2,#5B6472);word-break:keep-all}
 .rk-mult-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:8px 10px;border-radius:8px;background:var(--ps2,#F7F8FA);border:1px solid var(--pbd,#E5E8EE);font-size:12px;color:var(--pt2,#5B6472)}
 .rk-mult-bar>b{color:var(--ptx,#111827);white-space:nowrap}
 .rk-mult-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--pbd,#E5E8EE);color:var(--ptx,#111827);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -18195,7 +18334,7 @@ html.pm .pet-strike{display:none!important}
 .rk-pv-body b{display:block;font-size:14px;color:var(--ptx,#111827)}
 .rk-pv-body p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--pt2,#5B6472);word-break:keep-all}
 .rk-pv-body small{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#B9470F}
-@media (max-width:640px){.rk-guide{grid-template-columns:1fr}.rk-rew-grid{grid-template-columns:1fr}.rk-pv-box{flex-wrap:wrap}}
+@media (max-width:640px){.rk-rew-grid{grid-template-columns:1fr}.rk-pv-box{flex-wrap:wrap}}
 /* 1:1 대전 핑 · 관전 · 결과/재대결 */
 .duel-hd{gap:8px;flex-wrap:wrap}
 .du-hd-r{display:flex;align-items:center;gap:6px;margin-left:auto}
@@ -22754,13 +22893,6 @@ html.pm .pet-strike{display:none!important}
       '<span class="rk-mult-chip">볼링 <em>단독 순위</em></span>'+
       '</div>';
   }
-  function rkGuideHTML(){
-    return '<div class="rk-guide">'+
-      '<div class="rk-guide-c"><b>이번 주 합산</b><span>매주 월요일 0시 초기화 · 5개 게임 주간 최고 기록을 배수로 환산해 더해요</span></div>'+
-      '<div class="rk-guide-c"><b>게임별 주간</b><span>6개 게임 모두 매주 1~5위 한정 보상을 따로 드려요 (볼링 포함)</span></div>'+
-      '<div class="rk-guide-c"><b>게임 합산 · 경험치</b><span>초기화 없이 누적되는 명예 순위예요 · 최고 기록은 추억 앨범에 남아요</span></div>'+
-    '</div>';
-  }
   function rkPvThumb(spec){
     if(!spec) return COIN;
     var p=String(spec).split(':');
@@ -23025,7 +23157,7 @@ html.pm .pet-strike{display:none!important}
       '<span class="pb-chip">길건너기 PB <b>'+(S.games.crossy||0)+'</b></span>'+
       '<span class="pb-chip">사과 PB <b>'+(S.games.apple||0)+'</b></span>'+
       '<span class="pb-chip">볼링 PB <b>'+(S.games.bowling||0)+'</b></span></div>';
-    sub=xmasBannerHTML()+pbBar+rkGuideHTML()+sub;
+    sub=xmasBannerHTML()+pbBar+sub;
     if(m==='week') sub+=rkWeekHead();
     else if(m==='xpw') sub+=rkXpwHead();
     else if(m==='total') sub+=rkMultBarHTML();
@@ -26131,6 +26263,23 @@ html.tool:not(.is-mob) .ins>button{
   word-break:keep-all;white-space:nowrap;
 }
 .db-cmp-chip:hover,.db-cmp-chip.on{background:#E86F14;border-color:#E86F14;color:#fff}
+.db-cmp-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.db-cmp-tab-base{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#E2E8F0;color:#334155;font-size:11.5px;font-weight:700;white-space:nowrap}
+.db-cmp-tab{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 10px;border-radius:999px;border:1.5px solid #CBD5E1;background:#fff;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer;transition:.14s;white-space:nowrap}
+.db-cmp-tab:hover{border-color:#0A3A78;color:#0A3A78}
+.db-cmp-tab.on{background:#0A3A78;border-color:#0A3A78;color:#fff}
+.db-cmp-tab-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:none;border-radius:999px;background:transparent;color:inherit;opacity:.68;font-size:13px;line-height:1;cursor:pointer;padding:0;margin-left:2px;transition:.12s}
+.db-cmp-tab-x:hover{opacity:1;background:rgba(15,23,42,.12)}
+.db-cmp-tab.on .db-cmp-tab-x:hover{background:rgba(255,255,255,.22)}
+.db-cmp-add{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:999px;border:1.5px dashed #94A3B8;background:transparent;color:#475569;font-size:11.5px;font-weight:700;cursor:pointer;transition:.14s;white-space:nowrap}
+.db-cmp-add:hover{border-color:#0A3A78;color:#0A3A78;background:#fff}
+.db-cmp-editor{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.db-cmp-sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid #E2E8F0;font-size:11.5px}
+.db-cmp-sum-grid>div{display:flex;flex-direction:column;gap:2px}
+.db-cmp-sum-grid span{color:#64748B;font-weight:600;font-size:11px}
+.db-cmp-sum-grid b{color:#0A3A78;font-size:12px;font-variant-numeric:tabular-nums}
+.db-cmp-sum-grid b.up{color:#C2410C}
+.db-cmp-sum-grid small{font-size:10.5px;color:#64748B;font-weight:600}
 .db-cmp-sum{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
   background:#fff;border:1px solid #BFDBFE;border-radius:8px;padding:7px 9px;font-size:11px;
@@ -28774,10 +28923,31 @@ html.tool:not(.is-mob) .ins>button{
         ? `같은 ${fmtUkMan(monthly)}도 <span class="hl">시간과 복리</span>가 결과를 바꿉니다`
         : `같은 월 ${monthly.toLocaleString("ko-KR")}만 원도 <span class="hl">시간과 복리</span>가 결과를 바꿉니다`;
 
-      const pts = isLump
-        ? [0, 3, 5, 10, Math.min(totalYrs, 15), totalYrs]
-        : [0, Math.min(5, payYears), Math.min(10, payYears), payYears, Math.min(totalYrs, payYears + 5), totalYrs];
-      const uniqPts = pts.filter((v, i, arr) => v >= 0 && v <= totalYrs && arr.indexOf(v) === i).sort((a, b) => a - b);
+      /* 시작 · 완납(목돈 기준) · 10년(비과세/보너스) · 거치 중간 구간 · 개시(목표)까지 균형 배치 (최대 7개 시점) */
+      const corePts = isLump
+        ? [0, Math.min(5, totalYrs), Math.min(10, totalYrs), totalYrs]
+        : [0, Math.min(5, payYears), payYears, totalYrs];
+      if (!isLump && prodInfo.key === "va_plus" && payYears + 5 < totalYrs) corePts.push(payYears + 5);
+      if (totalYrs > 15) {
+        const anchor = isLump ? 10 : Math.max(payYears, 10);
+        const rem = totalYrs - anchor;
+        const step = rem >= 36 ? 15 : (rem >= 20 ? 10 : 5);
+        for (let y = anchor + step; y <= totalYrs - Math.max(4, Math.floor(step * 0.5)); y += step) {
+          corePts.push(y);
+        }
+      }
+      let uniqPts = corePts.filter((v, i, arr) => v >= 0 && v <= totalYrs && arr.indexOf(v) === i).sort((a, b) => a - b);
+      while (uniqPts.length > 7) {
+        /* 7개 초과 시 완납·시작·개시·보너스를 보존하고 가장 간격이 좁은 중간 시점 제거 */
+        let dropIdx = 1, minGap = 999;
+        for (let i = 1; i < uniqPts.length - 1; i++) {
+          const y = uniqPts[i];
+          if ((!isLump && y === payYears) || (isLump && y === 10)) continue;
+          const g = uniqPts[i + 1] - uniqPts[i - 1];
+          if (g < minGap) { minGap = g; dropIdx = i; }
+        }
+        uniqPts.splice(dropIdx, 1);
+      }
       const labels = uniqPts.map(yr => {
         const a = age + yr;
         if (yr === 0) return `${a}세(시작)`;
@@ -28801,10 +28971,12 @@ html.tool:not(.is-mob) .ins>button{
       const vCEnd = hasCustomRate ? fmtShortUk(simVariable(monthly, payYears, totalYrs, customRate, simOpt)) : "";
       const kl = s3.querySelector(".keyline");
       if (kl) {
-        const prefix = isLump ? `${fmtUkMan(totalWithExtra)} ${totalYrs}년 장기 거치` : `${payYears * 12}회 분할 매수${deferYears ? ` + ${deferYears}년 거치` : ""}`;
+        const payNote = (!isLump && deferYears > 0)
+          ? `완납(${payEndAge}세) 연 6% <b>${fmtShortUk(simVariable(monthly, payYears, payYears, 0.06, simOpt))}</b>·8% <b>${fmtShortUk(simVariable(monthly, payYears, payYears, 0.08, simOpt))}</b>`
+          : (isLump ? `${fmtUkMan(totalWithExtra)} ${totalYrs}년 거치` : `${payYears * 12}회 분할 매수`);
         kl.innerHTML = hasCustomRate
-          ? `${prefix} → ${retireAge}세 연 6% <b>${v6End}</b> · 직접설정(${customRatePct}%) <b>${vCEnd}</b> · 연 8% <b>${v8End}</b> 가정`
-          : `${prefix} → ${retireAge}세 연 6% <b>${v6End}</b> · 연 8% <b>${v8End}</b> 가정`;
+          ? `${payNote} → ${retireAge}세 연 6% <b>${v6End}</b> · ${customRatePct}% <b>${vCEnd}</b> · 연 8% <b>${v8End}</b>`
+          : `${payNote} → ${retireAge}세 연 6% <b>${v6End}</b> · 연 8% <b>${v8End}</b> 가정`;
       }
       const fp = s3.querySelector(".fineprint");
       if (fp) fp.textContent = `* ${prodInfo.full} · 총 납입원금 ${fmtUkMan(totalWithExtra)} 기준 시뮬레이션 가정치이며 확정 수익이 아닙니다.`;
@@ -29484,25 +29656,37 @@ html.tool:not(.is-mob) .ins>button{
     finalSlides.push(slideExtraFee);
     addBase("s13", "비용·공식수치", hasCustomRate ? `수익률별 예상 적립금: 공시 3.75% · 연 6% · 직접설정 ${customRatePct}% · 연 8% 비교.` : `수익률별 예상 적립금: 납입원금 · 공시 3.75% · 연 6% · 연 8% 비교.`);
 
-    // 조건 비교 시뮬레이션 장표 (모달에서 '조건 비교 장표' ON 시 자동 삽입)
+    // 조건 비교 시뮬레이션 장표 (모달에서 '조건 비교 장표' ON 시 자동 삽입 · 최대 4개 안 동시 비교)
     if (p.cmpOn) {
-      const cmpM = isLump
-        ? Math.max(500, Number(p.cmpMonthly) || Math.round(monthly * 1.5))
-        : Math.max(10, Number(p.cmpMonthly) || (monthly >= 20 ? monthly * 2 : monthly + 10));
-      const cmpPayYrs = isLump
-        ? 1
-        : (prodInfo.terms.includes(Number(p.cmpPayYears)) ? Number(p.cmpPayYears) : payYears);
-      const cmpMaxEx = cmpM * (prodInfo.extraLimitMult || 2);
-      const cmpEx = Math.min(cmpMaxEx, Math.max(0, Number(p.cmpExtraMonthly) || 0));
       const cmpPayoutYrs = [10, 20, 30].includes(Number(p.cmpPayoutYears)) ? Number(p.cmpPayoutYears) : 20;
-      const cmpTotalYrs = Math.max(totalYrs, isLump ? 5 : cmpPayYrs);
-      const cmpTargetAge = age + cmpTotalYrs;
+      const rawPlans = Array.isArray(p.cmpPlans) && p.cmpPlans.length
+        ? p.cmpPlans.slice(0, 3)
+        : [{
+            monthly: p.cmpMonthly,
+            payYears: p.cmpPayYears,
+            extraMonthly: p.cmpExtraMonthly
+          }];
 
-      const baseIn = isLump ? (monthly + extraMonthly) : ((monthly + extraMonthly) * 12 * payYears);
-      const cmpIn  = isLump ? (cmpM + cmpEx) : ((cmpM + cmpEx) * 12 * cmpPayYrs);
-      const baseBns = bonusInfo;
-      const cmpBns  = calcProductBonuses(prodInfo.key, cmpM, cmpPayYrs);
-      const cmpSimOpt = { prodKey: prodInfo.key, extraMonthly: cmpEx };
+      const planLetters = ["A", "B", "C", "D"];
+      const normAlts = rawPlans.map((rp, idx) => {
+        const defM = isLump
+          ? Math.round(monthly * (idx === 0 ? 1.5 : (idx === 1 ? 2 : 0.5)))
+          : (idx === 0 ? (monthly >= 20 ? monthly * 2 : monthly + 10) : (idx === 1 ? Math.round(monthly * 1.5 / 5) * 5 : Math.max(10, monthly + 20)));
+        const m = isLump
+          ? Math.max(500, Number(rp && rp.monthly) || Math.max(500, defM))
+          : Math.max(10, Number(rp && rp.monthly) || Math.max(10, defM));
+        const py = isLump
+          ? 1
+          : (prodInfo.terms.includes(Number(rp && rp.payYears)) ? Number(rp.payYears) : payYears);
+        const maxExA = m * (prodInfo.extraLimitMult || 2);
+        const ex = Math.min(maxExA, Math.max(0, Number(rp && rp.extraMonthly) || 0));
+        return { letter: planLetters[idx + 1], m, py, ex };
+      });
+
+      const allPlans = [{ letter: "A", m: monthly, py: payYears, ex: extraMonthly, isBase: true }].concat(normAlts);
+      const maxPlanPay = Math.max(...allPlans.map(pl => isLump ? 5 : pl.py));
+      const cmpTotalYrs = Math.max(totalYrs, maxPlanPay);
+      const cmpTargetAge = age + cmpTotalYrs;
 
       const fmtDiffMan = (d) => {
         const n = Math.round(d);
@@ -29511,47 +29695,79 @@ html.tool:not(.is-mob) .ins>button{
       };
       const fmtPct = (v, paid) => paid > 0 ? Math.round((v / paid) * 100) + "%" : "-";
 
-      const baseLabel = isLump
-        ? `일시납 ${fmtShortUk(monthly)}${extraMonthly ? `+추납${fmtShortUk(extraMonthly)}` : ""}`
-        : `월 ${monthly.toLocaleString("ko-KR")}만${extraMonthly ? `+추납${extraMonthly}만` : ""} · ${payYears}년납`;
-      const cmpLabel = isLump
-        ? `일시납 ${fmtShortUk(cmpM)}${cmpEx ? `+추납${fmtShortUk(cmpEx)}` : ""}`
-        : `월 ${cmpM.toLocaleString("ko-KR")}만${cmpEx ? `+추납${cmpEx}만` : ""} · ${cmpPayYrs}년납`;
+      const evaluated = allPlans.map(pl => {
+        const opt = { prodKey: prodInfo.key, extraMonthly: pl.ex };
+        const paid = isLump ? (pl.m + pl.ex) : ((pl.m + pl.ex) * 12 * pl.py);
+        const bns = calcProductBonuses(prodInfo.key, pl.m, pl.py);
+        const label = isLump
+          ? `일시납 ${fmtShortUk(pl.m)}${pl.ex ? `+추납${fmtShortUk(pl.ex)}` : ""}`
+          : `월 ${pl.m.toLocaleString("ko-KR")}만${pl.ex ? `+추납${pl.ex}만` : ""} · ${pl.py}년납`;
+        const v375 = simVariable(pl.m, pl.py, cmpTotalYrs, 0.0375, opt);
+        const v6   = simVariable(pl.m, pl.py, cmpTotalYrs, 0.06, opt);
+        const v8   = simVariable(pl.m, pl.py, cmpTotalYrs, 0.08, opt);
+        const vCust = hasCustomRate ? simVariable(pl.m, pl.py, cmpTotalYrs, customRatePct / 100, opt) : null;
+        return Object.assign({}, pl, { paid, bns, label, v375, v6, v8, vCust });
+      });
 
-      const b375 = simVariable(monthly, payYears, cmpTotalYrs, 0.0375, simOpt);
-      const c375 = simVariable(cmpM, cmpPayYrs, cmpTotalYrs, 0.0375, cmpSimOpt);
-      const b6   = simVariable(monthly, payYears, cmpTotalYrs, 0.06, simOpt);
-      const c6   = simVariable(cmpM, cmpPayYrs, cmpTotalYrs, 0.06, cmpSimOpt);
-      const b8   = simVariable(monthly, payYears, cmpTotalYrs, 0.08, simOpt);
-      const c8   = simVariable(cmpM, cmpPayYrs, cmpTotalYrs, 0.08, cmpSimOpt);
-      const bCust = hasCustomRate ? simVariable(monthly, payYears, cmpTotalYrs, customRatePct / 100, simOpt) : null;
-      const cCust = hasCustomRate ? simVariable(cmpM, cmpPayYrs, cmpTotalYrs, customRatePct / 100, cmpSimOpt) : null;
+      const isTwo = evaluated.length === 2;
+      const baseP = evaluated[0];
+      const altB  = evaluated[1];
+      const multiBest6 = evaluated.reduce((best, cur) => cur.v6 > best.v6 ? cur : best, baseP);
+
+      const accumTh = isTwo
+        ? `<th>비교 항목</th><th>안 A · ${baseP.label}</th><th>안 B · ${altB.label}</th><th>차이 (B - A)</th>`
+        : `<th>비교 항목</th>` + evaluated.map(pl => `<th>안 ${pl.letter} · ${pl.label}</th>`).join("");
+
+      const accumRow = (title, fnVal, fnDiff, isHero, isBoldAll) => {
+        if (isTwo) {
+          const aTxt = fnVal(baseP), bTxt = fnVal(altB), dTxt = fnDiff ? fnDiff(altB, baseP) : "";
+          return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td><td>${aTxt}</td><td>${bTxt}</td><td>${isBoldAll || isHero ? `<b>${dTxt}</b>` : dTxt}</td></tr>`;
+        }
+        return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td>` +
+          evaluated.map(pl => `<td>${fnVal(pl)}</td>`).join("") + `</tr>`;
+      };
 
       const bonusRowHtml = prodInfo.hasBonus
-        ? `<tr class="hero"><td><b>장기유지 보너스</b></td><td><b>+${fmtShortUk(baseBns.total)}</b> (${baseBns.pctLabel})</td><td><b>+${fmtShortUk(cmpBns.total)}</b> (${cmpBns.pctLabel})</td><td><b>${fmtDiffMan(cmpBns.total - baseBns.total)}</b></td></tr>`
+        ? accumRow(
+            "장기유지 보너스",
+            (pl) => `<b>+${fmtShortUk(pl.bns.total)}</b> (${pl.bns.pctLabel})`,
+            (b, a) => fmtDiffMan(b.bns.total - a.bns.total),
+            true, true
+          )
         : "";
       const custRowHtml = hasCustomRate
-        ? `<tr><td>직접설정 연 ${customRatePct}%</td><td>${fmtShortUk(bCust)} (${fmtPct(bCust, baseIn)})</td><td>${fmtShortUk(cCust)} (${fmtPct(cCust, cmpIn)})</td><td><b>${fmtDiffMan(cCust - bCust)}</b></td></tr>`
+        ? accumRow(
+            `직접설정 연 ${customRatePct}%`,
+            (pl) => `${fmtShortUk(pl.vCust)} (${fmtPct(pl.vCust, pl.paid)})`,
+            (b, a) => fmtDiffMan(b.vCust - a.vCust),
+            false, true
+          )
         : "";
+
+      const accumKeyline = isTwo
+        ? `연 6% 가정 시 안 B는 안 A 대비 <mark class="wsm-hl">${fmtDiffMan(altB.v6 - baseP.v6)}</mark>${prodInfo.hasBonus ? ` · 장기유지 보너스 차이는 <mark class="wsm-hl">${fmtDiffMan(altB.bns.total - baseP.bns.total)}</mark>` : ""} 차이가 발생합니다`
+        : `연 6% 가정 시 ${evaluated.length}개 안 중 <mark class="wsm-hl">안 ${multiBest6.letter} (${fmtShortUk(multiBest6.v6)})</mark>가 가장 높으며, 기준 안 A 대비 <mark class="wsm-hl">${fmtDiffMan(multiBest6.v6 - baseP.v6)}</mark> 차이가 납니다`;
+
+      const planSummaryTxt = evaluated.map(pl => `안 ${pl.letter}(${pl.label})`).join(" · ");
 
       finalSlides.push({
         id: "s_cmp_accum", on: true, step: "조건비교",
-        note: `안 A(${baseLabel})와 안 B(${cmpLabel})의 수익률별 예상 적립금 및 장기유지 보너스 차이를 비교합니다.`,
+        note: `${planSummaryTxt}의 수익률별 예상 적립금 및 장기유지 보너스 차이를 비교합니다.`,
         html: `<section class="slide" id="s_cmp_accum" data-label="조건별 적립금 비교">
           <p class="sub r" style="--i:0">${prodInfo.cat} ${prodInfo.short} · 조건 비교 시뮬레이션 (1/2) · ${cmpTargetAge}세(${cmpTotalYrs}년 경과) 기준</p>
           <h2 class="r" style="--i:1">같은 ${prodInfo.short}, <span class="hl">납입 조건과 수익률</span>에 따라 결과가 갈립니다</h2>
           <table class="ftbl t-zebra compact r" style="--i:2">
-            <thead><tr><th>비교 항목</th><th>안 A · ${baseLabel}</th><th>안 B · ${cmpLabel}</th><th>차이 (B - A)</th></tr></thead>
+            <thead><tr>${accumTh}</tr></thead>
             <tbody>
-              <tr><td>총 납입원금</td><td>${fmtShortUk(baseIn)}</td><td>${fmtShortUk(cmpIn)}</td><td>${fmtDiffMan(cmpIn - baseIn)}</td></tr>
+              ${accumRow("총 납입원금", (pl) => fmtShortUk(pl.paid), (b, a) => fmtDiffMan(b.paid - a.paid), false, false)}
               ${bonusRowHtml}
-              <tr><td>공시 연 3.75% 적립금</td><td>${fmtShortUk(b375)} (${fmtPct(b375, baseIn)})</td><td>${fmtShortUk(c375)} (${fmtPct(c375, cmpIn)})</td><td>${fmtDiffMan(c375 - b375)}</td></tr>
-              <tr class="hero"><td><b>예시 연 6.0% 적립금</b></td><td><b>${fmtShortUk(b6)}</b> (${fmtPct(b6, baseIn)})</td><td><b>${fmtShortUk(c6)}</b> (${fmtPct(c6, cmpIn)})</td><td><b>${fmtDiffMan(c6 - b6)}</b></td></tr>
+              ${accumRow("공시 연 3.75% 적립금", (pl) => `${fmtShortUk(pl.v375)} (${fmtPct(pl.v375, pl.paid)})`, (b, a) => fmtDiffMan(b.v375 - a.v375), false, false)}
+              ${accumRow("예시 연 6.0% 적립금", (pl) => `<b>${fmtShortUk(pl.v6)}</b> (${fmtPct(pl.v6, pl.paid)})`, (b, a) => fmtDiffMan(b.v6 - a.v6), true, true)}
               ${custRowHtml}
-              <tr><td>예시 연 8.0% 적립금</td><td>${fmtShortUk(b8)} (${fmtPct(b8, baseIn)})</td><td>${fmtShortUk(c8)} (${fmtPct(c8, cmpIn)})</td><td><b>${fmtDiffMan(c8 - b8)}</b></td></tr>
+              ${accumRow("예시 연 8.0% 적립금", (pl) => `${fmtShortUk(pl.v8)} (${fmtPct(pl.v8, pl.paid)})`, (b, a) => fmtDiffMan(b.v8 - a.v8), false, true)}
             </tbody>
           </table>
-          <div class="keyline r" style="--i:3">연 6% 가정 시 안 B는 안 A 대비 <mark class="wsm-hl">${fmtDiffMan(c6 - b6)}</mark>${prodInfo.hasBonus ? ` · 장기유지 보너스 차이는 <mark class="wsm-hl">${fmtDiffMan(cmpBns.total - baseBns.total)}</mark>` : ""} 차이가 발생합니다</div>
+          <div class="keyline r" style="--i:3">${accumKeyline}</div>
           <p class="fineprint r" style="--i:4">* 약관 공제비용·장기유지 보너스를 보정한 예시 시뮬레이션이며 실제 수익률·사업비·해지 시점에 따라 달라집니다. 실적배당형으로 원금이 보장되지 않습니다.</p>
         </section>`
       });
@@ -29567,14 +29783,22 @@ html.tool:not(.is-mob) .ins>button{
         const livYrs = (prodInfo.key === "vul_miyak" && cmpPayoutYrs === 10) ? 10 : 20;
         const livRate = prodInfo.key === "vul_midam" ? 0.015 : 0.025;
         const livRule = prodInfo.key === "vul_midam" ? "20년 · 연 4.5% 감액 · 예정최저 1.5%" : (livYrs === 10 ? "10년 · 연 9% 감액 · 예정최저 2.5%" : "20년 · 연 4.5% 감액 · 예정최저 2.5%");
-        const baseLiv6 = calcMonthlyAnnuity(b6 * 0.9, livYrs, livRate);
-        const cmpLiv6  = calcMonthlyAnnuity(c6 * 0.9, livYrs, livRate);
-        const baseLiv8 = calcMonthlyAnnuity(b8 * 0.9, livYrs, livRate);
-        const cmpLiv8  = calcMonthlyAnnuity(c8 * 0.9, livYrs, livRate);
-        const baseDeath6 = Math.max(Math.round(baseIn * 1.15), Math.round(b6 * 1.05));
-        const cmpDeath6  = Math.max(Math.round(cmpIn * 1.15), Math.round(c6 * 1.05));
-        const bSteps = baseBns.items.length ? baseBns.items.map(x => x.when.split(" ")[0]).join("·") : "미해당";
-        const cSteps = cmpBns.items.length ? cmpBns.items.map(x => x.when.split(" ")[0]).join("·") : "미해당";
+        const vulEval = evaluated.map(pl => ({
+          pl,
+          liv6: calcMonthlyAnnuity(pl.v6 * 0.9, livYrs, livRate),
+          liv8: calcMonthlyAnnuity(pl.v8 * 0.9, livYrs, livRate),
+          death6: Math.max(Math.round(pl.paid * 1.15), Math.round(pl.v6 * 1.05)),
+          steps: pl.bns.items.length ? pl.bns.items.map(x => x.when.split(" ")[0]).join("·") : "미해당"
+        }));
+        const vTh = isTwo
+          ? `<th>활용 · 수령 기준</th><th>안 A · ${baseP.label}</th><th>안 B · ${altB.label}</th><th>차이 (B - A)</th>`
+          : `<th>활용 · 수령 기준</th>` + evaluated.map(pl => `<th>안 ${pl.letter} · ${pl.label}</th>`).join("");
+        const vRow = (title, fnVal, fnDiff, isHero) => {
+          if (isTwo) {
+            return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td><td>${fnVal(vulEval[0])}</td><td>${fnVal(vulEval[1])}</td><td><b>${fnDiff(vulEval[1], vulEval[0])}</b></td></tr>`;
+          }
+          return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td>` + vulEval.map(v => `<td>${fnVal(v)}</td>`).join("") + `</tr>`;
+        };
 
         finalSlides.push({
           id: "s_cmp_payout", on: true, step: "조건비교",
@@ -29583,12 +29807,12 @@ html.tool:not(.is-mob) .ins>button{
             <p class="sub r" style="--i:0">${prodInfo.full} · 조건 비교 (2/2) · 보너스 · 생활자금 선지급 · 사망보장</p>
             <h2 class="r" style="--i:1">보너스 구간과 <span class="hl">생활자금 · 사망보장</span> 규모가 함께 달라집니다</h2>
             <table class="ftbl t-zebra compact r" style="--i:2">
-              <thead><tr><th>활용 · 수령 기준</th><th>안 A · ${baseLabel}</th><th>안 B · ${cmpLabel}</th><th>차이 (B - A)</th></tr></thead>
+              <thead><tr>${vTh}</tr></thead>
               <tbody>
-                <tr><td>장기유지 보너스 구간</td><td>${bSteps} (+${fmtShortUk(baseBns.total)})</td><td>${cSteps} (+${fmtShortUk(cmpBns.total)})</td><td><b>${fmtDiffMan(cmpBns.total - baseBns.total)}</b></td></tr>
-                <tr class="hero"><td><b>생활자금 선지급 (연 6%)</b></td><td><b>월 약 ${baseLiv6.toLocaleString("ko-KR")}만 원</b> (${livYrs}년)</td><td><b>월 약 ${cmpLiv6.toLocaleString("ko-KR")}만 원</b> (${livYrs}년)</td><td><b>${fmtDiffMan(cmpLiv6 - baseLiv6)}/월</b></td></tr>
-                <tr><td>생활자금 선지급 (연 8%)</td><td>월 약 ${baseLiv8.toLocaleString("ko-KR")}만 원 (${livYrs}년)</td><td>월 약 ${cmpLiv8.toLocaleString("ko-KR")}만 원 (${livYrs}년)</td><td><b>${fmtDiffMan(cmpLiv8 - baseLiv8)}/월</b></td></tr>
-                <tr class="hero"><td><b>사망보장 유지 시 (연 6%)</b></td><td><b>예상 약 ${fmtShortUk(baseDeath6)}</b></td><td><b>예상 약 ${fmtShortUk(cmpDeath6)}</b></td><td><b>${fmtDiffMan(cmpDeath6 - baseDeath6)}</b></td></tr>
+                ${vRow("장기유지 보너스 구간", (v) => `${v.steps} (+${fmtShortUk(v.pl.bns.total)})`, (b, a) => fmtDiffMan(b.pl.bns.total - a.pl.bns.total), false)}
+                ${vRow("생활자금 선지급 (연 6%)", (v) => `<b>월 약 ${v.liv6.toLocaleString("ko-KR")}만 원</b> (${livYrs}년)`, (b, a) => `${fmtDiffMan(b.liv6 - a.liv6)}/월`, true)}
+                ${vRow("생활자금 선지급 (연 8%)", (v) => `월 약 ${v.liv8.toLocaleString("ko-KR")}만 원 (${livYrs}년)`, (b, a) => `${fmtDiffMan(b.liv8 - a.liv8)}/월`, false)}
+                ${vRow("사망보장 유지 시 (연 6%)", (v) => `<b>예상 약 ${fmtShortUk(v.death6)}</b>`, (b, a) => fmtDiffMan(b.death6 - a.death6), true)}
               </tbody>
             </table>
             <div class="keyline r" style="--i:3">납입기간(7·10·15년)에 따라 <mark class="wsm-hl">85·121·181회차 보너스</mark>가 단계별로 가산되며, 노후엔 <mark class="wsm-hl">생활자금 선지급(${livRule})</mark> 또는 사망보장 유지 중 선택합니다</div>
@@ -29597,18 +29821,36 @@ html.tool:not(.is-mob) .ins>button{
         });
       } else {
         const annRate = 0.025;
-        const bAnn375 = calcMonthlyAnnuity(b375, cmpPayoutYrs, annRate);
-        const cAnn375 = calcMonthlyAnnuity(c375, cmpPayoutYrs, annRate);
-        const bAnn6   = calcMonthlyAnnuity(b6, cmpPayoutYrs, annRate);
-        const cAnn6   = calcMonthlyAnnuity(c6, cmpPayoutYrs, annRate);
-        const bAnn8   = calcMonthlyAnnuity(b8, cmpPayoutYrs, annRate);
-        const cAnn8   = calcMonthlyAnnuity(c8, cmpPayoutYrs, annRate);
-        const diffCum6 = (cAnn6 - bAnn6) * 12 * cmpPayoutYrs;
-        const bBonusMonthly = prodInfo.hasBonus ? calcMonthlyAnnuity(baseBns.total, cmpPayoutYrs, annRate) : 0;
-        const cBonusMonthly = prodInfo.hasBonus ? calcMonthlyAnnuity(cmpBns.total, cmpPayoutYrs, annRate) : 0;
+        const annEval = evaluated.map(pl => ({
+          pl,
+          a375: calcMonthlyAnnuity(pl.v375, cmpPayoutYrs, annRate),
+          a6:   calcMonthlyAnnuity(pl.v6, cmpPayoutYrs, annRate),
+          a8:   calcMonthlyAnnuity(pl.v8, cmpPayoutYrs, annRate),
+          bnsM: prodInfo.hasBonus ? calcMonthlyAnnuity(pl.bns.total, cmpPayoutYrs, annRate) : 0
+        }));
+        const aTh = isTwo
+          ? `<th>수익률 · 수령 기준</th><th>안 A · ${baseP.label}</th><th>안 B · ${altB.label}</th><th>월 차액 (B - A)</th>`
+          : `<th>수익률 · 수령 기준</th>` + evaluated.map(pl => `<th>안 ${pl.letter} · ${pl.label}</th>`).join("");
+        const aRow = (title, fnVal, fnDiff, isHero, isBoldDiff) => {
+          if (isTwo) {
+            const d = fnDiff(annEval[1], annEval[0]);
+            return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td><td>${fnVal(annEval[0])}</td><td>${fnVal(annEval[1])}</td><td>${isHero || isBoldDiff ? `<b>${d}</b>` : d}</td></tr>`;
+          }
+          return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td>` + annEval.map(v => `<td>${fnVal(v)}</td>`).join("") + `</tr>`;
+        };
         const bonusAnnRow = prodInfo.hasBonus
-          ? `<tr><td>보너스 기여분 (월 환산)</td><td>월 약 +${bBonusMonthly.toLocaleString("ko-KR")}만 (총 +${fmtShortUk(baseBns.total)})</td><td>월 약 +${cBonusMonthly.toLocaleString("ko-KR")}만 (총 +${fmtShortUk(cmpBns.total)})</td><td><b>${fmtDiffMan(cBonusMonthly - bBonusMonthly)}/월</b></td></tr>`
+          ? aRow(
+              "보너스 기여분 (월 환산)",
+              (v) => `월 약 +${v.bnsM.toLocaleString("ko-KR")}만 (총 +${fmtShortUk(v.pl.bns.total)})`,
+              (b, a) => `${fmtDiffMan(b.bnsM - a.bnsM)}/월`,
+              false, true
+            )
           : "";
+        const bestAnn6 = annEval.reduce((best, cur) => cur.a6 > best.a6 ? cur : best, annEval[0]);
+        const diffCum6 = (isTwo ? (annEval[1].a6 - annEval[0].a6) : (bestAnn6.a6 - annEval[0].a6)) * 12 * cmpPayoutYrs;
+        const payKeyline = isTwo
+          ? `연 6% 기준 ${cmpPayoutYrs}년 누적 수령액 차이는 <mark class="wsm-hl">${fmtDiffMan(diffCum6)}</mark> — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원 · 종소세/건보료 제외</mark>로 전액 실수령합니다`
+          : `연 6% · ${cmpPayoutYrs}년 수령 시 <mark class="wsm-hl">안 ${bestAnn6.pl.letter} 월 약 ${bestAnn6.a6.toLocaleString("ko-KR")}만 원</mark> (기준 안 A 대비 누적 ${fmtDiffMan(diffCum6)}) — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원</mark>으로 실수령합니다`;
 
         finalSlides.push({
           id: "s_cmp_payout", on: true, step: "조건비교",
@@ -29617,15 +29859,15 @@ html.tool:not(.is-mob) .ins>button{
             <p class="sub r" style="--i:0">${prodInfo.cat} ${prodInfo.short} · 조건 비교 (2/2) · ${cmpTargetAge}세 개시 · ${cmpPayoutYrs}년 수령 가정</p>
             <h2 class="r" style="--i:1">은퇴 후 매달 받는 <span class="hl">비과세 연금</span>이 이렇게 달라집니다</h2>
             <table class="ftbl t-zebra compact r" style="--i:2">
-              <thead><tr><th>수익률 · 수령 기준</th><th>안 A · ${baseLabel}</th><th>안 B · ${cmpLabel}</th><th>월 차액 (B - A)</th></tr></thead>
+              <thead><tr>${aTh}</tr></thead>
               <tbody>
-                <tr><td>공시 연 3.75% 시 월 수령</td><td>월 약 ${bAnn375.toLocaleString("ko-KR")}만 원</td><td>월 약 ${cAnn375.toLocaleString("ko-KR")}만 원</td><td>${fmtDiffMan(cAnn375 - bAnn375)}/월</td></tr>
-                <tr class="hero"><td><b>예시 연 6.0% 시 월 수령</b></td><td><b>월 약 ${bAnn6.toLocaleString("ko-KR")}만 원</b></td><td><b>월 약 ${cAnn6.toLocaleString("ko-KR")}만 원</b></td><td><b>${fmtDiffMan(cAnn6 - bAnn6)}/월</b></td></tr>
-                <tr><td>예시 연 8.0% 시 월 수령</td><td>월 약 ${bAnn8.toLocaleString("ko-KR")}만 원</td><td>월 약 ${cAnn8.toLocaleString("ko-KR")}만 원</td><td><b>${fmtDiffMan(cAnn8 - bAnn8)}/월</b></td></tr>
+                ${aRow("공시 연 3.75% 시 월 수령", (v) => `월 약 ${v.a375.toLocaleString("ko-KR")}만 원`, (b, a) => `${fmtDiffMan(b.a375 - a.a375)}/월`, false, false)}
+                ${aRow("예시 연 6.0% 시 월 수령", (v) => `<b>월 약 ${v.a6.toLocaleString("ko-KR")}만 원</b>`, (b, a) => `${fmtDiffMan(b.a6 - a.a6)}/월`, true, true)}
+                ${aRow("예시 연 8.0% 시 월 수령", (v) => `월 약 ${v.a8.toLocaleString("ko-KR")}만 원`, (b, a) => `${fmtDiffMan(b.a8 - a.a8)}/월`, false, true)}
                 ${bonusAnnRow}
               </tbody>
             </table>
-            <div class="keyline r" style="--i:3">연 6% 기준 ${cmpPayoutYrs}년 누적 수령액 차이는 <mark class="wsm-hl">${fmtDiffMan(diffCum6)}</mark> — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원 · 종소세/건보료 제외</mark>로 전액 실수령합니다</div>
+            <div class="keyline r" style="--i:3">${payKeyline}</div>
             <p class="fineprint r" style="--i:4">* 개시 시점 예상 적립금에 연 2.5% 공시이율 가정으로 ${cmpPayoutYrs}년 분할 수령을 추산한 참고치이며, 실제 연금액은 개시 시점 적립액·공시이율·경험생명표·수령형태(종신/확정/상속)에 따라 달라집니다.</p>
           </section>`
         });
@@ -29808,9 +30050,10 @@ html.tool:not(.is-mob) .ins>button{
     const subEl = sec.querySelector("#db-subpanel");
     let activeTab = "";
     let ptState = { prodKey: "va_plus", payYears: 10, monthly: 30, extraMonthly: 0, age: 30, retireAge: 60, customRate: "", parsed: {},
-      cmpOn: false, cmpMonthly: null, cmpPayYears: null, cmpExtraMonthly: 0, cmpPayoutYears: 20,
+      cmpOn: false, cmpPlans: [], cmpActiveIdx: 0, cmpPayoutYears: 20,
       fundCodes: [], fundWeights: {}, fundQ: "", flow: { off: {}, titles: {}, html: {} }, flowOpen: true, flowSig: "" };
     const apFlow = { open: true, ed: { off: {}, titles: {}, html: {} } };
+    const otState = { checked: { start: true, basic: true, isa: true, taxq: true, taxnq: true, port: true, end: true }, ed: { off: {}, html: {} }, flowOpen: true, fp: null };
 
     function renderSub() {
       sec.querySelectorAll(".db-st-btn").forEach(b => b.classList.toggle("on", b.dataset.dbst === activeTab));
@@ -29818,7 +30061,94 @@ html.tool:not(.is-mob) .ins>button{
       subEl.hidden = false;
       subEl.removeAttribute("hidden");
 
-      if (activeTab === "AP" || activeTab === "C") {
+      if (otState.fp && activeTab !== "OT") {
+        try { window.__wsmFlow && window.__wsmFlow.close(otState.fp); } catch (_) {}
+        otState.fp = null;
+      }
+
+      if (activeTab === "OT") {
+        const api = window.__wsmOtApi;
+        if (!api) {
+          subEl.innerHTML = '<div class="db-go-row"><button type="button" class="db-go" id="db-go-ot">OT 덱 불러오기</button></div>';
+          subEl.querySelector("#db-go-ot").addEventListener("click", () => { closeFn(); loadDbStage("OT"); });
+          return;
+        }
+        const res = api.calcIds(otState.checked);
+        const optBundles = api.bundles.filter(b => !b.locked);
+        const allOptOn = optBundles.every(b => otState.checked[b.key]);
+        const noneOptOn = optBundles.every(b => !otState.checked[b.key]);
+        const countLabel = (b) => {
+          if (!otState.checked[b.key]) return "0장";
+          if (b.key === "taxnq") return res.dropped11 ? "1장" : "2장";
+          if (b.key === "port") return res.dropped13 ? "1장" : "2장";
+          return b.ids.length + "장";
+        };
+        const chips = optBundles.map(b => {
+          const on = otState.checked[b.key] ? " on" : "";
+          return `<button type="button" class="db-chip${on}" data-otb="${b.key}" title="${b.desc}">${b.name} (${countLabel(b)})</button>`;
+        }).join("");
+        const warnTxt = (res.dropped11 || res.dropped13)
+          ? '<p class="db-sect-none" style="margin:6px 0 0">ISA · 세제적격 · 세제비적격 3개를 모두 고르면 비교(11번)·총정리(13번) 장이 자동으로 포함돼요.</p>'
+          : "";
+        const M = api.items();
+        const ids = res.ids.filter(id => M[id]);
+        const activeCount = () => ids.filter(id => !otState.ed.off[id]).length;
+        const btnTxt = (n) => `고른 묶음 · 총 ${n}장 OT 덱 만들기`;
+
+        subEl.innerHTML =
+          '<p style="font-size:12.5px;font-weight:700;color:#475569;margin:0">상담에 필요한 OT 묶음을 고르세요 (시작 2장 · 마무리 1장은 기본 포함)</p>' +
+          '<div class="db-sect"><div class="db-sect-hd"><b>OT 묶음 구성</b>' +
+            `<div class="db-sect-acts"><button type="button" class="db-sect-act${allOptOn ? " is-all" : ""}" id="db-ot-all"${allOptOn ? " disabled" : ""}>모두 선택</button><button type="button" class="db-sect-act" id="db-ot-min"${noneOptOn ? " disabled" : ""}>필수만</button></div>` +
+          `</div><div class="db-chips">${chips}</div>${warnTxt}</div>` +
+          `<details class="db-flow"${otState.flowOpen ? " open" : ""}><summary>장표 흐름 미리보기 · 카드에 마우스를 올리면 크게 보여요</summary><div id="db-ot-flow"></div></details>` +
+          `<div class="db-go-row"><button type="button" class="db-go" id="db-go-ot">${btnTxt(activeCount())}</button>` +
+          `<button type="button" class="db-go db-go-add" id="db-add-ot" title="지금 덱은 그대로 두고, 보고 있던 장 바로 뒤에 넣어요 (표지는 간지로 바뀌어요)">이 장 뒤에 추가</button></div>`;
+
+        const goBtn = subEl.querySelector("#db-go-ot");
+        const st = { off: {}, titles: {}, html: {} };
+        ids.forEach((id, i) => {
+          if (otState.ed.off[id]) st.off[i] = 1;
+          if (otState.ed.html[id] != null) st.html[i] = otState.ed.html[id];
+        });
+        if (window.__wsmFlow) {
+          otState.fp = window.__wsmFlow.mount(subEl.querySelector("#db-ot-flow"), ids.map(id => M[id]), st, {
+            titles: false,
+            head: (on, n) => `포함된 장 <b>${on}장</b> / ${n}장`,
+            onChange: (F) => {
+              otState.ed.off = {};
+              ids.forEach((id, i) => {
+                if (F.st.off[i]) otState.ed.off[id] = 1;
+                if (F.st.html[i] != null) otState.ed.html[id] = F.st.html[i];
+              });
+              goBtn.textContent = btnTxt(activeCount());
+            }
+          });
+        }
+        subEl.querySelector(".db-flow").addEventListener("toggle", (e) => { otState.flowOpen = e.target.open; });
+        subEl.querySelectorAll("[data-otb]").forEach(ch => {
+          ch.addEventListener("click", () => {
+            const k = ch.dataset.otb;
+            otState.checked[k] = !otState.checked[k];
+            renderSub();
+          });
+        });
+        const allBtn = subEl.querySelector("#db-ot-all");
+        if (allBtn) allBtn.addEventListener("click", () => { optBundles.forEach(b => { otState.checked[b.key] = true; }); renderSub(); });
+        const minBtn = subEl.querySelector("#db-ot-min");
+        if (minBtn) minBtn.addEventListener("click", () => { optBundles.forEach(b => { otState.checked[b.key] = false; }); renderSub(); });
+
+        const runOt = (add) => {
+          const keep = ids.filter(id => !otState.ed.off[id]);
+          if (!keep.length) { goBtn.textContent = "포함할 장을 하나 이상 골라 주세요"; return; }
+          const hm = {};
+          keep.forEach(id => { if (otState.ed.html[id] != null) hm[id] = otState.ed.html[id]; });
+          if (otState.fp) { try { window.__wsmFlow && window.__wsmFlow.close(otState.fp); } catch (_) {} otState.fp = null; }
+          closeFn();
+          if (add) api.append(keep, hm); else api.load(keep, hm);
+        };
+        goBtn.addEventListener("click", () => runOt(false));
+        subEl.querySelector("#db-add-ot").addEventListener("click", () => runOt(true));
+      } else if (activeTab === "AP" || activeTab === "C") {
         const getModCount = (k) => {
           const m = AP_MODULES[k];
           return m && Array.isArray(m.slides) ? m.slides.length : 1;
@@ -29978,23 +30308,42 @@ html.tool:not(.is-mob) .ins>button{
         const bonusNow = calcProductBonuses(ptState.prodKey, curM, ptState.payYears);
         const bonusBadge = bonusNow.total > 0 ? ` · 예상 보너스 <b>+${fmtShortUk(bonusNow.total)}</b>` : "";
         const totalInNow = isLump ? (curM + curEx) : ((curM + curEx) * 12 * ptState.payYears);
-        const defaultCmpM = isLump ? Math.round(curM * 1.5) : (curM >= 20 ? curM * 2 : curM + 10);
-        const curCmpM = isLump
-          ? Math.max(500, Number(ptState.cmpMonthly) || defaultCmpM)
-          : Math.max(10, Number(ptState.cmpMonthly) || defaultCmpM);
-        const defaultCmpPay = isLump ? 1 : (curProd.terms.includes(ptState.payYears + 5) ? ptState.payYears + 5 : (curProd.terms.find(y => y !== ptState.payYears) || ptState.payYears));
-        const curCmpPay = isLump ? 1 : (curProd.terms.includes(Number(ptState.cmpPayYears)) ? Number(ptState.cmpPayYears) : defaultCmpPay);
-        const curCmpMaxEx = curCmpM * curProd.extraLimitMult;
-        const curCmpEx = Math.min(curCmpMaxEx, Math.max(0, Number(ptState.cmpExtraMonthly) || 0));
+        const makeDefaultCmpPlan = (idx) => {
+          const mults = isLump ? [1.5, 2, 0.5] : [2, 1.5, 0.5];
+          const mult = mults[idx % mults.length];
+          const m = isLump
+            ? Math.max(500, Math.round(curM * mult / 500) * 500)
+            : Math.max(10, idx === 0 && curM < 20 ? curM + 10 : Math.round(curM * mult / 5) * 5);
+          const altTerms = curProd.terms.filter(y => y !== ptState.payYears);
+          const py = isLump ? 1 : (idx === 0
+            ? (curProd.terms.includes(ptState.payYears + 5) ? ptState.payYears + 5 : (altTerms[0] || ptState.payYears))
+            : (altTerms[idx % Math.max(1, altTerms.length)] || ptState.payYears));
+          return { monthly: m, payYears: py, extraMonthly: 0 };
+        };
+        if (!Array.isArray(ptState.cmpPlans)) ptState.cmpPlans = [];
+        if (ptState.cmpOn && !ptState.cmpPlans.length) ptState.cmpPlans.push(makeDefaultCmpPlan(0));
+        ptState.cmpPlans = ptState.cmpPlans.slice(0, 3).map((pl, idx) => {
+          const def = makeDefaultCmpPlan(idx);
+          const m = isLump
+            ? Math.max(500, Number(pl && pl.monthly) || def.monthly)
+            : Math.max(10, Number(pl && pl.monthly) || def.monthly);
+          const py = isLump ? 1 : (curProd.terms.includes(Number(pl && pl.payYears)) ? Number(pl.payYears) : def.payYears);
+          const maxExP = m * curProd.extraLimitMult;
+          const ex = Math.min(maxExP, Math.max(0, Number(pl && pl.extraMonthly) || 0));
+          return { monthly: m, payYears: py, extraMonthly: ex };
+        });
+        if (ptState.cmpActiveIdx >= ptState.cmpPlans.length) ptState.cmpActiveIdx = Math.max(0, ptState.cmpPlans.length - 1);
         const curCmpPayout = [10, 20, 30].includes(Number(ptState.cmpPayoutYears)) ? Number(ptState.cmpPayoutYears) : 20;
 
         const curParams = () => Object.assign({}, ptState.parsed, {
           prodKey: ptState.prodKey, payYears: ptState.payYears, monthly: ptState.monthly, extraMonthly: ptState.extraMonthly,
           age: ptState.age, retireAge: ptState.retireAge, customRate: ptState.customRate,
-          cmpOn: !!ptState.cmpOn, cmpMonthly: curCmpM, cmpPayYears: curCmpPay, cmpExtraMonthly: curCmpEx, cmpPayoutYears: curCmpPayout,
+          cmpOn: !!ptState.cmpOn && ptState.cmpPlans.length > 0,
+          cmpPlans: ptState.cmpPlans.map(pl => Object.assign({}, pl)),
+          cmpPayoutYears: curCmpPayout,
           fundCodes: ptState.fundCodes.slice(), fundWeights: Object.assign({}, ptState.fundWeights)
         });
-        const sigNow = JSON.stringify([ptState.prodKey, ptState.payYears, ptState.monthly, ptState.extraMonthly, ptState.age, ptState.retireAge, ptState.customRate, ptState.cmpOn, curCmpM, curCmpPay, curCmpEx, curCmpPayout, ptState.fundCodes, ptState.fundWeights]);
+        const sigNow = JSON.stringify([ptState.prodKey, ptState.payYears, ptState.monthly, ptState.extraMonthly, ptState.age, ptState.retireAge, ptState.customRate, ptState.cmpOn, ptState.cmpPlans, curCmpPayout, ptState.fundCodes, ptState.fundWeights]);
         let flowNote = "";
         if (ptState.flowSig && ptState.flowSig !== sigNow && Object.keys(ptState.flow.html).length) { ptState.flow.html = {}; flowNote = "숫자가 바뀌어 장 안에서 고친 문구는 초기화했어요 (제목·포함 여부는 그대로)"; }
         ptState.flowSig = sigNow;
@@ -30037,57 +30386,86 @@ html.tool:not(.is-mob) .ins>button{
             '</div></div>'
           : '';
 
-        const cmpTotalYrs = Math.max(totalYrsNow, isLump ? 5 : curCmpPay);
+        const cmpLetters = ["B", "C", "D"];
+        const cmpMaxPay = ptState.cmpPlans.length ? Math.max(...ptState.cmpPlans.map(pl => isLump ? 5 : pl.payYears)) : (isLump ? 5 : ptState.payYears);
+        const cmpTotalYrs = Math.max(totalYrsNow, cmpMaxPay);
         const cmpBase6 = simVariable(curM, ptState.payYears, cmpTotalYrs, 0.06, simOptNow);
-        const cmpAlt6  = simVariable(curCmpM, curCmpPay, cmpTotalYrs, 0.06, { prodKey: ptState.prodKey, extraMonthly: curCmpEx });
-        const cmpBnsA  = calcProductBonuses(ptState.prodKey, curM, ptState.payYears);
-        const cmpBnsB  = calcProductBonuses(ptState.prodKey, curCmpM, curCmpPay);
-        const cmpDiff6 = cmpAlt6 - cmpBase6;
-        const cmpTermChips = isLump
-          ? `<button type="button" class="db-cmp-chip on" data-cmpyr="1">일시납</button>`
-          : curProd.terms.map(yr => `<button type="button" class="db-cmp-chip${curCmpPay === yr ? " on" : ""}" data-cmpyr="${yr}">${yr}년납</button>`).join("");
-        const cmpMultChips = isLump
-          ? [[0.5, "×0.5"], [1, "동일"], [1.5, "×1.5"], [2, "×2"]].map(([m, lb]) => {
-              const v = Math.max(500, Math.round(curM * m / 500) * 500);
-              return `<button type="button" class="db-cmp-chip${curCmpM === v ? " on" : ""}" data-cmpm="${v}">${lb} (${fmtShortUk(v)})</button>`;
-            }).join("")
-          : [[0.5, "×0.5"], [1, "동일"], [1.5, "×1.5"], [2, "×2"]].map(([m, lb]) => {
-              const v = Math.max(10, Math.round(curM * m / 5) * 5);
-              return `<button type="button" class="db-cmp-chip${curCmpM === v ? " on" : ""}" data-cmpm="${v}">${lb} (${v}만)</button>`;
-            }).join("");
+        const cmpBaseDesc = isLump ? `일시납 ${fmtShortUk(curM)}` : `월 ${curM}만 · ${ptState.payYears}년납`;
+        const cmpPlanShort = (pl) => isLump ? `${fmtShortUk(pl.monthly)}${pl.extraMonthly ? `+${fmtShortUk(pl.extraMonthly)}` : ""}` : `월 ${pl.monthly}만 · ${pl.payYears}년${pl.extraMonthly ? ` +${pl.extraMonthly}` : ""}`;
         const cmpPayChips = curProd.isVul
           ? (curProd.key === "vul_miyak"
               ? [10, 20].map(y => `<button type="button" class="db-cmp-chip${curCmpPayout === y ? " on" : ""}" data-cmppay="${y}">생활자금 ${y}년</button>`).join("")
               : `<button type="button" class="db-cmp-chip on" data-cmppay="20">생활자금 20년 · 사망보장 비교</button>`)
           : [10, 20, 30].map(y => `<button type="button" class="db-cmp-chip${curCmpPayout === y ? " on" : ""}" data-cmppay="${y}">${y}년 수령</button>`).join("");
-        const cmpBaseDesc = isLump ? `일시납 ${fmtShortUk(curM)}` : `월 ${curM}만 · ${ptState.payYears}년납`;
-        const cmpAltDesc  = isLump ? `일시납 ${fmtShortUk(curCmpM)}` : `월 ${curCmpM}만 · ${curCmpPay}년납`;
+
+        let cmpBodyHtml = "";
+        if (ptState.cmpOn && ptState.cmpPlans.length) {
+          const actIdx = ptState.cmpActiveIdx;
+          const actPl = ptState.cmpPlans[actIdx];
+          const actLet = cmpLetters[actIdx];
+          const actMaxEx = actPl.monthly * curProd.extraLimitMult;
+          const cmpTermChips = isLump
+            ? `<button type="button" class="db-cmp-chip on" data-cmpyr="1">일시납</button>`
+            : curProd.terms.map(yr => `<button type="button" class="db-cmp-chip${actPl.payYears === yr ? " on" : ""}" data-cmpyr="${yr}">${yr}년납</button>`).join("");
+          const cmpMultChips = isLump
+            ? [[0.5, "×0.5"], [1, "동일"], [1.5, "×1.5"], [2, "×2"]].map(([m, lb]) => {
+                const v = Math.max(500, Math.round(curM * m / 500) * 500);
+                return `<button type="button" class="db-cmp-chip${actPl.monthly === v ? " on" : ""}" data-cmpm="${v}">${lb} (${fmtShortUk(v)})</button>`;
+              }).join("")
+            : [[0.5, "×0.5"], [1, "동일"], [1.5, "×1.5"], [2, "×2"]].map(([m, lb]) => {
+                const v = Math.max(10, Math.round(curM * m / 5) * 5);
+                return `<button type="button" class="db-cmp-chip${actPl.monthly === v ? " on" : ""}" data-cmpm="${v}">${lb} (${v}만)</button>`;
+              }).join("");
+
+          const tabsHtml =
+            `<div class="db-cmp-tabs">` +
+              `<span class="db-cmp-tab-base" title="위에서 설정한 기본 조건">안 A · ${cmpBaseDesc}${curEx ? ` +${curEx}` : ""}</span>` +
+              ptState.cmpPlans.map((pl, idx) =>
+                `<span class="db-cmp-tab${idx === actIdx ? " on" : ""}" data-cmptab="${idx}" role="button" tabindex="0">` +
+                  `안 ${cmpLetters[idx]} · ${cmpPlanShort(pl)}` +
+                  `<button type="button" class="db-cmp-tab-x" data-cmpdel="${idx}" title="안 ${cmpLetters[idx]} 해제" aria-label="안 ${cmpLetters[idx]} 해제">×</button>` +
+                `</span>`
+              ).join("") +
+              (ptState.cmpPlans.length < 3 ? `<button type="button" class="db-cmp-add" id="db-cmp-add">+ 안 추가</button>` : "") +
+            `</div>`;
+
+          const sumCardsHtml =
+            `<div class="db-cmp-sum-grid">` +
+              `<div><span>안 A (기준 · 연 6%)</span><b>${fmtShortUk(cmpBase6)}</b><small>${curAge + cmpTotalYrs}세 기준</small></div>` +
+              ptState.cmpPlans.map((pl, idx) => {
+                const v6 = simVariable(pl.monthly, pl.payYears, cmpTotalYrs, 0.06, { prodKey: ptState.prodKey, extraMonthly: pl.extraMonthly });
+                const d6 = v6 - cmpBase6;
+                return `<div><span>안 ${cmpLetters[idx]} (연 6%)</span><b class="${d6 >= 0 ? "up" : ""}">${fmtShortUk(v6)}</b><small>A 대비 ${d6 >= 0 ? "+" : "-"}${fmtShortUk(Math.abs(d6))}</small></div>`;
+              }).join("") +
+            `</div>`;
+
+          cmpBodyHtml =
+            `<div class="db-cmp-body">` +
+              tabsHtml +
+              `<div class="db-cmp-editor">` +
+                `<div class="db-cmp-row"><span class="db-cmp-lbl">안 ${actLet} ${isLump ? "일시납" : "월납액"}</span>` +
+                  `<input type="number" class="db-cmp-in" id="db-cmp-m" min="${isLump ? 500 : 10}" max="${isLump ? 500000 : 1000}" step="${isLump ? 500 : 5}" value="${actPl.monthly}">` +
+                  `${cmpMultChips}` +
+                `</div>` +
+                (!isLump ? `<div class="db-cmp-row"><span class="db-cmp-lbl">안 ${actLet} 납기</span>${cmpTermChips}</div>` : "") +
+                `<div class="db-cmp-row"><span class="db-cmp-lbl">안 ${actLet} 추납</span>` +
+                  `<input type="number" class="db-cmp-in" id="db-cmp-ex" min="0" max="${actMaxEx}" step="${isLump ? 500 : 5}" value="${actPl.extraMonthly}">` +
+                  `<span style="font-size:11px;color:#64748B">한도 ${isLump ? fmtShortUk(actMaxEx) : actMaxEx + "만"}</span>` +
+                `</div>` +
+              `</div>` +
+              `<div class="db-cmp-row"><span class="db-cmp-lbl">${curProd.isVul ? "출구 비교" : "수령 기간"}</span>${cmpPayChips}</div>` +
+              sumCardsHtml +
+            `</div>`;
+        }
+
+        const totalPlanCount = 1 + ptState.cmpPlans.length;
         const cmpBox =
           `<div class="db-cmp-box${ptState.cmpOn ? " on" : ""}">` +
             `<div class="db-cmp-hd">` +
-              `<div class="db-cmp-title"><span>조건 비교 장표 추가</span><small>${curProd.short} 안에서 금액·납기·수령 조건 비교 (+2장)</small></div>` +
-              `<button type="button" class="db-cmp-toggle${ptState.cmpOn ? " on" : ""}" id="db-cmp-toggle">${ptState.cmpOn ? "비교 장표 ON (+2장)" : "비교 장표 추가하기"}</button>` +
+              `<div class="db-cmp-title"><span>조건 비교 장표 추가</span><small>${curProd.short} 안에서 최대 4개 안 비교 (+2장)</small></div>` +
+              `<button type="button" class="db-cmp-toggle${ptState.cmpOn ? " on" : ""}" id="db-cmp-toggle">${ptState.cmpOn ? `ON · ${totalPlanCount}개 안 비교 (+2장)` : "비교 장표 추가하기"}</button>` +
             `</div>` +
-            (ptState.cmpOn
-              ? `<div class="db-cmp-body">` +
-                  `<div class="db-cmp-row"><span class="db-cmp-lbl">안 A (기준)</span><span style="font-size:12px;font-weight:700;color:#0A3A78">${cmpBaseDesc}${curEx ? ` + 추납 ${curEx}만` : ""}</span></div>` +
-                  `<div class="db-cmp-row"><span class="db-cmp-lbl">${isLump ? "안 B 일시납" : "안 B 월납액"}</span>` +
-                    `<input type="number" class="db-cmp-in" id="db-cmp-m" min="${isLump ? 500 : 10}" max="${isLump ? 500000 : 1000}" step="${isLump ? 500 : 5}" value="${curCmpM}">` +
-                    `${cmpMultChips}` +
-                  `</div>` +
-                  (!isLump ? `<div class="db-cmp-row"><span class="db-cmp-lbl">안 B 납기</span>${cmpTermChips}</div>` : "") +
-                  `<div class="db-cmp-row"><span class="db-cmp-lbl">안 B 추납</span>` +
-                    `<input type="number" class="db-cmp-in" id="db-cmp-ex" min="0" max="${curCmpMaxEx}" step="${isLump ? 500 : 5}" value="${curCmpEx}">` +
-                    `<span style="font-size:11px;color:#64748B">한도 ${isLump ? fmtShortUk(curCmpMaxEx) : curCmpMaxEx + "만"}</span>` +
-                  `</div>` +
-                  `<div class="db-cmp-row"><span class="db-cmp-lbl">${curProd.isVul ? "출구 비교" : "수령 기간"}</span>${cmpPayChips}</div>` +
-                  `<div class="db-cmp-sum">` +
-                    `<div><span>안 A vs 안 B (연 6%)</span><b>${fmtShortUk(cmpBase6)} → ${fmtShortUk(cmpAlt6)}</b></div>` +
-                    `<div><span>적립금 차이 (${curAge + cmpTotalYrs}세)</span><b class="${cmpDiff6 >= 0 ? "up" : ""}">${cmpDiff6 >= 0 ? "+" : "-"}${fmtShortUk(Math.abs(cmpDiff6))}</b></div>` +
-                    `<div><span>${curProd.hasBonus ? "장기유지 보너스 비교" : "비교 요약"}</span><b>${curProd.hasBonus ? `+${fmtShortUk(cmpBnsA.total)} → +${fmtShortUk(cmpBnsB.total)}` : `${cmpBaseDesc} vs ${cmpAltDesc}`}</b></div>` +
-                  `</div>` +
-                `</div>`
-              : "") +
+            cmpBodyHtml +
           `</div>`;
 
         subEl.innerHTML =
@@ -30242,34 +30620,81 @@ html.tool:not(.is-mob) .ins>button{
         if (cmpToggle) {
           cmpToggle.addEventListener("click", () => {
             ptState.cmpOn = !ptState.cmpOn;
-            if (ptState.cmpOn) {
-              if (!ptState.cmpMonthly) ptState.cmpMonthly = curCmpM;
-              if (!ptState.cmpPayYears) ptState.cmpPayYears = curCmpPay;
+            if (ptState.cmpOn && !ptState.cmpPlans.length) {
+              ptState.cmpPlans.push(makeDefaultCmpPlan(0));
+              ptState.cmpActiveIdx = 0;
             }
             renderSub();
           });
         }
+        const cmpAddBtn = subEl.querySelector("#db-cmp-add");
+        if (cmpAddBtn) {
+          cmpAddBtn.addEventListener("click", () => {
+            if (ptState.cmpPlans.length >= 3) return;
+            ptState.cmpPlans.push(makeDefaultCmpPlan(ptState.cmpPlans.length));
+            ptState.cmpActiveIdx = ptState.cmpPlans.length - 1;
+            renderSub();
+          });
+        }
+        subEl.querySelectorAll("[data-cmpdel]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.dataset.cmpdel);
+            if (isNaN(idx)) return;
+            ptState.cmpPlans.splice(idx, 1);
+            if (!ptState.cmpPlans.length) {
+              ptState.cmpOn = false;
+              ptState.cmpActiveIdx = 0;
+            } else if (ptState.cmpActiveIdx >= ptState.cmpPlans.length) {
+              ptState.cmpActiveIdx = ptState.cmpPlans.length - 1;
+            }
+            renderSub();
+          });
+        });
+        subEl.querySelectorAll("[data-cmptab]").forEach(tab => {
+          tab.addEventListener("click", () => {
+            const idx = Number(tab.dataset.cmptab);
+            if (!isNaN(idx) && idx >= 0 && idx < ptState.cmpPlans.length) {
+              ptState.cmpActiveIdx = idx;
+              renderSub();
+            }
+          });
+        });
+        const actPlObj = ptState.cmpPlans[ptState.cmpActiveIdx];
         const cmpMEl = subEl.querySelector("#db-cmp-m");
-        if (cmpMEl) {
+        if (cmpMEl && actPlObj) {
           cmpMEl.addEventListener("change", () => {
             const raw = Number(cmpMEl.value);
-            ptState.cmpMonthly = isNaN(raw) ? curCmpM : Math.max(isLump ? 500 : 10, raw);
+            actPlObj.monthly = isNaN(raw) ? actPlObj.monthly : Math.max(isLump ? 500 : 10, raw);
+            const maxExNew = actPlObj.monthly * curProd.extraLimitMult;
+            if (actPlObj.extraMonthly > maxExNew) actPlObj.extraMonthly = maxExNew;
             renderSub();
           });
         }
         const cmpExEl = subEl.querySelector("#db-cmp-ex");
-        if (cmpExEl) {
+        if (cmpExEl && actPlObj) {
           cmpExEl.addEventListener("change", () => {
             const raw = Number(cmpExEl.value);
-            ptState.cmpExtraMonthly = isNaN(raw) ? 0 : Math.max(0, Math.min(curCmpMaxEx, raw));
+            const maxExNow = actPlObj.monthly * curProd.extraLimitMult;
+            actPlObj.extraMonthly = isNaN(raw) ? 0 : Math.max(0, Math.min(maxExNow, raw));
             renderSub();
           });
         }
         subEl.querySelectorAll("[data-cmpm]").forEach(b => {
-          b.addEventListener("click", () => { ptState.cmpMonthly = Number(b.dataset.cmpm) || curCmpM; renderSub(); });
+          b.addEventListener("click", () => {
+            if (!actPlObj) return;
+            actPlObj.monthly = Number(b.dataset.cmpm) || actPlObj.monthly;
+            const maxExNew = actPlObj.monthly * curProd.extraLimitMult;
+            if (actPlObj.extraMonthly > maxExNew) actPlObj.extraMonthly = maxExNew;
+            renderSub();
+          });
         });
         subEl.querySelectorAll("[data-cmpyr]").forEach(b => {
-          b.addEventListener("click", () => { ptState.cmpPayYears = Number(b.dataset.cmpyr) || curCmpPay; renderSub(); });
+          b.addEventListener("click", () => {
+            if (!actPlObj) return;
+            actPlObj.payYears = Number(b.dataset.cmpyr) || actPlObj.payYears;
+            renderSub();
+          });
         });
         subEl.querySelectorAll("[data-cmppay]").forEach(b => {
           b.addEventListener("click", () => { ptState.cmpPayoutYears = Number(b.dataset.cmppay) || 20; renderSub(); });
@@ -30365,11 +30790,6 @@ html.tool:not(.is-mob) .ins>button{
     sec.querySelectorAll(".db-st-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const st = btn.dataset.dbst;
-        if (st === "OT") {
-          closeFn();
-          if (window.__wsmOpenOt) window.__wsmOpenOt(); else loadDbStage("OT");
-          return;
-        }
         activeTab = activeTab === st ? "" : st;
         renderSub();
       });
