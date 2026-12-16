@@ -1,6 +1,6 @@
 /* Webby 서비스 워커 v180: 빠른 응답(1.5초 타임아웃 캐시 폴백 + 백그라운드 최신본 갱신).
    같은 사이트의 GET 파일만 다룬다. supabase.co(로그인·DB·함수·실시간)와 다른 사이트 요청은 가로채지 않는다. */
-var CACHE='wsm-v188';
+var CACHE='wsm-v189';
 var NET_TIMEOUT=1500;
 self.addEventListener('install',function(e){ self.skipWaiting(); });
 self.addEventListener('activate',function(e){
