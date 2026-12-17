@@ -16066,7 +16066,7 @@ html.tool .wc-dot{width:6px;height:6px;border-radius:50%;background:currentColor
 .wc-card.cur{border-color:var(--navy)}
 .wc-card.is-sel{border-color:var(--navy);background:#F3F7FF;box-shadow:0 0 0 1px rgba(10,58,120,.14)}
 .wc-card-hd{display:flex;align-items:flex-start;gap:10px}
-.wc-chk{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy);cursor:pointer}
+input.wc-chk{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy);cursor:pointer}
 .wc-selbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;background:var(--n050,#F4F6F9);border:1px solid var(--n200);border-radius:10px}
 .wc-selbar-l,.wc-selbar-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .wc-selbar button{font:inherit;font-size:13px;font-weight:700;height:34px;padding:0 11px;border-radius:8px;border:1px solid var(--n200);background:#fff;color:var(--n700);cursor:pointer;white-space:nowrap;word-break:keep-all}
@@ -16300,10 +16300,10 @@ html.pm .pw-inst,html.pm .wc-tops{display:none!important}
 .pw-pf .pw-pri{border:0;background:var(--navy,#0E2A47);color:#fff}
 .pw-pf .pw-go.pw-big{height:auto;padding:0 22px}
 .pw-back.pw-upd-modal{z-index:2147483646;background:rgba(14,42,71,.62);backdrop-filter:blur(3px)}
-.pw-pop.pw-upd-pop{width:min(420px,92vw);padding:26px 24px 22px;border:1.5px solid #CBD5E1;box-shadow:0 20px 56px rgba(14,42,71,.28);animation:pwUpdIn .2s ease-out}
-.pw-upd-note{background:#F7F9FC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--navy,#0E2A47);line-height:1.55;word-break:keep-all}
-.pw-upd-pop .pw-pf{margin-top:20px}
-.pw-upd-pop .pw-upd-go{width:100%;min-height:48px;font-size:15px;font-weight:800;border-radius:10px;border:0;background:var(--navy,#0E2A47);color:#fff;cursor:pointer;margin-left:0}
+.pw-pop.pw-upd-pop{width:min(520px,92vw);max-height:84vh;display:flex;flex-direction:column;overflow:hidden;padding:24px 24px 20px;border:1.5px solid #CBD5E1;box-shadow:0 20px 56px rgba(14,42,71,.28);animation:pwUpdIn .2s ease-out}
+.pw-upd-pop .pw-upd-hint{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:#64748B;word-break:keep-all}
+.pw-upd-pop .pw-pf{margin-top:14px;padding-top:14px;border-top:1px solid #E6EAF0;flex:none}
+.pw-upd-pop .pw-upd-go{width:100%;min-height:46px;font-size:15px;font-weight:800;border-radius:10px;border:0;background:var(--navy,#0E2A47);color:#fff;cursor:pointer;margin-left:0}
 .pw-upd-pop .pw-upd-go:hover:not(:disabled){background:#082E61}
 .pw-upd-pop .pw-upd-go:disabled{opacity:.65;cursor:wait}
 @keyframes pwUpdIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
@@ -18738,6 +18738,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     var prev=PW.notice&&PW.notice.on?PW.notice.text:'';
     PW.notice={on:!!(v&&v.on), text:String((v&&v.text)||'')}; if(at) PW.noticeAt=at;
     paintNoticeBtn();
+    if(PW.upd) showUpd();
     if(!PW.notice.on||!PW.notice.text){ popDrop('notice'); return; }
     if(PW.notice.text!==prev||!POP.ready){ if(!noticeHidden(PW.notice.text)) noticePop(false); }
   }
@@ -18848,12 +18849,39 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       PW.upd.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('[data-pw="apply"]')) e.stopPropagation(); });
       document.body.appendChild(PW.upd);
     }
-    PW.upd.innerHTML='<div class="pw-pop pw-upd-pop">'+
-      '<div class="pw-ph">'+IC_NEW+'<span class="pw-lab orange">필수 업데이트</span></div>'+
-      '<h3 id="pwUpdTitle" class="pw-pt">새 버전이 업데이트됐어요</h3>'+
-      (PW.note?'<div class="pw-upd-note">'+esc(PW.note)+'</div>':'')+
-      '<div class="pw-pb"><p>최신 기능 적용과 안정적인 사용을 위해 <b>지금 반영</b> 버튼을 눌러 업데이트를 완료해 주세요.</p>'+
-      '<p style="margin-bottom:0;font-size:13px;color:#64748B">작업 중인 클라우드 덱은 반영 전에 자동으로 저장돼요.</p></div>'+
+    var noteStr=String(PW.note||'').trim();
+    var np=(PW.notice&&PW.notice.on&&PW.notice.text)?noticeParse(PW.notice.text):null;
+    var matchN2=!!(noteStr&&np&&np.v2&&np.title&&noteStr.indexOf(np.title.slice(0,Math.min(16,np.title.length)))===0);
+    var uCat='필수 업데이트', uCatCls=' c-upd', uTag='', uTitle='업데이트가 발생했습니다.', uSum='', uSecsHtml='';
+    if(matchN2){
+      uTag=np.tag||ymdK(PW.noticeAt);
+      uTitle=np.title||'업데이트가 발생했습니다.';
+      uSum=np.sum||'';
+      uSecsHtml=(np.secs||[]).map(function(sc){
+        var lines=String(sc.b||'').split('\n').map(function(l){ return l.replace(/^\s*[-•·*]\s*/,'').trim(); }).filter(Boolean);
+        return '<section class="pw-n2-sec">'+(sc.h?'<h4>'+esc(sc.h)+'</h4>':'')+(lines.length?'<ul class="pw-n2-list">'+lines.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul>':'')+'</section>';
+      }).join('');
+    } else if(noteStr){
+      uTag=PW.ver!=null?('v'+PW.ver+' · '+ymdK()):ymdK();
+      var parts=noteStr.split(/\s*[·\n]\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
+      if(parts.length>=2){
+        uTitle=parts[0];
+        uSecsHtml='<section class="pw-n2-sec"><h4>주요 변경 사항</h4><ul class="pw-n2-list">'+parts.slice(1).map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('')+'</ul></section>';
+      } else {
+        uTitle='업데이트가 발생했습니다.';
+        uSum=noteStr;
+      }
+    } else {
+      uTag=PW.ver!=null?('v'+PW.ver+' · '+ymdK()):ymdK();
+      uTitle='업데이트가 발생했습니다.';
+      uSum='최신 버전을 반영하려면 아래 지금 반영 버튼을 눌러 주세요.';
+    }
+    PW.upd.innerHTML='<div class="pw-pop pw-n2 pw-upd-pop">'+
+      '<div class="pw-ph"><div class="pw-n2-head" style="margin:0"><span class="pw-n2-cat'+uCatCls+'">'+esc(uCat)+'</span>'+(uTag?'<span class="pw-n2-tag">'+esc(uTag)+'</span>':'')+'</div></div>'+
+      '<h3 id="pwUpdTitle" class="pw-pt" style="font-size:19.5px;letter-spacing:-.025em;margin:4px 0 5px;color:#0F172A">'+esc(uTitle)+'</h3>'+
+      (uSum?'<p class="pw-sum">'+esc(uSum)+'</p>':'')+
+      (uSecsHtml?'<div class="pw-n2-secs" tabindex="0">'+uSecsHtml+'</div>':'')+
+      '<p class="pw-upd-hint">작업 중인 클라우드 덱은 반영 전에 자동으로 저장돼요.</p>'+
       '<div class="pw-pf"><button type="button" class="pw-pri pw-upd-go" data-pw="apply">지금 반영</button></div>'+
     '</div>';
     if(!PW.updKey){
