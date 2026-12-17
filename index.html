@@ -16158,6 +16158,14 @@ html.pm .pw-inst,html.pm .wc-tops{display:none!important}
 .pw-pf .pw-tx:hover{color:var(--navy,#0E2A47);text-decoration:underline;text-underline-offset:3px}
 .pw-pf .pw-pri{border:0;background:var(--navy,#0E2A47);color:#fff}
 .pw-pf .pw-go.pw-big{height:auto;padding:0 22px}
+.pw-back.pw-upd-modal{z-index:2147483646;background:rgba(14,42,71,.62);backdrop-filter:blur(3px)}
+.pw-pop.pw-upd-pop{width:min(420px,92vw);padding:26px 24px 22px;border:1.5px solid #CBD5E1;box-shadow:0 20px 56px rgba(14,42,71,.28);animation:pwUpdIn .2s ease-out}
+.pw-upd-note{background:#F7F9FC;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--navy,#0E2A47);line-height:1.55;word-break:keep-all}
+.pw-upd-pop .pw-pf{margin-top:20px}
+.pw-upd-pop .pw-upd-go{width:100%;min-height:48px;font-size:15px;font-weight:800;border-radius:10px;border:0;background:var(--navy,#0E2A47);color:#fff;cursor:pointer;margin-left:0}
+.pw-upd-pop .pw-upd-go:hover:not(:disabled){background:#082E61}
+.pw-upd-pop .pw-upd-go:disabled{opacity:.65;cursor:wait}
+@keyframes pwUpdIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .pw-appic{display:block;width:56px;height:56px;border-radius:14px;margin:0 0 14px}
 .pw-pros{list-style:none;margin:0 0 6px;padding:0}
 .pw-pros li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px;color:#33404F}
@@ -17186,7 +17194,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       '</div>';
     }).join('');
     return '<section class="wc-sec"><h4>공지 · 업데이트 통합 관리</h4>'+
-      '<p class="wc-note">제목·소제목·세부 내용을 칸에 맞춰 적으면 사용자에게 깔끔한 카드형 모달로 표시돼요. 아래 버튼으로 업데이트 알림([지금 반영] 배너)도 한 번에 같이 보낼 수 있어요. 지금 서버 버전: '+(PW.ver==null?'확인 전':PW.ver)+'</p>'+
+      '<p class="wc-note">제목·소제목·세부 내용을 칸에 맞춰 적으면 사용자에게 깔끔한 카드형 모달로 표시돼요. 아래 버튼으로 업데이트 알림([지금 반영] 필수 모달)도 한 번에 같이 보낼 수 있어요. 지금 서버 버전: '+(PW.ver==null?'확인 전':PW.ver)+'</p>'+
       '<div class="wc-n2-box">'+
         '<div class="wc-n2-row">'+
           '<select class="wc-sel" name="adm-n2cat" aria-label="구분">'+['업데이트','공지','이벤트','점검'].map(function(c){ return '<option value="'+c+'"'+(d.cat===c?' selected':'')+'>'+c+'</option>'; }).join('')+'</select>'+
@@ -18684,13 +18692,55 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(lv===null){ setLocalVer(PW.ver); return; }
     if(PW.ver>lv) showUpd(); else hideUpd();
   }
+  function isMgPlaying(){ try{ return !!(window.__wsmMgPlaying&&window.__wsmMgPlaying()); }catch(_){ return false; } }
   function showUpd(){
-    if(ssGet('wsm-upd-x')===String(PW.ver)) return;
-    if(!PW.upd){ PW.upd=document.createElement('div'); PW.upd.className='pw-bar pw-upd'; PW.upd.setAttribute('role','status'); topsEl().appendChild(PW.upd); }
-    PW.upd.innerHTML=IC_NEW+'<p>새 기능이 업데이트됐어요'+(PW.note?' · '+esc(PW.note):'')+'</p><button type="button" class="pw-go" data-pw="apply">지금 반영</button><button type="button" class="pw-xx" data-pw="upd-x" aria-label="닫기">×</button>';
+    if(isMgPlaying()){ PW.updPending=true; return; }
+    PW.updPending=false;
+    var created=!PW.upd;
+    if(!PW.upd){
+      PW.upd=document.createElement('div');
+      PW.upd.className='pw-back pw-upd-modal';
+      PW.upd.setAttribute('data-gen','');
+      PW.upd.setAttribute('role','alertdialog');
+      PW.upd.setAttribute('aria-modal','true');
+      PW.upd.setAttribute('aria-labelledby','pwUpdTitle');
+      PW.upd.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('[data-pw="apply"]')) e.stopPropagation(); });
+      document.body.appendChild(PW.upd);
+    }
+    PW.upd.innerHTML='<div class="pw-pop pw-upd-pop">'+
+      '<div class="pw-ph">'+IC_NEW+'<span class="pw-lab orange">필수 업데이트</span></div>'+
+      '<h3 id="pwUpdTitle" class="pw-pt">새 버전이 업데이트됐어요</h3>'+
+      (PW.note?'<div class="pw-upd-note">'+esc(PW.note)+'</div>':'')+
+      '<div class="pw-pb"><p>최신 기능 적용과 안정적인 사용을 위해 <b>지금 반영</b> 버튼을 눌러 업데이트를 완료해 주세요.</p>'+
+      '<p style="margin-bottom:0;font-size:13px;color:#64748B">작업 중인 클라우드 덱은 반영 전에 자동으로 저장돼요.</p></div>'+
+      '<div class="pw-pf"><button type="button" class="pw-pri pw-upd-go" data-pw="apply">지금 반영</button></div>'+
+    '</div>';
+    if(!PW.updKey){
+      PW.updKey=function(e){
+        if(!PW.upd) return;
+        if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+        var b=PW.upd.querySelector('[data-pw="apply"]');
+        if(b&&document.activeElement!==b){
+          if(e.key==='Tab'){ e.preventDefault(); b.focus(); }
+          else { e.stopImmediatePropagation(); }
+        }
+      };
+      window.addEventListener('keydown',PW.updKey,true);
+    }
+    if(created){
+      var btn=PW.upd.querySelector('[data-pw="apply"]');
+      if(btn) try{ btn.focus(); }catch(_){}
+    }
     hideInstall();
   }
-  function hideUpd(){ var had=!!PW.upd; if(PW.upd&&PW.upd.parentNode) PW.upd.parentNode.removeChild(PW.upd); PW.upd=null; if(had) showInstall(); }
+  function hideUpd(){
+    PW.updPending=false;
+    var had=!!PW.upd;
+    if(PW.updKey){ window.removeEventListener('keydown',PW.updKey,true); PW.updKey=null; }
+    if(PW.upd&&PW.upd.parentNode) PW.upd.parentNode.removeChild(PW.upd);
+    PW.upd=null;
+    if(had) showInstall();
+  }
   function applyUpdate(){
     if(PW.ver!=null) setLocalVer(PW.ver);
     var b=PW.upd&&PW.upd.querySelector('[data-pw="apply"]'); if(b){ b.disabled=true; b.textContent='반영 중…'; }
@@ -18785,6 +18835,9 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(a==='upd-x'){ ssSet('wsm-upd-x',String(PW.ver)); hideUpd(); return; }
     if(a==='maint-admin'){ C.tab=C.user?'admin':C.tab; if(C.modal) render(); else open(); return; }
   });
+  window.__wsmUpdFlush=function(){
+    if(PW.updPending&&!isMgPlaying()) showUpd();
+  };
   function pwStart(){
     showInstall(); poll(); setTimeout(popReady,3000);
     clearInterval(PW.timer); PW.timer=setInterval(function(){ if(document.visibilityState==='visible') poll(); },60000);
@@ -23140,10 +23193,17 @@ html.pm .pet-strike{display:none!important}
   function mgUnlocked(g){ return !g||!g.needEggs||isAdmin()||S.ranch.eggs.length>=g.needEggs; }
   function mgDef(id){ for(var i=0;i<MG_LIST.length;i++) if(MG_LIST[i].id===id) return MG_LIST[i]; return null; }
   var MG={cur:'',raf:0,clean:[],running:false,over:null,score:0,info:''};
+  window.__wsmMgPlaying=function(){
+    if(MG&&MG.running) return true;
+    if(typeof DUEL!=='undefined'&&(DUEL.state==='IN_GAME'||DUEL.state==='SPECTATING'||DUEL.state==='STEAL_PICK'||DUEL.state==='STEAL_WAIT'||DUEL.state==='RESULT')) return true;
+    return false;
+  };
+  function mgFlushUpd(){ try{ if(window.__wsmUpdFlush) window.__wsmUpdFlush(); }catch(_){} }
   function mgStop(){
     if(MG.raf){ cancelAnimationFrame(MG.raf); MG.raf=0; }
     MG.running=false;
     while(MG.clean.length){ try{ MG.clean.pop()(); }catch(_){} }
+    setTimeout(mgFlushUpd,0);
   }
   function mgOn(target,ev,fn,opt){ if(target===window&&(ev==='keydown'||ev==='keyup')&&!opt) opt=true; target.addEventListener(ev,fn,opt||false); MG.clean.push(function(){ target.removeEventListener(ev,fn,opt||false); }); }
   /* v100: 펫 창이 열려 있는 동안 키 입력(방향키·스페이스·n/p 등)이 뒤 슬라이드로 새지 않게 */
@@ -23240,6 +23300,7 @@ html.pm .pet-strike{display:none!important}
     if(!MG.running) return;
     MG.running=false;
     if(MG.raf){ cancelAnimationFrame(MG.raf); MG.raf=0; }
+    setTimeout(mgFlushUpd,0);
     score=Math.max(0,Math.floor(score||0));
     var gDef=mgDef(gid); if(!gDef) return;
     var prev=S.games[gid]||0, isBest=score>prev;
@@ -26295,7 +26356,7 @@ html.pm .pet-strike{display:none!important}
       duelSend({act:'live_end',pub:1,duelId:DUEL.id});
     }
     duelClearPop(); duelStopGame();
-    DUEL.state='IDLE'; DUEL.id=''; DUEL.roomId=''; DUEL.roomTitle=''; DUEL.peerUid=''; DUEL.peerName=''; DUEL.role='';
+    DUEL.state='IDLE'; DUEL.id=''; DUEL.roomId=''; DUEL.roomTitle=''; DUEL.peerUid=''; DUEL.peerName=''; DUEL.role=''; setTimeout(mgFlushUpd,0);
     DUEL.stake=DUEL.draftStake||DUEL_STAKE;
     DUEL.rtt=null; DUEL.specs=[]; DUEL.settled=false; DUEL.rematchMe=false; DUEL.rematchOp=false;
     if(!keepLive) duelUpdateLiveBars();
