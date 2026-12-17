@@ -3852,9 +3852,25 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       var minX=Math.min.apply(null,rs.map(function(o){ return o.r.x; }));
       var maxR=Math.max.apply(null,rs.map(function(o){ return o.r.x+o.r.w; }));
       var midX=(minX+maxR)/2;
+      var ta=act==='al-l'?'left':(act==='al-r'?'right':'center');
+      var jc=act==='al-l'?'flex-start':(act==='al-r'?'flex-end':'center');
       rs.forEach(function(o){
         var nx=act==='al-l'?minX:(act==='al-r'?(maxR-o.r.w):(midX-o.r.w/2));
         o.b.setAttribute('data-x',Math.round(nx)); applyPos(o.b);
+        var tag=(o.b.tagName||'').toUpperCase();
+        if(tag!=='TABLE'&&tag!=='IMG'&&tag!=='SVG'&&!o.b.classList.contains('fig')){
+          o.b.style.textAlign=ta;
+          try{
+            var cs=getComputedStyle(o.b);
+            if(cs.display&&cs.display.indexOf('flex')>=0){
+              if(cs.flexDirection&&cs.flexDirection.indexOf('column')===0) o.b.style.alignItems=jc;
+              else o.b.style.justifyContent=jc;
+            }
+          }catch(_){}
+          [].forEach.call(o.b.querySelectorAll('p,h1,h2,h3,h4,li,div'),function(ch){
+            if(ch.style&&ch.style.textAlign) ch.style.textAlign=ta;
+          });
+        }
       });
       posMultiTools(); checkOver(); commit(); return;
     }
@@ -4103,7 +4119,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     }
     function up(){ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); guides(st,null,null);
       root.classList.remove('dragging'); hideSz();
-      if(b.tagName==='TABLE'&&b.getAttribute('data-push')==='1'){ resolveTableOverlap(b); }
+      if(isTableLike(b)&&b.getAttribute('data-push')==='1'){ resolveTableOverlap(b); }
       if(tools) tools.style.visibility=''; placeTools(); }
     addEventListener('pointermove',mv); addEventListener('pointerup',up);
   }
@@ -4260,9 +4276,9 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         if(k==='user'&&!CFG.display.userFont) loadUserFont(function(){ refresh(); });
         placeTools(); });
     }
-    var b=selBlk, isT=b.tagName==='TABLE', isC=b.getAttribute('data-block')==='chart', isI=b.classList.contains('blk-img');
+    var b=selBlk, isT=b.tagName==='TABLE', isTL=isTableLike(b), isC=b.getAttribute('data-block')==='chart', isI=b.classList.contains('blk-img');
     function B(a,l,c){ return '<button type="button" data-a="'+a+'"'+(c?' class="'+c+'"':'')+'>'+l+'</button>'; }
-    tools.innerHTML=(isC?B('data','데이터 편집','hl')+'<i></i>':'')+(isT?B('tset','표 설정','hl')+'<i></i>':'')+B('dup','복제')+B('del','삭제','del');
+    tools.innerHTML=(isC?B('data','데이터 편집','hl')+'<i></i>':'')+(isTL?B('tset','표 설정','hl')+'<i></i>':'')+B('dup','복제')+B('del','삭제','del');
     var st=b.parentNode; st.appendChild(tools);
     if(!frame){ frame=document.createElement('div'); frame.className='blk-frame'; frame.setAttribute('data-gen',''); frame.setAttribute('contenteditable','false');
       frame.innerHTML='<span class="stem"></span><span class="h rot" data-h="rot" title="끌어서 회전 (15°씩 · Alt: 자유롭게)">'+ic('rot')+'</span><span class="deg"></span>'+
@@ -4322,8 +4338,22 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     if(tsetPop&&tsetPop.parentNode) tsetPop.parentNode.removeChild(tsetPop);
     tsetPop=null;
   }
+  function isTableLike(el){
+    if(!el||el.nodeType!==1) return false;
+    if(el.tagName==='TABLE') return true;
+    if(el.getAttribute('data-block')==='chart'||el.classList.contains('blk-img')) return false;
+    if(/^(H[1-6]|P|SPAN|IMG|SVG|HR)$/.test(el.tagName)) return false;
+    if(el.querySelector&&el.querySelector('table')) return true;
+    var cls=String(el.className||'');
+    if(/\b(dca-grid|dca-why-grid|cv-ed-grid|cv-ed-wrap|cv-tx|rail|cols|grid|cards|cmp|matrix|panel|box|timeline|steps|flow)\b/.test(cls)) return true;
+    try{
+      var d=getComputedStyle(el).display||'';
+      if((d.indexOf('grid')>=0||d.indexOf('flex')>=0)&&el.children&&el.children.length>=2) return true;
+    }catch(_){}
+    return false;
+  }
   function resolveTableOverlap(tb,dirOverride){
-    if(!tb||!tb.isConnected||tb.tagName!=='TABLE') return 0;
+    if(!tb||!tb.isConnected||!isTableLike(tb)) return 0;
     var st=tb.parentNode; if(!st) return 0;
     freeze(st);
     var dir=dirOverride||tb.getAttribute('data-push-dir')||'down';
@@ -4391,8 +4421,9 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         '</div>'+
         '<div class="ts-acts">'+
           '<button type="button" class="pri" data-ts="now">지금 겹친 내용 정리</button>'+
-          '<button type="button" data-ts="tstyle">표 스타일 변경</button>'+
-          '<button type="button" data-ts="tcolor">표 색 변경</button>'+
+          (tb.tagName==='TABLE'
+            ? '<button type="button" data-ts="tstyle">표 스타일 변경</button><button type="button" data-ts="tcolor">표 색 변경</button>'
+            : '')+
           '<button type="button" data-ts="flow" style="grid-column:1 / -1">표·블록 위치 초기화</button>'+
         '</div>';
     }
@@ -5307,8 +5338,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       ['display.fontHead','제목 글꼴','font'],['display.fontBody','본문 글꼴','font'],['@fontfile'],['display.brand','하단 소속 표기','text'],['display.brandAll','모든 장에 하단 소속 표시 (끄면 표지·마무리만)','check'],
       ['display.primary','주색 (네이비)','color'],['display.accent','강조색 · 면 (오렌지)','color'],
       ['display.accentInk','강조색 · 글자 (흰 배경 위)','color'],['display.motion','등장 애니메이션','check']]],
-    ['공통 유의 · 준법 문구',[['compliance.note','각주에 자동으로 들어가는 출처·기준일·준법 고지','textarea']]],
-    ['슬라이드',[['@slides']]]
+    ['공통 유의 · 준법 문구',[['compliance.note','각주에 자동으로 들어가는 출처·기준일·준법 고지','textarea']]]
   ];
   function buildPanel(){
     var h='<h3>설정 <button type="button" class="btn" data-act="close">닫기</button></h3>'+(window.WSM_FUND?window.WSM_FUND.panel():'')+
@@ -7716,6 +7746,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   }
   function closeOtModal(){ if(otModal&&otModal.__fp) window.__wsmFlow.close(otModal.__fp); if(otModal&&otModal.parentNode) otModal.parentNode.removeChild(otModal); otModal=null; }
   function openOtModal(){
+    if(!importAllowed()){ impGate('DB 상담 · OT 덱'); return; }
     closeOtModal();
     var checked={start:true,basic:true,isa:true,taxq:true,taxnq:true,port:true,end:true};
     otModal=document.createElement('div'); otModal.className='cm-back'; otModal.setAttribute('data-gen','');
@@ -7952,23 +7983,25 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var ci=WSM_H.cloudInfo?WSM_H.cloudInfo():null, inn=!!(ci&&ci.user);
     startModal=document.createElement('div'); startModal.className='cm-back'; startModal.setAttribute('data-gen','');
     startModal.innerHTML='<div class="st-m" role="dialog" aria-labelledby="stTitle" tabindex="-1">'+
-      '<header><h3 id="stTitle">무엇부터 시작할까요?</h3><button type="button" class="ot-x" data-st="close" aria-label="닫기 (로그인 없이 계속)" title="닫기">×</button></header>'+
-      '<p class="ot-sub">'+(inn?'상담 유형에 맞춰 DB 상담 또는 이관 상담을 선택하거나, 저장해 둔 덱을 열 수 있어요.':'로그인하면 내 덱이 어느 기기에서나 이어져요. 로그인 없이도 쓸 수 있어요.')+'</p>'+
-      '<div class="st-sec" data-stsec="db">'+
-        '<div class="st-sec-hd"><b>DB 상담</b></div>'+
+      '<header><h3 id="stTitle">무엇부터 시작할까요?</h3><button type="button" class="ot-x" data-st="close" aria-label="닫기" title="닫기">×</button></header>'+
+      '<p class="ot-sub">'+(inn?'상담 유형에 맞춰 DB 상담 또는 이관 상담을 선택하거나, 저장해 둔 덱을 열 수 있어요.':'로그인하거나 회원가입하면 DB 상담 · 이관 상담 · 내 덱 열기를 쓸 수 있어요. 비로그인 상태에서는 빈 덱만 사용할 수 있어요.')+'</p>'+
+      '<div class="st-sec'+(inn?'':' is-locked')+'" data-stsec="db">'+
+        '<div class="st-sec-hd"><b>DB 상담</b>'+(inn?'':'<span>로그인 필요</span>')+'</div>'+
         '<div class="st-db-slot"></div>'+
-        '<button type="button" class="st-cat-btn" data-st="import-db"><span class="st-t">DB 자료로 덱 만들기</span><span class="st-d">변액 가입안내서 PDF(PT 제안서) · 원천징수영수증 · 스터디 1~4차</span>'+ST_ARR+'</button>'+
+        '<button type="button" class="st-cat-btn" data-st="import-db"'+(inn?'':' aria-disabled="true"')+'><span class="st-t">DB 자료로 덱 만들기</span><span class="st-d">변액 가입안내서 PDF(PT 제안서) · 원천징수영수증 · 스터디 1~4차</span>'+ST_ARR+'</button>'+
       '</div>'+
-      '<div class="st-sec" data-stsec="transfer">'+
-        '<div class="st-sec-hd"><b>이관 상담</b></div>'+
-        '<button type="button" class="st-main" data-st="import-transfer"><span class="st-t">보장분석 · 설계서 덱 만들기</span><span class="st-d">보장분석 리포트 · 가입설계서 PDF · 통합 덱 (뇌·심장·암·수술 자동 연동)</span>'+ST_ARR+'</button>'+
+      '<div class="st-sec'+(inn?'':' is-locked')+'" data-stsec="transfer">'+
+        '<div class="st-sec-hd"><b>이관 상담</b>'+(inn?'':'<span>로그인 필요</span>')+'</div>'+
+        '<button type="button" class="st-main" data-st="import-transfer"'+(inn?'':' aria-disabled="true"')+'><span class="st-t">보장분석 · 설계서 덱 만들기</span><span class="st-d">보장분석 리포트 · 가입설계서 PDF · 통합 덱 (뇌·심장·암·수술 자동 연동)</span>'+ST_ARR+'</button>'+
       '</div>'+
       '<div class="st-list">'+
-        '<button type="button" class="st-row" data-st="cloud"><span class="st-t">'+(inn?'내 덱 열기':'로그인하고 내 덱 열기')+'</span><span class="st-d">클라우드에 저장해 둔 덱</span>'+ST_ARR+'</button>'+
+        (inn
+          ? '<button type="button" class="st-row" data-st="cloud"><span class="st-t">내 덱 열기</span><span class="st-d">클라우드에 저장해 둔 덱</span>'+ST_ARR+'</button>'
+          : '<button type="button" class="st-row is-locked" data-st="cloud" aria-disabled="true"><span class="st-t">내 덱 열기</span><span class="st-d">로그인 · 회원가입 후 클라우드 덱 이용 가능</span><span class="st-lock-tag">로그인 필요</span></button>')+
         (inn?'<button type="button" class="st-row" data-st="team"><span class="st-t">팀 공용 템플릿</span><span class="st-d">관리자가 올려 둔 덱을 복사해서 시작</span>'+ST_ARR+'</button>':'')+
         '<button type="button" class="st-row" data-st="blank"><span class="st-t">빈 덱</span><span class="st-d">표지 · 본문 · Q&amp;A 3장</span>'+ST_ARR+'</button>'+
       '</div>'+
-      (inn?'':'<div class="st-foot"><button type="button" data-st="close">로그인 없이 계속</button></div>')+
+      (inn?'':'<div class="st-foot"><button type="button" class="st-login-btn" data-st="login">로그인 · 회원가입</button><button type="button" data-st="close">빈 덱으로 계속</button></div>')+
       '</div>';
     body.appendChild(startModal);
     if(window.__wsmMountDbInStart) window.__wsmMountDbInStart(startModal, closeStart);
@@ -7978,13 +8011,20 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     startModal.addEventListener('click',function(e){
       var b=e.target.closest('[data-st]'); if(!b) return;
       var k=b.getAttribute('data-st'); closeStart();
+      if(k==='login'){ if(WSM_H.openList) WSM_H.openList(); return; }
+      if(k==='blank'){ loadPresetDeck('blank',true); return; }
+      if(k==='close') return;
+      if(!importAllowed()){
+        var feat = k==='import-db'?'DB 상담':(k==='import-transfer'?'이관 상담':(k==='cloud'?'내 덱 열기':'회원 전용 기능'));
+        impGate(feat);
+        return;
+      }
       if(k==='import') openImport({fromStart:true});
       else if(k==='import-db') openImport({fromStart:true, cat:'db'});
       else if(k==='import-transfer') openImport({fromStart:true, cat:'transfer'});
       else if(k==='import-general') openImport({fromStart:true, cat:'general'});
       else if(k==='cloud'){ if(WSM_H.openList) WSM_H.openList(); }
       else if(k==='ot') loadPresetDeck('ot');
-      else if(k==='blank') loadPresetDeck('blank',true);
       else if(k==='team'){ if(WSM_H.openTeam) WSM_H.openTeam(); }
     });
   }
@@ -7994,10 +8034,11 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     if(deckMenu) return closeDeckMenu();
     closeFileMenu(); closeEx(); closeMore();
     deckMenu=document.createElement('div'); deckMenu.className='deck-menu'; deckMenu.setAttribute('data-gen',''); deckMenu.setAttribute('role','menu');
+    var dkInn=importAllowed();
     deckMenu.innerHTML='<p class="dm-h">기본 덱 전환</p>'+
-      '<button type="button" data-dk="ot">OT 덱 (묶음 선택 · 최대 14장)<small>재테크 OT · 14장 · 발표자 노트 포함</small></button>'+
+      '<button type="button" data-dk="ot"'+(dkInn?'':' style="opacity:.6"')+' >OT 덱 (묶음 선택 · 최대 14장)<small>'+(dkInn?'재테크 OT · 14장 · 발표자 노트 포함':'로그인 · 회원가입 후 이용 가능')+'</small></button>'+
       '<button type="button" data-dk="blank">빈 덱 (3장 · 범용)<small>표지 · 본문 · Q&amp;A만 있는 기본 틀</small></button>'+
-      '<button type="button" data-dk="import">자료로 덱 자동 만들기...<small>PDF · 엑셀 · 워드 · PPT 끌어넣기 · AI 정리 결과 붙여넣기</small></button>';
+      '<button type="button" data-dk="import"'+(dkInn?'':' style="opacity:.6"')+'>자료로 덱 자동 만들기...<small>'+(dkInn?'PDF · 엑셀 · 워드 · PPT 끌어넣기 · AI 정리 결과 붙여넣기':'로그인 · 회원가입 후 이용 가능')+'</small></button>';
     body.appendChild(deckMenu);
     var r=btn.getBoundingClientRect();
     deckMenu.style.top=(r.bottom+6)+'px';
@@ -12253,18 +12294,20 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 
   /* v109: 자료로 덱 만들기는 회원가입·로그인 후에만 */
   function importAllowed(){ try{ return !!(WSM_H.cloudInfo&&WSM_H.cloudInfo().user); }catch(_){ return false; } }
-  function impGate(){
+  function impGate(feat){
     var g=document.createElement('div'); g.className='cm-back imp-gate'; g.setAttribute('data-gen','');
+    var label=feat?String(feat):'DB 상담 · 이관 상담 · 내 덱 열기';
     g.innerHTML='<div class="cm sm" role="dialog" aria-labelledby="igT"><h3 id="igT">로그인하면 쓸 수 있어요</h3>'+
-      '<p class="ig-t">자료로 덱 만들기는 회원 전용 기능이에요. 회원가입하거나 로그인하면 보장분석·가입설계서 PDF와 엑셀로 덱을 바로 만들 수 있어요.</p>'+
+      '<p class="ig-t">'+esc(label)+' 기능은 회원 전용이에요. 로그인하거나 회원가입하면 DB 상담, 이관 상담, 내 덱 클라우드 기능을 모두 사용할 수 있어요. 비로그인 상태에서는 빈 덱만 이용 가능합니다.</p>'+
       '<div class="acts"><button type="button" data-ig="x">닫기</button><button type="button" class="ok" data-ig="go">로그인 · 회원가입</button></div></div>';
     function off(){ if(g.parentNode) g.parentNode.removeChild(g); document.removeEventListener('keydown',key,true); }
     function key(e){ if(e.key==='Escape'){ e.stopPropagation(); off(); } }
     g.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-ig]'); if(e.target===g||(b&&b.getAttribute('data-ig')==='x')){ off(); return; }
-      if(b){ off(); if(WSM_H.loginFor) WSM_H.loginFor('import'); else if(WSM_H.openList) WSM_H.openList(); } });
+      if(b){ off(); if(WSM_H.openList) WSM_H.openList(); else if(WSM_H.loginFor) WSM_H.loginFor(''); } });
     document.addEventListener('keydown',key,true);
     document.body.appendChild(g); var ok=g.querySelector('[data-ig="go"]'); if(ok) ok.focus();
   }
+  window.__wsmImpGate=impGate;
   function openImport(opt){
     if(impEl){ closeImport(); return; }
     if(!importAllowed()){ impGate(); return; }
@@ -27416,6 +27459,12 @@ html.pm #s9 .mvp-toggle,html.pm #s9 .mvp-picker{display:none!important}
 .st-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
 .st-sec-hd b{font-size:15px;font-weight:800;color:var(--navy,#0A3A78);letter-spacing:-.02em}
 .st-sec-hd span{font-size:12px;color:#64748B;font-weight:500}
+.st-sec.is-locked{opacity:.62;background:#F8FAFC}
+.st-sec.is-locked .st-sec-hd span,.st-lock-tag{font-size:11.5px;font-weight:700;color:#64748B;background:#EEF2F6;padding:2px 8px;border-radius:4px;white-space:nowrap;word-break:keep-all}
+.st-row.is-locked{opacity:.62}
+.st-row.is-locked .st-lock-tag{grid-column:2;grid-row:1/3;align-self:center}
+.st-foot{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.st-foot .st-login-btn{background:var(--navy,#0A3A78);color:#fff;border:1px solid var(--navy,#0A3A78);border-radius:7px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .st-sec .db-sec.in-slot{margin:0 0 10px!important;padding:0!important;border:0!important;background:transparent!important}
 .st-sec .db-sec.in-slot .db-sec-hd{display:none!important}
 .st-cat-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:12px 42px 12px 14px;font:inherit;text-align:left;color:var(--n900,#0F172A);background:#fff;border:1px solid #CBD5E1;border-radius:9px;cursor:pointer;word-break:keep-all;transition:border-color .14s,background .14s}
@@ -32866,8 +32915,19 @@ html.tool:not(.is-mob) .ins>button{
       }
     }
 
+    const dbIsLoggedIn = () => {
+      try { return !!(window.WSM && window.WSM.hooks && window.WSM.hooks.cloudInfo && window.WSM.hooks.cloudInfo().user); }
+      catch (_) { return false; }
+    };
     sec.querySelectorAll(".db-st-btn").forEach(btn => {
+      if (!dbIsLoggedIn()) btn.setAttribute("aria-disabled", "true");
       btn.addEventListener("click", () => {
+        if (!dbIsLoggedIn()) {
+          closeFn();
+          if (window.__wsmImpGate) window.__wsmImpGate("DB 상담");
+          else if (window.WSM && window.WSM.hooks && window.WSM.hooks.openList) window.WSM.hooks.openList();
+          return;
+        }
         const st = btn.dataset.dbst;
         activeTab = activeTab === st ? "" : st;
         renderSub();
@@ -32876,7 +32936,10 @@ html.tool:not(.is-mob) .ins>button{
   };
 
   window.WebbyDB = {
-    setStage(s, ptParams) { if (["OT","AP","PT","C"].includes(s)) loadDbStage(s, ptParams); },
+    setStage(s, ptParams) {
+      try { if (!(window.WSM && window.WSM.hooks && window.WSM.hooks.cloudInfo && window.WSM.hooks.cloudInfo().user)) { if (window.__wsmImpGate) window.__wsmImpGate("DB 상담"); return; } } catch (_) {}
+      if (["OT","AP","PT","C"].includes(s)) loadDbStage(s, ptParams);
+    },
     setModules(list) {
       if (!Array.isArray(list) || !list.length) return;
       const f = MOD_ORDER.filter(x => list.includes(x));
