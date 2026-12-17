@@ -17335,33 +17335,58 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       '</div>';
     }).join('');
     return '<section class="wc-sec"><h4>공지 · 업데이트 통합 관리</h4>'+
-      '<p class="wc-note">제목·소제목·세부 내용을 칸에 맞춰 적으면 사용자에게 깔끔한 카드형 모달로 표시돼요. 아래 버튼으로 업데이트 알림([지금 반영] 필수 모달)도 한 번에 같이 보낼 수 있어요. 지금 서버 버전: '+(PW.ver==null?'확인 전':PW.ver)+'</p>'+
+      '<p class="wc-note">큰 업데이트는 아래 칸을 채워 <b>공지 + 업데이트 발송</b>을 누르면 필수 업데이트 팝업에 세부 항목까지 표시되고, 반영 후에는 상단 확성기(공지 다시 보기)로만 남아요. 소소한 수정은 <b>내용 없이 바로 업데이트</b>만 누르세요. 지금 서버 버전: '+(PW.ver==null?'확인 전':PW.ver)+'</p>'+
       '<div class="wc-n2-box">'+
         '<div class="wc-n2-row">'+
           '<select class="wc-sel" name="adm-n2cat" aria-label="구분">'+['업데이트','공지','이벤트','점검'].map(function(c){ return '<option value="'+c+'"'+(d.cat===c?' selected':'')+'>'+c+'</option>'; }).join('')+'</select>'+
-          '<input class="wc-in" name="adm-n2tag" maxlength="40" placeholder="버전 · 날짜 (예: v143 · 2026.12.14)" value="'+esc(d.tag||'')+'" aria-label="버전 또는 날짜">'+
+          '<input class="wc-in" name="adm-n2tag" maxlength="40" placeholder="버전 · 날짜 (예: v192 · 2026.12.18)" value="'+esc(d.tag||'')+'" aria-label="버전 또는 날짜">'+
         '</div>'+
-        '<input class="wc-in" name="adm-n2title" maxlength="80" placeholder="제목 (예: Webby v143 업데이트 안내)" value="'+esc(d.title||'')+'" aria-label="제목">'+
-        '<input class="wc-in" name="adm-n2sum" maxlength="160" placeholder="한 줄 요약 (예: 크아 강탈 선택제 · 도감 및 관리자 기능 개편)" value="'+esc(d.sum||'')+'" aria-label="한 줄 요약">'+
+        '<input class="wc-in" name="adm-n2title" maxlength="80" placeholder="제목 (예: Webby v192 업데이트 안내)" value="'+esc(d.title||'')+'" aria-label="제목">'+
+        '<input class="wc-in" name="adm-n2sum" maxlength="160" placeholder="한 줄 요약 (예: 간병 안내 슬라이드 추가 · 버튼 겹침 수정)" value="'+esc(d.sum||'')+'" aria-label="한 줄 요약">'+
         secHTML+
         '<div class="wc-row">'+
           (d.secs.length<10?'<button type="button" data-wc="adm-n2add">+ 항목 추가 ('+d.secs.length+'/10)</button>':'')+
           '<button type="button" data-wc="adm-n2tpl">예시 틀 채우기</button>'+
           '<button type="button" data-wc="adm-n2clear">칸 모두 비우기</button>'+
-          '<button type="button" data-wc="adm-n2prev">미리보기</button>'+
+          '<button type="button" data-wc="adm-n2prev">공지 미리보기</button>'+
+          '<button type="button" data-wc="adm-upd-prev">업데이트 팝업 미리보기</button>'+
         '</div>'+
         '<div class="wc-row">'+
-          '<label class="wc-chk"><input type="checkbox" name="adm-non"'+(A.non?' checked':'')+'> 공지 팝업 켜기</label>'+
+          '<label class="wc-chk"><input type="checkbox" name="adm-non"'+(A.non?' checked':'')+'> 상단 공지(확성기) 켜기</label>'+
           '<button type="button" data-wc="adm-notice"'+(A.busy?' disabled':'')+'>공지 저장</button>'+
-          '<button type="button" class="pri" data-wc="adm-notice-bump"'+(A.busy?' disabled':'')+'>저장 + 업데이트 알림 발송</button>'+
+          '<button type="button" data-wc="adm-quick-bump"'+(A.busy?' disabled':'')+'>내용 없이 바로 업데이트</button>'+
+          '<button type="button" class="pri" data-wc="adm-notice-bump"'+(A.busy?' disabled':'')+'>공지 + 업데이트 발송</button>'+
         '</div>'+
       '</div>'+
     '</section>';
   }
+  function admQuickBump(){
+    admBusy(true); admMsg('내용 없이 업데이트 알림 발송 중…','help');
+    adm('app_version_bump',{note:''}).then(function(j){
+      admBusy(false);
+      if(j.ok||j.version!=null){ var v=verOf(j.version!=null?j:(j.value||null)); if(v!=null&&v>0){ PW.ver=v; setLocalVer(v); } PW.note=''; admMsg('전 팀원에게 간단 업데이트 알림을 보냈어요 (기존 공지 유지).','ok'); hideUpd(); return; }
+      admMsg('업데이트 알림을 보내지 못했어요: '+admErr(j),'err');
+    });
+  }
+  function admUpdPreview(){
+    var d=admNoticeEnsure(), hasT=!!String(d.title||'').trim();
+    var p=hasT?Object.assign({v2:true},d):null;
+    var el=document.createElement('div');
+    el.className='pw-back pw-upd-modal';
+    el.setAttribute('data-gen','');
+    el.setAttribute('role','dialog');
+    el.setAttribute('aria-modal','true');
+    el.innerHTML=buildUpdCardHTML(p, hasT?(d.title+(d.sum?' · '+d.sum:'')):'', true);
+    var close=function(){ if(el.parentNode) el.parentNode.removeChild(el); };
+    el.addEventListener('click',function(e){ if(e.target===el||(e.target.closest&&e.target.closest('[data-pw="prev-close"]'))) close(); });
+    document.body.appendChild(el);
+  }
   function admNotice(alsoBump){
-    var d=admNoticeEnsure(), on=!!C.adm.non;
+    var d=admNoticeEnsure(), hasT=!!String(d.title||'').trim();
+    var on=alsoBump&&hasT?true:!!C.adm.non;
+    if(alsoBump&&hasT) C.adm.non=true;
     var text=noticePack(d);
-    if(on&&!String(d.title||'').trim()) return admMsg('공지 제목을 입력해 주세요.','err');
+    if(on&&!hasT) return admMsg('공지 제목을 입력해 주세요.','err');
     C.adm.ntext=text;
     admBusy(true); admMsg(alsoBump?'공지 저장 및 업데이트 알림 발송 중…':'저장 중…','help');
     adm('notice_set',{on:on,text:text}).then(function(j){
@@ -17371,10 +17396,10 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
         var sv=a&&a[0]&&a[0].value, st=sv&&typeof sv.text==='string'?sv.text:null;
         if(on&&st!==null&&st!==text){ admBusy(false); admMsg('서버가 공지를 '+st.length+'자까지만 저장해서 내용이 잘렸어요(보낸 글자 '+text.length+'자). 공지를 짧게 줄이거나 서버 글자 수 제한을 늘려야 해요.','err'); }
       }).catch(function(){});
-      if(on&&text) ssSet(NSES_KEY,hash(text));
+      if(on&&text){ ssSet(NSES_KEY,hash(text)); lsSet(NDAY_KEY,JSON.stringify({h:hash(text),until:Date.now()+86400000*30})); }
       noticeApply({on:on,text:text});
       if(!alsoBump){ admBusy(false); admMsg(on?'공지를 저장하고 켰어요.':'공지를 껐어요.','ok'); return; }
-      var note=(d.title+(d.sum?' · '+d.sum:'')).slice(0,120);
+      var note=hasT?(d.title+(d.sum?' · '+d.sum:'')).slice(0,120):'';
       adm('app_version_bump',{note:note}).then(function(j2){
         admBusy(false);
         if(j2.ok||j2.version!=null){ var v=verOf(j2.version!=null?j2:(j2.value||null)); if(v!=null&&v>0){ PW.ver=v; setLocalVer(v); } PW.note=note; admMsg('공지 저장 + 전 팀원 업데이트 알림 발송 완료!','ok'); hideUpd(); return; }
@@ -18504,6 +18529,8 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(a==='adm-pub') return admPublish('');
     if(a==='adm-notice') return admNotice(false);
     if(a==='adm-notice-bump') return admNotice(true);
+    if(a==='adm-quick-bump') return admQuickBump();
+    if(a==='adm-upd-prev') return admUpdPreview();
     if(a==='adm-n2add'){ var dn=admNoticeEnsure(); if(dn.secs.length<10){ dn.secs.push({h:'',b:''}); render(); } return; }
     if(a==='adm-n2del'){ var dn2=admNoticeEnsure(), di=+b.getAttribute('data-i'); if(dn2.secs.length>1){ dn2.secs.splice(di,1); render(); } return; }
     if(a==='adm-n2clear'){ C.adm.n2={cat:'공지',tag:'',title:'',sum:'',secs:[{h:'',b:''},{h:'',b:''}]}; C.adm.non=false; render(); return; }
@@ -18835,24 +18862,10 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if(PW.ver>lv) showUpd(); else hideUpd();
   }
   function isMgPlaying(){ try{ return !!(window.__wsmMgPlaying&&window.__wsmMgPlaying()); }catch(_){ return false; } }
-  function showUpd(){
-    if(isMgPlaying()){ PW.updPending=true; return; }
-    PW.updPending=false;
-    var created=!PW.upd;
-    if(!PW.upd){
-      PW.upd=document.createElement('div');
-      PW.upd.className='pw-back pw-upd-modal';
-      PW.upd.setAttribute('data-gen','');
-      PW.upd.setAttribute('role','alertdialog');
-      PW.upd.setAttribute('aria-modal','true');
-      PW.upd.setAttribute('aria-labelledby','pwUpdTitle');
-      PW.upd.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('[data-pw="apply"]')) e.stopPropagation(); });
-      document.body.appendChild(PW.upd);
-    }
-    var noteStr=String(PW.note||'').trim();
-    var np=(PW.notice&&PW.notice.on&&PW.notice.text)?noticeParse(PW.notice.text):null;
+  function buildUpdCardHTML(np, rawNote, isPreview){
+    var noteStr=String(rawNote||'').trim();
     var matchN2=!!(noteStr&&np&&np.v2&&np.title&&noteStr.indexOf(np.title.slice(0,Math.min(16,np.title.length)))===0);
-    var uCat='필수 업데이트', uCatCls=' c-upd', uTag='', uTitle='업데이트가 발생했습니다.', uSum='', uSecsHtml='';
+    var uCat=isPreview?'필수 업데이트 · 미리보기':'필수 업데이트', uCatCls=' c-upd', uTag='', uTitle='업데이트가 발생했습니다.', uSum='', uSecsHtml='';
     if(matchN2){
       uTag=np.tag||ymdK(PW.noticeAt);
       uTitle=np.title||'업데이트가 발생했습니다.';
@@ -18876,14 +18889,34 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       uTitle='업데이트가 발생했습니다.';
       uSum='최신 버전을 반영하려면 아래 지금 반영 버튼을 눌러 주세요.';
     }
-    PW.upd.innerHTML='<div class="pw-pop pw-n2 pw-upd-pop">'+
+    var btnHtml=isPreview
+      ?'<button type="button" class="pw-pri pw-upd-go" data-pw="prev-close">지금 반영 (미리보기 닫기)</button>'
+      :'<button type="button" class="pw-pri pw-upd-go" data-pw="apply">지금 반영</button>';
+    return '<div class="pw-pop pw-n2 pw-upd-pop">'+
       '<div class="pw-ph"><div class="pw-n2-head" style="margin:0"><span class="pw-n2-cat'+uCatCls+'">'+esc(uCat)+'</span>'+(uTag?'<span class="pw-n2-tag">'+esc(uTag)+'</span>':'')+'</div></div>'+
       '<h3 id="pwUpdTitle" class="pw-pt" style="font-size:19.5px;letter-spacing:-.025em;margin:4px 0 5px;color:#0F172A">'+esc(uTitle)+'</h3>'+
       (uSum?'<p class="pw-sum">'+esc(uSum)+'</p>':'')+
       (uSecsHtml?'<div class="pw-n2-secs" tabindex="0">'+uSecsHtml+'</div>':'')+
       '<p class="pw-upd-hint">작업 중인 클라우드 덱은 반영 전에 자동으로 저장돼요.</p>'+
-      '<div class="pw-pf"><button type="button" class="pw-pri pw-upd-go" data-pw="apply">지금 반영</button></div>'+
+      '<div class="pw-pf">'+btnHtml+'</div>'+
     '</div>';
+  }
+  function showUpd(){
+    if(isMgPlaying()){ PW.updPending=true; return; }
+    PW.updPending=false;
+    var created=!PW.upd;
+    if(!PW.upd){
+      PW.upd=document.createElement('div');
+      PW.upd.className='pw-back pw-upd-modal';
+      PW.upd.setAttribute('data-gen','');
+      PW.upd.setAttribute('role','alertdialog');
+      PW.upd.setAttribute('aria-modal','true');
+      PW.upd.setAttribute('aria-labelledby','pwUpdTitle');
+      PW.upd.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('[data-pw="apply"]')) e.stopPropagation(); });
+      document.body.appendChild(PW.upd);
+    }
+    var np=(PW.notice&&PW.notice.text)?noticeParse(PW.notice.text):null;
+    PW.upd.innerHTML=buildUpdCardHTML(np, PW.note, false);
     if(!PW.updKey){
       PW.updKey=function(e){
         if(!PW.upd) return;
@@ -18912,6 +18945,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   function applyUpdate(){
     if(PW.ver!=null) setLocalVer(PW.ver);
+    if(PW.notice&&PW.notice.on&&PW.notice.text){
+      var nh=hash(PW.notice.text);
+      ssSet(NSES_KEY,nh);
+      lsSet(NDAY_KEY,JSON.stringify({h:nh,until:Date.now()+86400000*30}));
+    }
     var b=PW.upd&&PW.upd.querySelector('[data-pw="apply"]'); if(b){ b.disabled=true; b.textContent='반영 중…'; }
     var go=function(){ location.reload(); }, jobs=[];
     try{ if(window.caches&&caches.keys) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })); }catch(_){}
