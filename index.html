@@ -7247,16 +7247,18 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var pdfPol=getPdfExportPolicy();
     exMenu.innerHTML=
       '<button type="button" role="menuitem" data-x="pdf">PDF로 저장 (.pdf)<small>슬라이드 PDF 파일로 바로 저장</small></button>'+
-      (pdfPol.canUseApprovedRaw ? '<button type="button" role="menuitem" data-x="print">승인 원본 PDF<small>기존 인쇄 창으로 원본 PDF 출력</small></button>' : '')+
+      (pdfPol.canUseApprovedRaw ? '<button type="button" role="menuitem" data-x="print">승인하고 원본 PDF 받기<small>관리자 · 승인 한 번으로 바로 인쇄 창 열기</small></button>' : '')+
+      ((!pdfPol.canUseApprovedRaw && rawNet() && rawNet().user && rawNet().user()) ? '<button type="button" role="menuitem" data-x="rawreq">원본 PDF 승인 요청<small>관리자 승인 후 한 번 받기 (30분 안)</small></button>' : '')+
       '<button type="button" role="menuitem" data-x="pptx">PPTX로 내보내기 (.pptx)<small>양식 · 표 · 차트 원본 레이아웃 그대로 편집 가능</small></button>';
     body.appendChild(exMenu); btn.setAttribute('aria-expanded','true');
     var r=btn.getBoundingClientRect(); exMenu.style.top=(r.bottom+6)+'px'; exMenu.style.left=Math.max(8,Math.min(innerWidth-exMenu.offsetWidth-8,r.right-exMenu.offsetWidth))+'px';
     exMenu.addEventListener('click',function(e){
       var b=e.target.closest('[data-x]'); if(!b) return; var x=b.getAttribute('data-x'); closeEx();
       if(x==='pptx') return openPptxPrepModal();
+      if(x==='rawreq') return requestRawPdf();
       if(x==='print'){
         if(!getPdfExportPolicy().canUseApprovedRaw){ openPdfExportModal(); return; }
-        return doPrint('present');
+        return approveAndPrintRaw();
       }
       openPdfExportModal();
     });
@@ -13542,7 +13544,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       isAdmin:isAdm,
       isTrustedAdmin:isTrusted,
       defaultMode:'PROTECTED',
-      canUseApprovedRaw:isTrusted,
+      canUseApprovedRaw:(isAdm||isTrusted),
       includeEncryptedPayload:true,
       canTogglePayload:isTrusted
     };
@@ -13709,19 +13711,55 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     }, 3000);
   }
 
+  /* v190: 관리자는 기기 인증(OTP) 없이도 로그인만 되어 있으면 원본 PDF를 바로 받는다. '승인하고 받기' 확인 한 번 거침 */
+  function approveAndPrintRaw(){
+    var p=getPdfExportPolicy();
+    if(!p.canUseApprovedRaw){
+      window.__wsmDlg.alert('원본 PDF는 관리자 계정에서만 받을 수 있어요. 보안 PDF로 저장해 주세요.');
+      return Promise.resolve(null);
+    }
+    return window.__wsmDlg.confirm('워터마크 없는 원본 PDF를 승인하고 받을까요?\n관리자 계정이라 따로 요청 없이 바로 인쇄 창이 열려요.').then(function(ok){
+      if(!ok) return null;
+      doPrint('present');
+      return { mode:'APPROVED_RAW' };
+    });
+  }
+
+  /* v190: 일반 회원은 관리자 승인을 받아야 원본 PDF를 받는다. 요청 → 관리자 승인 → 승인 후 30분 안에 한 번만 받기 */
+  function rawNet(){ return window.WSM && window.WSM.petNet; }
+  function requestRawPdf(){
+    var net=rawNet();
+    if(!net || !net.user || !net.user()){ window.__wsmDlg.alert('원본 PDF 승인을 요청하려면 먼저 로그인해 주세요.'); return Promise.resolve(null); }
+    var fail=function(){ window.__wsmDlg.alert('승인 상태를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return null; };
+    return net.rpc('pdf_raw_mine',{}).then(function(r){
+      r=r||{};
+      if(r.status==='pending') return window.__wsmDlg.alert('승인 요청을 보냈어요. 관리자가 승인하면 이 메뉴에서 받을 수 있어요.');
+      if(r.status==='approved'){
+        return window.__wsmDlg.confirm('승인됐어요. 지금 원본 PDF를 받을까요?\n승인은 한 번만, 승인 후 30분 안에만 쓸 수 있어요.').then(function(ok){
+          if(!ok) return null;
+          return net.rpc('pdf_raw_consume',{p_id:r.id}).then(function(c){
+            if(c && c.ok){ doPrint('present'); return { mode:'APPROVED_RAW' }; }
+            return window.__wsmDlg.alert('승인이 만료됐어요. 다시 요청해 주세요.');
+          });
+        });
+      }
+      var note=r.status==='denied'?'지난 요청은 거절됐어요. ':(r.status==='expired'?'지난 승인은 만료됐어요. ':'');
+      return window.__wsmDlg.confirm(note+'원본(워터마크 없음) PDF는 관리자 승인이 필요해요. 승인을 요청할까요?').then(function(ok){
+        if(!ok) return null;
+        var t=''; try{ t=String((CFG&&CFG.title)||document.title||'').slice(0,80); }catch(_){}
+        return net.rpc('pdf_raw_request',{p_title:t}).then(function(){
+          return window.__wsmDlg.alert('승인 요청을 보냈어요. 관리자가 승인하면 이 메뉴에서 30분 안에 받을 수 있어요.');
+        });
+      });
+    }).catch(fail);
+  }
+
   function exportSecurePdf(opts){
     opts=opts||{};
     var policy=getPdfExportPolicy();
     var exportMode=opts.exportMode || policy.defaultMode || 'PROTECTED';
     if(exportMode==='APPROVED_RAW'){
-      if(!policy.canUseApprovedRaw){
-        window.__wsmDlg.alert(policy.isAdmin
-          ? '관리자 탭에서 기기 인증(OTP)을 완료해야 승인 원본 인쇄를 사용할 수 있어요.'
-          : '원본 인쇄는 관리자 인증 기기에서만 사용할 수 있어요. 보안 PDF로 저장해 주세요.');
-        return Promise.resolve(null);
-      }
-      doPrint('present');
-      return Promise.resolve({ mode:'APPROVED_RAW' });
+      return approveAndPrintRaw();
     }
     var dpi=(opts.dpi===200)?200:150;
     var includePayload=policy.canTogglePayload
@@ -13935,7 +13973,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
               '<div class="pxm-lbl"><span>내보내기 방식</span></div>' +
               '<div class="pxm-seg">' +
                 '<button type="button" data-pdf-mode="PROTECTED" aria-pressed="'+(isProt?'true':'false')+'" style="word-break:keep-all;white-space:nowrap">PDF (기본)</button>' +
-                '<button type="button" data-pdf-mode="APPROVED_RAW" aria-pressed="'+(!isProt?'true':'false')+'"'+(policy.canUseApprovedRaw?'':' disabled title="관리자 승인 전용"')+' style="word-break:keep-all;white-space:nowrap'+(policy.canUseApprovedRaw?'':';opacity:0.48;cursor:not-allowed')+'">승인 원본 PDF</button>' +
+                '<button type="button" data-pdf-mode="APPROVED_RAW" aria-pressed="'+(!isProt?'true':'false')+'"'+(policy.canUseApprovedRaw?'':' disabled title="관리자 승인 전용"')+' style="word-break:keep-all;white-space:nowrap'+(policy.canUseApprovedRaw?'':';opacity:0.48;cursor:not-allowed')+'">승인하고 받기</button>' +
               '</div>' +
             '</div>' +
             (isProt ? (
@@ -13948,14 +13986,14 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
               '</div>'
             ) : (
               '<div class="pxm-sec" style="font-size:13px;color:#475569;line-height:1.55">' +
-                '브라우저 인쇄 대화상자를 열어 원본 PDF로 저장하거나 출력합니다.' +
+                '관리자 승인 후 브라우저 인쇄 대화상자가 열려요. 워터마크 없는 원본 PDF로 저장하거나 출력할 수 있어요.' +
               '</div>'
             )) +
             '<div data-pdf-prog style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#f1f5f9;font-size:12.5px;color:#0f172a"></div>' +
           '</div>' +
           '<div class="aud-foot">' +
             '<button type="button" data-pdf-close'+(state.busy?' disabled':'')+'>취소</button>' +
-            '<button type="button" class="ok" data-pdf-go'+(state.busy?' disabled':'')+'>'+(isProt?'PDF 저장':'인쇄 창 열기')+'</button>' +
+            '<button type="button" class="ok" data-pdf-go'+(state.busy?' disabled':'')+'>'+(isProt?'PDF 저장':'승인하고 받기')+'</button>' +
           '</div>' +
         '</div>';
     }
@@ -13978,7 +14016,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       if(e.target.closest('[data-pdf-go]') && !state.busy){
         if(state.mode==='APPROVED_RAW'){
           if(back.parentNode) back.parentNode.removeChild(back);
-          doPrint('present');
+          approveAndPrintRaw();
           return;
         }
         state.busy=true;
@@ -16090,8 +16128,17 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       if(C.modal&&(was!==C.admin||C.tab==='admin')) render();
     });
   }
+  function rawReqLoad(){
+    adm('pdf_raw_list').then(function(j){ C.adm.rawReq=j.items||(j.error?[]:[]); if(C.modal&&C.tab==='admin') render(); });
+  }
+  function rawReqDecide(id,ok){
+    adm('pdf_raw_decide',{id:id,approve:!!ok}).then(function(j){
+      if(j.ok){ admMsg(ok?'승인했어요. 회원은 지금부터 30분 안에 한 번 받을 수 있어요.':'거절했어요.','ok'); rawReqLoad(); }
+      else admMsg(admErr(j),'err');
+    });
+  }
   function admLoad(){
-    admLoad2(); rwLoad();
+    admLoad2(); rwLoad(); rawReqLoad();
     adm('template_list').then(function(j){ if(j.items){ C.adm.tpl=j.items; if(C.modal&&C.tab==='admin') render(); } else if(j.error) admMsg(admErr(j),'err'); });
     adm('stats').then(function(j){ if(typeof j.decks==='number'){ C.adm.stats=j; if(C.modal&&C.tab==='admin') render(); } });
     C.sb.from('app_config').select('value').eq('key','notice').single().then(function(r){
@@ -16197,7 +16244,11 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
           return '<div class="wc-row"><input class="wc-in" name="adm-pdfwm" placeholder="워터마크 문구 (비우면 자동 생성)" value="'+esc(pp.customLabel||'')+'" aria-label="PDF 워터마크 문구">'+
             '<button type="button" class="pri" data-wc="adm-pdfsave">적용</button></div>'+
             '<div class="wc-row" style="margin-top:6px"><label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer"><input type="checkbox" name="adm-pdfpay" '+(pp.includePayload!==false?'checked':'')+'> Webby 재편집용 암호화 원본 포함</label></div>'+
-            '<div class="wc-row" style="margin-top:6px"><button type="button" data-wc="adm-pdfraw">승인 원본 PDF 인쇄</button><button type="button" data-wc="adm-pdfopen">PDF 내보내기 열기</button></div>';
+            '<div class="wc-row" style="margin-top:10px"><b style="font-size:12.5px">회원 원본 PDF 승인 요청'+(A.rawReq&&A.rawReq.length?' · 대기 '+A.rawReq.length+'건':'')+'</b></div>'+
+            (A.rawReq===null||A.rawReq===undefined?'<p class="wc-load">불러오는 중…</p>':(!A.rawReq.length?'<p class="wc-empty">대기 중인 요청이 없어요.</p>':
+              '<ul class="wc-list">'+A.rawReq.map(function(x){ return '<li><div><b>'+esc(x.user_name||'이름 없음')+'</b><span>'+esc(x.deck_title||'')+' · '+when(x.created_at)+'</span></div>'+
+                '<button type="button" class="pri" data-rawok="'+esc(x.id)+'">승인</button><button type="button" class="del" data-rawno="'+esc(x.id)+'">거절</button></li>'; }).join('')+'</ul>'))+
+            '<div class="wc-row" style="margin-top:6px"><button type="button" data-wc="adm-pdfraw">승인하고 원본 PDF 받기</button><button type="button" data-wc="adm-pdfopen">PDF 내보내기 열기</button></div>';
         })()+
       '</section>'+
       '<section class="wc-sec"><h4>앱 설치 링크</h4>'+
@@ -17476,7 +17527,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
       return;
     }
     if(a==='adm-pdfraw'){
-      if(!C.admin||!C.trusted) return;
+      if(!C.admin) return;
       close();
       if(W.exportSecurePdf) W.exportSecurePdf({ exportMode:'APPROVED_RAW' });
       return;
@@ -17519,6 +17570,8 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
     if((id=t.getAttribute('data-wx'))) return delDeck(id);
     if((id=t.getAttribute('data-tc'))) return copyTeam(id);
     if((id=t.getAttribute('data-tu'))) return admPublish(id);
+    if((id=t.getAttribute('data-rawok'))) return rawReqDecide(id,true);
+    if((id=t.getAttribute('data-rawno'))) return rawReqDecide(id,false);
     if((id=t.getAttribute('data-tx'))) return admDelete(id);
     if((id=t.getAttribute('data-so'))) return sqOpen(id);
     if((id=t.getAttribute('data-sc'))) return sqCopyMine(id);
