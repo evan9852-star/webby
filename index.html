@@ -24134,6 +24134,8 @@ html.pm .pet-strike{display:none!important}
     }
     mgOn(window,'keydown',function(e){
       if(!MG.running) return;
+      /* v192: 키를 꾹 눌러 생기는 자동 반복은 무시 (한 번 누를 때 한 칸만) */
+      if(e.repeat&&/^( |Arrow(Up|Right|Left)|[jJfF]|Shift)$/.test(e.key)){ e.preventDefault(); return; }
       if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='j'||e.key==='J'){ act(false); e.preventDefault(); }
       else if(e.key==='Shift'||e.key==='ArrowLeft'||e.key==='f'||e.key==='F'){ act(true); e.preventDefault(); }
     });
