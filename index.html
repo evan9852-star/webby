@@ -7321,7 +7321,6 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var pdfPol=getPdfExportPolicy();
     exMenu.innerHTML=
       '<button type="button" role="menuitem" data-x="pdf">PDF로 저장 (.pdf)<small>슬라이드 PDF 파일로 바로 저장</small></button>'+
-      (pdfPol.canUseApprovedRaw ? '<button type="button" role="menuitem" data-x="print">승인하고 원본 PDF 받기<small>관리자 · 승인 한 번으로 바로 인쇄 창 열기</small></button>' : '')+
       ((!pdfPol.canUseApprovedRaw && rawNet() && rawNet().user && rawNet().user()) ? '<button type="button" role="menuitem" data-x="rawreq">원본 PDF 승인 요청<small>관리자 승인 후 한 번 받기 (30분 안)</small></button>' : '')+
       '<button type="button" role="menuitem" data-x="pptx">PPTX로 내보내기 (.pptx)<small>양식 · 표 · 차트 원본 레이아웃 그대로 편집 가능</small></button>';
     body.appendChild(exMenu); btn.setAttribute('aria-expanded','true');
@@ -14475,7 +14474,6 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     };
 
     function render(){
-      var isProt=(state.mode==='PROTECTED');
       back.innerHTML=
         '<div class="pxm" role="dialog" aria-label="PDF 내보내기" style="max-width:440px">' +
           '<div class="aud-hero" style="padding:18px 24px 16px">' +
@@ -14487,30 +14485,20 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           '</div>' +
           '<div class="pxm-bd">' +
             '<div class="pxm-sec">' +
-              '<div class="pxm-lbl"><span>내보내기 방식</span></div>' +
+              '<div class="pxm-lbl"><span>해상도</span></div>' +
               '<div class="pxm-seg">' +
-                '<button type="button" data-pdf-mode="PROTECTED" aria-pressed="'+(isProt?'true':'false')+'" style="word-break:keep-all;white-space:nowrap">PDF (기본)</button>' +
-                '<button type="button" data-pdf-mode="APPROVED_RAW" aria-pressed="'+(!isProt?'true':'false')+'"'+(policy.canUseApprovedRaw?'':' disabled title="관리자 승인 전용"')+' style="word-break:keep-all;white-space:nowrap'+(policy.canUseApprovedRaw?'':';opacity:0.48;cursor:not-allowed')+'">승인하고 받기</button>' +
+                '<button type="button" data-pdf-dpi="150" aria-pressed="'+(state.dpi===150?'true':'false')+'" style="word-break:keep-all;white-space:nowrap">150 DPI (권장)</button>' +
+                '<button type="button" data-pdf-dpi="200" aria-pressed="'+(state.dpi===200?'true':'false')+'" style="word-break:keep-all;white-space:nowrap">200 DPI (고화질)</button>' +
               '</div>' +
             '</div>' +
-            (isProt ? (
-              '<div class="pxm-sec">' +
-                '<div class="pxm-lbl"><span>해상도</span></div>' +
-                '<div class="pxm-seg">' +
-                  '<button type="button" data-pdf-dpi="150" aria-pressed="'+(state.dpi===150?'true':'false')+'" style="word-break:keep-all;white-space:nowrap">150 DPI (권장)</button>' +
-                  '<button type="button" data-pdf-dpi="200" aria-pressed="'+(state.dpi===200?'true':'false')+'" style="word-break:keep-all;white-space:nowrap">200 DPI (고화질)</button>' +
-                '</div>' +
-              '</div>'
-            ) : (
-              '<div class="pxm-sec" style="font-size:13px;color:#475569;line-height:1.55">' +
-                '관리자 승인 후 브라우저 인쇄 대화상자가 열려요. 워터마크 없는 원본 PDF로 저장하거나 출력할 수 있어요.' +
-              '</div>'
-            )) +
             '<div data-pdf-prog style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#f1f5f9;font-size:12.5px;color:#0f172a"></div>' +
           '</div>' +
           '<div class="aud-foot">' +
             '<button type="button" data-pdf-close'+(state.busy?' disabled':'')+'>취소</button>' +
-            '<button type="button" class="ok" data-pdf-go'+(state.busy?' disabled':'')+'>'+(isProt?'PDF 저장':'승인하고 받기')+'</button>' +
+            '<div style="display:flex;align-items:center;gap:8px">' +
+              (policy.canUseApprovedRaw ? '<button type="button" data-pdf-raw'+(state.busy?' disabled':'')+' style="border-color:var(--navy);color:var(--navy);background:#fff;white-space:nowrap;word-break:keep-all">원본 출력</button>' : '') +
+              '<button type="button" class="ok" data-pdf-go'+(state.busy?' disabled':'')+' style="white-space:nowrap;word-break:keep-all">PDF 저장</button>' +
+            '</div>' +
           '</div>' +
         '</div>';
     }
@@ -14522,20 +14510,15 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     back.addEventListener('click',function(e){
       if(e.target===back){ close(); return; }
       if(e.target.closest('[data-pdf-close]')){ close(); return; }
-      var mb=e.target.closest('[data-pdf-mode]');
-      if(mb && !state.busy && !mb.disabled){
-        var nextM=mb.getAttribute('data-pdf-mode');
-        if(nextM==='APPROVED_RAW' && !policy.canUseApprovedRaw) return;
-        state.mode=nextM; pdfExportPrefs.mode=state.mode; render(); return;
+      if(e.target.closest('[data-pdf-raw]') && !state.busy){
+        if(!policy.canUseApprovedRaw) return;
+        if(back.parentNode) back.parentNode.removeChild(back);
+        approveAndPrintRaw();
+        return;
       }
       var db=e.target.closest('[data-pdf-dpi]');
       if(db && !state.busy){ state.dpi=parseInt(db.getAttribute('data-pdf-dpi'),10)||150; savePdfAdmPrefs({dpi:state.dpi}); render(); return; }
       if(e.target.closest('[data-pdf-go]') && !state.busy){
-        if(state.mode==='APPROVED_RAW'){
-          if(back.parentNode) back.parentNode.removeChild(back);
-          approveAndPrintRaw();
-          return;
-        }
         state.busy=true;
         var goBtn=back.querySelector('[data-pdf-go]');
         var progEl=back.querySelector('[data-pdf-prog]');
