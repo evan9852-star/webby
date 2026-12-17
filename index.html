@@ -69,22 +69,22 @@
 
 <style id="userfont">
 /* ── Webby Custom Dialog (replaces browser confirm/alert/prompt) ── */
-.wsm-dlg-bg{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,26,51,.44);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:wsmDlgFade .14s ease-out}
-.wsm-dlg-card{width:100%;max-width:390px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 22px 54px rgba(10,26,51,.24);overflow:hidden;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;animation:wsmDlgPop .16s cubic-bezier(.2,.8,.2,1)}
-.wsm-dlg-bar{height:3px;background:linear-gradient(90deg,#0A3A78 0%,#0A3A78 72%,#F58220 72%,#F58220 100%)}
-.wsm-dlg-body{padding:20px 22px 16px}
-.wsm-dlg-msg{margin:0;font-size:14px;line-height:1.6;color:#1E293B;font-weight:500;white-space:pre-line;word-break:keep-all}
-.wsm-dlg-in{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:9px 12px;border:1.5px solid #CBD5E1;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;color:#0F172A;background:#F8FAFC;outline:none;transition:border-color .14s,background .14s}
+.wsm-dlg-bg{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.38);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:wsmDlgFade .14s ease-out}
+.wsm-dlg-card{width:100%;max-width:380px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 18px 44px rgba(15,23,42,.18);overflow:hidden;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;animation:wsmDlgPop .16s cubic-bezier(.2,.8,.2,1)}
+.wsm-dlg-bar{display:none}
+.wsm-dlg-body{padding:22px 22px 18px}
+.wsm-dlg-msg{margin:0;font-size:14.5px;line-height:1.58;color:#0F172A;font-weight:600;white-space:pre-line;word-break:keep-all}
+.wsm-dlg-in{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-size:13.5px;font-weight:600;color:#0F172A;background:#F8FAFC;outline:none;transition:border-color .14s,background .14s}
 .wsm-dlg-in:focus{border-color:#0A3A78;background:#fff}
-.wsm-dlg-ft{display:flex;justify-content:flex-end;gap:8px;padding:0 22px 18px}
-.wsm-dlg-btn{font:inherit;font-size:13px;font-weight:700;padding:8px 16px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .14s,border-color .14s,transform .08s}
+.wsm-dlg-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 22px 16px;border-top:1px solid #F1F5F9}
+.wsm-dlg-btn{font:inherit;font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .14s,border-color .14s,transform .08s}
 .wsm-dlg-btn:active{transform:scale(.98)}
-.wsm-dlg-cancel{background:#F1F5F9;color:#475569;border-color:#E2E8F0}
-.wsm-dlg-cancel:hover{background:#E2E8F0;color:#1E293B}
+.wsm-dlg-cancel{background:#fff;color:#475569;border-color:#CBD5E1}
+.wsm-dlg-cancel:hover{background:#F8FAFC;color:#0F172A}
 .wsm-dlg-ok{background:#0A3A78;color:#fff}
 .wsm-dlg-ok:hover{background:#072B59}
-.wsm-dlg-ok.danger{background:#D9480F;color:#fff}
-.wsm-dlg-ok.danger:hover{background:#B83B0B}
+.wsm-dlg-ok.danger{background:#B91C1C;color:#fff}
+.wsm-dlg-ok.danger:hover{background:#991B1B}
 @keyframes wsmDlgFade{from{opacity:0}to{opacity:1}}
 @keyframes wsmDlgPop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 </style>
@@ -264,6 +264,30 @@ h1 .hl.hl-wrap,h2 .hl.hl-wrap,h3 .hl.hl-wrap,h1 .o.hl-wrap,h2 .o.hl-wrap,.sign p
 .ftbl.pbar td.pc{background-image:linear-gradient(90deg,var(--t-bar,color-mix(in srgb,var(--orange) 28%,#fff)) var(--p),transparent var(--p));
   background-repeat:no-repeat;background-size:calc(100% - 20px) 62%;background-position:10px center}
 .ftbl tr.hero td:last-child{border-radius:0 var(--r-panel) var(--r-panel) 0}
+.ftbl.cmp-tbl{border-collapse:separate;border-spacing:10px 0;margin-left:-10px;width:calc(100% + 20px)}
+.ftbl.cmp-tbl th.cmp-meta-th{vertical-align:bottom;padding:12px 14px;color:var(--n600,#475569);font-weight:700;border-bottom:1.5px solid var(--n300)}
+.ftbl.cmp-tbl td.cmp-meta-td{padding:14px;border-bottom:1px solid var(--n200);background:transparent!important}
+.ftbl.cmp-tbl tr.hero td.cmp-meta-td{border-radius:0;background-image:linear-gradient(90deg,var(--orange) 4px,transparent 4px)!important;color:var(--n900)}
+.ftbl.cmp-tbl tbody tr:last-child td.cmp-meta-td{border-bottom:none}
+.ftbl.cmp-tbl th.cmp-diff-th{vertical-align:bottom;padding:12px 14px;color:var(--n700,#334155);font-weight:800;border-bottom:1.5px solid var(--n300)}
+.ftbl.cmp-tbl td.cmp-diff-td{padding:14px;border-bottom:1px solid var(--n200);background:transparent!important;color:var(--n800,#1E293B)}
+.ftbl.cmp-tbl tbody tr:last-child td.cmp-diff-td{border-bottom:none}
+.ftbl.cmp-tbl th.cmp-col{vertical-align:middle;padding:13px 16px;border-top:3.5px solid #0A3A78;border-left:1.5px solid #B8CDE4;border-right:1.5px solid #B8CDE4;border-bottom:1.5px solid #D4E1F0;border-radius:10px 10px 0 0;background:#EFF5FC;font-size:calc(var(--t-body)*1.04);font-weight:800;color:#0F172A;letter-spacing:-.02em;line-height:1.28;word-break:keep-all}
+.ftbl.cmp-tbl td.cmp-col{padding:14px 16px;border-left:1.5px solid #B8CDE4;border-right:1.5px solid #B8CDE4;border-bottom:1px solid #E5EDF6;background:#FAFBFD;border-radius:0!important}
+.ftbl.cmp-tbl tr.hero td.cmp-col{background:#EBF3FC!important}
+.ftbl.cmp-tbl tbody tr:last-child td.cmp-col{border-bottom:1.5px solid #B8CDE4;border-radius:0 0 10px 10px!important}
+.ftbl.cmp-tbl th.cmp-col.cmp-c1{border-top-color:#F58220;border-left-color:#F3CFA6;border-right-color:#F3CFA6;border-bottom-color:#F6DEC2;background:#FFF5EA}
+.ftbl.cmp-tbl td.cmp-col.cmp-c1{border-left-color:#F3CFA6;border-right-color:#F3CFA6;border-bottom-color:#F9EAD8;background:#FFFCF8}
+.ftbl.cmp-tbl tr.hero td.cmp-col.cmp-c1{background:#FFF1E0!important}
+.ftbl.cmp-tbl tbody tr:last-child td.cmp-col.cmp-c1{border-bottom-color:#F3CFA6}
+.ftbl.cmp-tbl th.cmp-col.cmp-c2{border-top-color:#0F766E;border-left-color:#A7DDD4;border-right-color:#A7DDD4;border-bottom-color:#C6EAE4;background:#EFFAF8}
+.ftbl.cmp-tbl td.cmp-col.cmp-c2{border-left-color:#A7DDD4;border-right-color:#A7DDD4;border-bottom-color:#DEF3EF;background:#F7FCFB}
+.ftbl.cmp-tbl tr.hero td.cmp-col.cmp-c2{background:#E4F6F3!important}
+.ftbl.cmp-tbl tbody tr:last-child td.cmp-col.cmp-c2{border-bottom-color:#A7DDD4}
+.ftbl.cmp-tbl th.cmp-col.cmp-c3{border-top-color:#4F46E5;border-left-color:#C7C5F4;border-right-color:#C7C5F4;border-bottom-color:#DCDCF9;background:#F3F2FE}
+.ftbl.cmp-tbl td.cmp-col.cmp-c3{border-left-color:#C7C5F4;border-right-color:#C7C5F4;border-bottom-color:#EAEAFD;background:#FAF9FF}
+.ftbl.cmp-tbl tr.hero td.cmp-col.cmp-c3{background:#ECEBFF!important}
+.ftbl.cmp-tbl tbody tr:last-child td.cmp-col.cmp-c3{border-bottom-color:#C7C5F4}
 
 /* ── 번호 단어 밴드 ── */
 .words .wn{display:block;font-size:var(--t-label);font-weight:700;color:var(--d-accent);margin-bottom:12px;font-variant-numeric:tabular-nums}
@@ -821,6 +845,18 @@ html.pm .docbar,html.pm .thumbs,html.pm .insp{display:none!important}
 @media (max-width:1100px){ html.edit body{margin-left:0} html.edit:not(.sp-open) body{margin-right:0} .thumbs,.th-grip,html.edit .th-grip,.ip-grip,html.edit:not(.sp-open) .ip-grip,html.edit:not(.sp-open) .insp{display:none} html.edit .ins,html.edit .gal-pop{left:50%} }
 html.pm .th-grip,html.pm .ip-grip{display:none!important} @media print{.th-grip,.ip-grip{display:none!important}}
 @media print{.docbar,.thumbs,.insp{display:none!important}}
+/* 편집 해제 시 슬라이드 선택/좌측 접근으로 열리는 왼쪽 날개 (적당한 폭 152px 플로팅, 별도 여는 버튼 없음) */
+html:not(.edit):not(.pm):not(.ranch-only).vw-open .thumbs{display:flex!important;left:0;top:68px;bottom:24px;width:var(--vww,152px);z-index:85;border-radius:0 12px 12px 0;background:rgba(248,250,252,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--n200);border-left:none;box-shadow:4px 8px 24px rgba(12,26,46,.14);padding:10px 10px 16px 8px;animation:vwSlideIn .18s cubic-bezier(.22,1,.36,1)}
+@keyframes vwSlideIn{from{transform:translateX(-100%);opacity:.3}to{transform:translateX(0);opacity:1}}
+html:not(.edit) .thumbs .th{padding-left:18px}
+html:not(.edit) .thumbs .th-n{font-size:10.5px}
+html:not(.edit) .thumbs .th-pv{width:calc(var(--vww,152px) - 36px)}
+html:not(.edit) .thumbs .th-pv>div{transform:scale(var(--vtsc,.0906))}
+html:not(.edit) .thumbs .th-act,html:not(.edit) .thumbs .th-gap,html:not(.edit) .thumbs .th-add,html:not(.edit) .thumbs .th-selbar,html:not(.edit) .thumbs .th-chk{display:none!important}
+html:not(.edit) .thumbs .th-list{gap:8px}
+html:not(.edit) .thumbs .th-h{margin:0 0 8px 2px;font-size:11px;color:#64748B}
+html.pm .thumbs,html.ranch-only .thumbs{display:none!important}
+@media print{.thumbs{display:none!important}}
 /* 보관함 · 넘침 정리 */
 .gal .libi{display:flex;gap:2px} .gal .libi button[data-lib]{flex:1}
 .gal .libx{flex:none!important;width:28px;justify-content:center;padding:0!important;color:var(--n400)!important}
@@ -2068,18 +2104,18 @@ html.ranch-only .rc-stage{height:clamp(480px,62dvh,640px)}
 .db-fund-badge{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:1px}
 .db-fund-badge.base{background:#DBEAFE;color:#1E40AF}
 .db-fund-badge.add{background:#F1F5F9;color:#475569}
-mark.wsm-hl{background:linear-gradient(transparent 38%,rgba(254,226,138,.88) 38%,rgba(254,226,138,.88) 92%,transparent 92%);color:inherit;padding:0 3px;border-radius:2px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-mark.wsm-hl[data-hl="orange"]{background:linear-gradient(transparent 38%,rgba(254,215,170,.9) 38%,rgba(254,215,170,.9) 92%,transparent 92%)}
-mark.wsm-hl[data-hl="blue"]{background:linear-gradient(transparent 38%,rgba(191,219,254,.9) 38%,rgba(191,219,254,.9) 92%,transparent 92%)}
-mark.wsm-hl[data-hl="mint"]{background:linear-gradient(transparent 38%,rgba(167,243,208,.85) 38%,rgba(167,243,208,.85) 92%,transparent 92%)}
-mark.wsm-hl[data-hl="rose"]{background:linear-gradient(transparent 38%,rgba(254,205,211,.88) 38%,rgba(254,205,211,.88) 92%,transparent 92%)}
+mark.wsm-hl{background:rgba(254,226,138,.68);color:inherit;padding:0 3px;border-radius:3px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.wsm-hl[data-hl="orange"]{background:rgba(254,215,170,.72)}
+mark.wsm-hl[data-hl="blue"]{background:rgba(191,219,254,.72)}
+mark.wsm-hl[data-hl="mint"]{background:rgba(167,243,208,.66)}
+mark.wsm-hl[data-hl="rose"]{background:rgba(254,205,211,.72)}
 .slide.dark mark.wsm-hl{background:rgba(56,189,248,.26);box-shadow:inset 0 -2px 0 rgba(125,211,252,.72);color:inherit;padding:0 4px;border-radius:3px}
 .slide.dark mark.wsm-hl[data-hl="gold"]{background:rgba(250,204,21,.24);box-shadow:inset 0 -2px 0 rgba(253,224,71,.72)}
 .slide.dark mark.wsm-hl[data-hl="orange"]{background:rgba(245,130,32,.30);box-shadow:inset 0 -2px 0 rgba(253,186,116,.78)}
 .slide.dark mark.wsm-hl[data-hl="blue"]{background:rgba(96,165,250,.30);box-shadow:inset 0 -2px 0 rgba(147,197,253,.78)}
 .slide.dark mark.wsm-hl[data-hl="mint"]{background:rgba(52,211,153,.26);box-shadow:inset 0 -2px 0 rgba(110,231,183,.72)}
 .slide.dark mark.wsm-hl[data-hl="rose"]{background:rgba(251,113,133,.28);box-shadow:inset 0 -2px 0 rgba(253,164,175,.75)}
-.slide h1 mark.wsm-hl,.slide h2 mark.wsm-hl{background:linear-gradient(transparent 46%,rgba(254,226,138,.9) 46%,rgba(254,226,138,.9) 90%,transparent 90%);padding:0 .1em;border-radius:3px;font-weight:inherit}
+.slide h1 mark.wsm-hl,.slide h2 mark.wsm-hl{background:rgba(254,226,138,.68);padding:0 .1em;border-radius:3px;font-weight:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .slide u,.slide [style*="underline"]{text-decoration-line:underline;text-decoration-thickness:max(2px,.085em);text-underline-offset:.18em;text-decoration-color:rgba(245,130,32,.72);text-decoration-skip-ink:auto}
 .slide h1 u,.slide h2 u{text-decoration-thickness:max(3px,.09em);text-underline-offset:.16em;text-decoration-color:rgba(245,130,32,.80)}
 .slide.dark u,.slide.dark [style*="underline"]{text-decoration-color:rgba(253,186,116,.84)}
@@ -3380,7 +3416,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     document.getElementById('bEdit').setAttribute('aria-pressed',edit);
     if(edit&&!quiet){ slides.forEach(function(s){ s.classList.add('in'); }); }
     setEditable(edit);
-    if(edit){ slides.forEach(function(s){ s.classList.add('in'); }); if(!ins) buildIns(); buildThumbs(); inspMode0=''; schedInsp(); } else { selectBlk(null); closePops(); hideFmt(); closeFontPop(); clearCells(); }
+    if(edit){ if(typeof setViewWing==='function') setViewWing(false); slides.forEach(function(s){ s.classList.add('in'); }); if(!ins) buildIns(); buildThumbs(); inspMode0=''; schedInsp(); } else { selectBlk(null); closePops(); hideFmt(); closeFontPop(); clearCells(); }
     setTimeout(fitDoc,30);
   }
 
@@ -4419,7 +4455,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   }
   function tableOp(tb,act){
     if(isLocked(tb)&&/^(r\+|r-|c\+|c-)$/.test(act)) return lockMsg();
-    if(/^(r\+|r-|c\+|c-|hero)$/.test(act)&&unmerge(tb)) toast('병합된 칸을 낱칸으로 나눈 뒤 적용했어요 · ⌘Z로 되돌릴 수 있어요',2400);
+    if(/^(r\+|r-|c\+|c-|hero)$/.test(act)&&unmerge(tb)) toast('병합된 칸을 낱칸으로 나눈 뒤 적용했어요',2400);
     var cell=(lastCell&&tb.contains(lastCell))?lastCell:tb.querySelector('tbody td'); if(!cell) return;
     var row=cell.parentNode, ci=[].indexOf.call(row.children,cell), body=tb.tBodies[0];
     if(act==='r+'){ var nr=(row.parentNode.tagName==='THEAD'?body.rows[0]:row).cloneNode(true); nr.classList.remove('hero');
@@ -5274,7 +5310,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   function buildPanel(){
     var h='<h3>설정 <button type="button" class="btn" data-act="close">닫기</button></h3>'+(window.WSM_FUND?window.WSM_FUND.panel():'')+
 
-      '<p class="note">입력 즉시 반영되며 ⌘/Ctrl+Z로 되돌릴 수 있습니다.</p>'+(window.WSM_PET?window.WSM_PET.panel():'')+
+      '<p class="note">입력 즉시 반영됩니다.</p>'+(window.WSM_PET?window.WSM_PET.panel():'')+
       '<h4>자동저장</h4><label class="chk"><input type="checkbox" data-auto'+(AS.on?' checked':'')+'> 자동저장 켜기</label>'+
       '<p class="note">켜 두면 고칠 때마다 이 브라우저 안에 임시저장되고, 로그인한 내 덱은 클라우드에도 자동 동기화돼요.</p>'+
       '<div class="btns">'+(AS.softRec?'<button type="button" class="btn" data-act="recov">임시저장본 복구</button>':'')+'<button type="button" class="btn" data-act="autoclr">임시저장본 비우기</button><button type="button" class="btn" data-act="open">Webby PDF 불러오기</button></div>'+
@@ -5756,14 +5792,49 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       thSel={}; thAnchor=-1;
       refresh(); commit();
       if(root.classList.contains('sp-open')) buildSlideList();
-      toast(targets.length===1 ? '장을 지웠어요 · ⌘/Ctrl+Z로 되돌릴 수 있어요' : targets.length+'장을 지웠어요 · ⌘/Ctrl+Z로 되돌릴 수 있어요', 2400);
+      toast(targets.length===1 ? '장을 지웠어요' : targets.length+'장을 지웠어요', 2400);
     };
-    if(targets.length===1){ doDel(); return true; }
-    window.__wsmDlg.confirm(targets.length+'장을 한꺼번에 지울까요? (⌘/Ctrl+Z로 되돌릴 수 있어요)').then(function(ok){ if(ok) doDel(); });
+    doDel();
     return true;
   }
+  var vwBound=false, vwOpen=false;
+  function setViewWing(on){
+    vwOpen=!!on && !edit && !root.classList.contains('pm') && !root.classList.contains('ranch-only');
+    root.classList.toggle('vw-open', vwOpen);
+    if(vwOpen){
+      root.style.setProperty('--vww', '152px');
+      root.style.setProperty('--vtsc', ((152 - 36) / SW).toFixed(4));
+      buildThumbs();
+      markThumbCur();
+    }
+  }
+  function buildViewWing(){
+    if(!TOOL||vwBound) return;
+    vwBound=true;
+    /* 편집 해제 상태에서 슬라이드 영역을 클릭(선택)하면 왼쪽 날개 토글 */
+    document.addEventListener('click',function(e){
+      if(edit || root.classList.contains('pm') || root.classList.contains('ranch-only')) return;
+      if(e.target.closest && e.target.closest('.thumbs')) return;
+      if(e.target.closest && e.target.closest('.topbar,.docbar,.toolbar,.sp,.imp-m,.calc-m,.aud-m,.deck-menu,.exmenu,.wsm-dlg-bg,.ot-bg,.wc-m,.pw-pop,.sn-dock,button,a,input,select,textarea')) return;
+      var selTxt=''; try{ selTxt=String(window.getSelection&&window.getSelection()||'').trim(); }catch(_){}
+      if(selTxt) return;
+      if(e.target.closest && e.target.closest('#deck,.slide')){
+        setViewWing(!vwOpen);
+      } else if(vwOpen){
+        setViewWing(false);
+      }
+    });
+    /* 화면 왼쪽 끝에 마우스를 대도 부드럽게 열림 */
+    document.addEventListener('mousemove',function(e){
+      if(edit || vwOpen || root.classList.contains('pm') || root.classList.contains('ranch-only')) return;
+      if(e.clientX<=12 && e.clientY>62){ setViewWing(true); }
+    });
+    document.addEventListener('keydown',function(e){
+      if(vwOpen && !edit && e.key==='Escape'){ setViewWing(false); }
+    });
+  }
   function buildThumbs(){
-    if(!TOOL||!edit) return;
+    if(!TOOL||(!edit && !vwOpen)) return;
     if(!thumbs){
       thumbs=document.createElement('aside'); thumbs.className='thumbs'; thumbs.setAttribute('data-gen',''); thumbs.setAttribute('aria-label','슬라이드 목록'); body.appendChild(thumbs);
       thumbs.addEventListener('click',onThumb);
@@ -5802,7 +5873,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         }
         if(e.key==='Escape'&&thSelIds().length){ e.preventDefault(); thClearSel(); }
       });
-      thumbs.addEventListener('dragstart',function(e){ var t=e.target.closest('.th'); if(!t) return; thDrag=+t.getAttribute('data-ti'); e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',String(thDrag)); }catch(_){} t.classList.add('dragging'); });
+      thumbs.addEventListener('dragstart',function(e){ if(!edit){ e.preventDefault(); return; } var t=e.target.closest('.th'); if(!t) return; thDrag=+t.getAttribute('data-ti'); e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',String(thDrag)); }catch(_){} t.classList.add('dragging'); });
       thumbs.addEventListener('dragover',function(e){ var t=e.target.closest('.th'); if(!t||thDrag<0) return; e.preventDefault(); [].forEach.call(thumbs.querySelectorAll('.th.drop'),function(x){ x.classList.remove('drop'); }); t.classList.add('drop'); });
       thumbs.addEventListener('drop',function(e){
         var t=e.target.closest('.th'); if(!t||thDrag<0) return; e.preventDefault();
@@ -5932,7 +6003,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     if(!root.classList.contains('th-off')){ setThw(0); fitDoc(); }
     if(!root.classList.contains('ip-off')){ setIpw(0); fitDoc(); }
   },true);
-  function schedThumbs(){ if(!TOOL||!edit) return; clearTimeout(thumbT); thumbT=setTimeout(buildThumbs,350); }
+  function schedThumbs(){ if(!TOOL||(!edit && !vwOpen)) return; clearTimeout(thumbT); thumbT=setTimeout(buildThumbs,350); }
   function markSlideCur(){ var c=curSlide(); slides.forEach(function(s){ s.classList.toggle('edcur',edit&&s===c); }); }
   function markThumbCur(){ markSlideCur(); if(!thumbs) return; var cid=(curSlide()||{}).id; [].forEach.call(thumbs.querySelectorAll('.th'),function(t){ var on=t.getAttribute('data-id')===cid; if(on&&!t.classList.contains('cur')){ t.classList.add('cur'); var r=t.getBoundingClientRect(), q=thumbs.getBoundingClientRect(); if(r.top<q.top||r.bottom>q.bottom) t.scrollIntoView({block:'nearest'}); } else if(!on) t.classList.remove('cur'); }); }
   function onThumb(e){
@@ -5960,7 +6031,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     }
     if(t){
       var ti=+t.getAttribute('data-ti'), tid=t.getAttribute('data-id');
-      if(e.shiftKey){
+      if(edit && e.shiftKey){
         e.preventDefault();
         var curId=(curSlide()||{}).id, curIdx=-1;
         for(var q=0;q<CFG.slides.length;q++){ if(CFG.slides[q].id===curId){ curIdx=q; break; } }
@@ -5971,7 +6042,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         thSyncSelUI();
         return;
       }
-      if(e.metaKey||e.ctrlKey){
+      if(edit && (e.metaKey||e.ctrlKey)){
         e.preventDefault();
         if(thSel[tid]) delete thSel[tid]; else thSel[tid]=true;
         thAnchor=ti;
@@ -6047,7 +6118,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var st=sec.querySelector('.stage')||sec, info=unitsOf(st); if(!info.units.length) return false;
     if(st.classList.contains('free')) unfreeze(st);
     var nb=el(layHTML(kind,info.units)); st.insertBefore(nb,info.used[0]); info.used.forEach(function(b){ if(b.parentNode) b.parentNode.removeChild(b); });
-    if(kind==='stats'&&info.units.length>3) toast('큰 숫자는 3개까지만 보여요 · 나머지는 ⌘Z로 되돌릴 수 있어요',2600);
+    if(kind==='stats'&&info.units.length>3) toast('큰 숫자는 3개까지만 보여요',2600);
     return true;
   }
   /* ── 글 넘침: 간격 맞춤 · 슬라이드 분할 ── */
@@ -6184,7 +6255,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   function tb(a,btn){ runTool(a,btn||null); }
   function onInsp(e){
     var b=e.target.closest('button'); if(!b) return; var a=b.getAttribute('data-i')||'', sec=curSlide();
-    if(b.hasAttribute('data-lay')){ hidePeek(); if(applyLayout(sec,b.getAttribute('data-lay'))){ renderBlocks(sec); setEditable(true); checkOver(); commit(); inspMode0=''; schedInsp(); toast('레이아웃을 변경했습니다. ⌘/Ctrl+Z로 되돌릴 수 있습니다.',2000); } return; }
+    if(b.hasAttribute('data-lay')){ hidePeek(); if(applyLayout(sec,b.getAttribute('data-lay'))){ renderBlocks(sec); setEditable(true); checkOver(); commit(); inspMode0=''; schedInsp(); toast('레이아웃을 변경했습니다.',2000); } return; }
     if(b.hasAttribute('data-ibg')){ applyBg(sec,b.getAttribute('data-ibg')); paintBgDot(); commit(); inspMode0=''; return paintInsp(); }
     if(b.hasAttribute('data-ic')){ return styleSel('color',b.getAttribute('data-ic')); }
     if(b.hasAttribute('data-cty')&&selBlk){ var sp=JSON.parse(selBlk.getAttribute('data-spec')); sp.type=b.getAttribute('data-cty'); if(sp.type==='progress'&&!sp.max) sp.max=100;
@@ -7320,7 +7391,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       tb0.appendChild(mb);
     }
     syncMobileUI();
-    buildDocbar(); buildInsp(); buildThGrip(); buildIpGrip(); toggleEdit(!isMobileUI(),true); buildThumbs(); paintInsp();
+    buildDocbar(); buildInsp(); buildThGrip(); buildViewWing(); buildIpGrip(); toggleEdit(!isMobileUI(),true); buildThumbs(); paintInsp();
     if(!ins) buildIns(); layoutTop(); markSlideCur(); paintStatus(); autoInit(); auditSched();
   }
 
@@ -7628,7 +7699,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         html:secs.join('\n'),
         slides:cfgList,
         afterId:curS?curS.id:'',
-        msg:'OT '+secs.length+'장을 지금 장 뒤에 추가했어요'+(hadCover?' · 표지는 간지로 바꿨어요':'')+'. ⌘/Ctrl+Z로 되돌릴 수 있어요.'
+        msg:'OT '+secs.length+'장을 지금 장 뒤에 추가했어요'+(hadCover?' · 표지는 간지로 바꿨어요':'')+'.'
       });
     }
   }
@@ -7858,7 +7929,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   window.__wsmFlow={mount:mountFlow, result:flowResult, close:function(F){ if(F&&F.edEl) flowEdClose(F); hidePeek(); }};
   async function loadPresetDeck(kind,skipAsk){
     if(kind==='ot') return openOtModal();
-    if(!skipAsk&&!(await window.__wsmDlg.confirm('현재 슬라이드를 빈 덱(3장)으로 바꿀까요? (⌘/Ctrl+Z로 되돌릴 수 있습니다)'))) return;
+    if(!skipAsk&&!(await window.__wsmDlg.confirm('현재 슬라이드를 빈 덱(3장)으로 바꿀까요?'))) return;
     commit();
     selectBlk(null); clearCells(); hideFmt();
     deck.innerHTML=BLANK_DECK_HTML;
@@ -7880,12 +7951,19 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     startModal=document.createElement('div'); startModal.className='cm-back'; startModal.setAttribute('data-gen','');
     startModal.innerHTML='<div class="st-m" role="dialog" aria-labelledby="stTitle" tabindex="-1">'+
       '<header><h3 id="stTitle">무엇부터 시작할까요?</h3><button type="button" class="ot-x" data-st="close" aria-label="닫기 (로그인 없이 계속)" title="닫기">×</button></header>'+
-      '<p class="ot-sub">'+(inn?'저장해 둔 덱을 열거나, 새 덱을 바로 만들 수 있어요.':'로그인하면 내 덱이 어느 기기에서나 이어져요. 로그인 없이도 쓸 수 있어요.')+'</p>'+
-      '<button type="button" class="st-main" data-st="import"><span class="st-t">자료로 덱 만들기</span><span class="st-d">보장분석 · 가입설계서 · 엑셀 · 마크다운을 넣으면 바로 만들어요</span>'+ST_ARR+'</button>'+
+      '<p class="ot-sub">'+(inn?'상담 유형에 맞춰 DB 상담 또는 이관 상담을 선택하거나, 저장해 둔 덱을 열 수 있어요.':'로그인하면 내 덱이 어느 기기에서나 이어져요. 로그인 없이도 쓸 수 있어요.')+'</p>'+
+      '<div class="st-sec" data-stsec="db">'+
+        '<div class="st-sec-hd"><b>DB 상담</b></div>'+
+        '<div class="st-db-slot"></div>'+
+        '<button type="button" class="st-cat-btn" data-st="import-db"><span class="st-t">DB 자료로 덱 만들기</span><span class="st-d">변액 가입안내서 PDF(PT 제안서) · 원천징수영수증 · 스터디 1~4차</span>'+ST_ARR+'</button>'+
+      '</div>'+
+      '<div class="st-sec" data-stsec="transfer">'+
+        '<div class="st-sec-hd"><b>이관 상담</b></div>'+
+        '<button type="button" class="st-main" data-st="import-transfer"><span class="st-t">보장분석 · 설계서 덱 만들기</span><span class="st-d">보장분석 리포트 · 가입설계서 PDF · 통합 덱 (뇌·심장·암·수술 자동 연동)</span>'+ST_ARR+'</button>'+
+      '</div>'+
       '<div class="st-list">'+
         '<button type="button" class="st-row" data-st="cloud"><span class="st-t">'+(inn?'내 덱 열기':'로그인하고 내 덱 열기')+'</span><span class="st-d">클라우드에 저장해 둔 덱</span>'+ST_ARR+'</button>'+
         (inn?'<button type="button" class="st-row" data-st="team"><span class="st-t">팀 공용 템플릿</span><span class="st-d">관리자가 올려 둔 덱을 복사해서 시작</span>'+ST_ARR+'</button>':'')+
-        '<button type="button" class="st-row" data-st="ot"><span class="st-t">OT 덱</span><span class="st-d">재테크 OT 기본 14장</span>'+ST_ARR+'</button>'+
         '<button type="button" class="st-row" data-st="blank"><span class="st-t">빈 덱</span><span class="st-d">표지 · 본문 · Q&amp;A 3장</span>'+ST_ARR+'</button>'+
       '</div>'+
       (inn?'':'<div class="st-foot"><button type="button" data-st="close">로그인 없이 계속</button></div>')+
@@ -7898,7 +7976,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     startModal.addEventListener('click',function(e){
       var b=e.target.closest('[data-st]'); if(!b) return;
       var k=b.getAttribute('data-st'); closeStart();
-      if(k==='import') openImport();
+      if(k==='import') openImport({fromStart:true});
+      else if(k==='import-db') openImport({fromStart:true, cat:'db'});
+      else if(k==='import-transfer') openImport({fromStart:true, cat:'transfer'});
+      else if(k==='import-general') openImport({fromStart:true, cat:'general'});
       else if(k==='cloud'){ if(WSM_H.openList) WSM_H.openList(); }
       else if(k==='ot') loadPresetDeck('ot');
       else if(k==='blank') loadPresetDeck('blank',true);
@@ -8533,6 +8614,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       var bNorm=gi.map(function(x){ return {nm:x.nm, need:numOf(x.need), have:numOf(x.have), st:x.st||(x.lack?'부족':'충분')}; });
       var ctxInfoB=cancerTxGapInfo(bNorm);
       if(ctxInfoB.autoOn) out.push(cancerTxCostSlide({step:'보완 방향', bItems:bNorm, info:ctxInfoB}));
+      var cvScInfoB=cvScopeGapInfo(bNorm);
+      if(cvScInfoB.autoOn){ out.push(cvScopeSlide({step:'보완 방향', bItems:bNorm, info:cvScInfoB})); out.push(cvCaseSlide({step:'보완 방향', bItems:bNorm, info:cvScInfoB})); }
+      var cvTxInfoB=cvTxGapInfo(bNorm);
+      if(cvTxInfoB.autoOn) out.push(cvTxSlide({step:'보완 방향', bItems:bNorm, info:cvTxInfoB}));
       out.push(tertiaryHospMapSlide({step:'보완 방향'}));
       return out;
     }
@@ -9726,6 +9811,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     out.push(cancerRoleSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
     // 8-A2. 항암치료 종류와 비용 (진단금 충분 + 암수술/항암 부족 시 기본 ON)
     out.push(cancerTxCostSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
+    // 8-A2b. 뇌·심장 보장범위 & 수술·치료비 (공백 감지 시 기본 ON, 수동 토글 연동)
+    out.push(cvScopeSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
+    out.push(cvCaseSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
+    out.push(cvTxSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
     // 8-A3. 1~5종 대표 수술 예시 (수술 부족 시 기본 ON)
     out.push(surgTierGuideSlide({step:'보완 방향', srcFoot:srcFoot}));
     // 8-A4. 권역별 상급종합병원 지도 (v170: 기본 OFF, 카드 필터로 제외)
@@ -10188,6 +10277,388 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
            '<p class="fineprint r" style="--i:4">* '+fineParts.join(' · ')+'.</p>'};
   }
 
+
+  /* v190: 보장분석지 기준 뇌·심장 보장범위 공백 판정 (뇌혈관/허혈성 미보유 또는 좁은 범위만 보유 시 기본 ON) */
+  function cvScopeGapInfo(bItems){
+    var list=bItems||[];
+    var findOne=function(re, excl){
+      for(var i=0;i<list.length;i++){
+        var s=sqz(list[i].nm);
+        if(re.test(s)&&(!excl||!excl.test(s))) return list[i];
+      }
+      return null;
+    };
+    var bVasc=findOne(/^뇌혈관질환진단|^뇌혈관진단/);
+    var bStrk=findOne(/^뇌졸중진단|^뇌졸중/, /뇌출혈/);
+    var bHem=findOne(/^뇌출혈진단|^뇌출혈/);
+    var hIsch=findOne(/^허혈성심장질환진단|^허혈성심장진단|^허혈성진단/);
+    var hAmi=findOne(/^급성심근경색/);
+    var hv=function(x){ return x?(x.have||0):0; };
+    var vAmt=hv(bVasc), sAmt=hv(bStrk), mAmt=hv(bHem), iAmt=hv(hIsch), aAmt=hv(hAmi);
+    var brainTier=vAmt>0?'vasc':(sAmt>0?'stroke':(mAmt>0?'hem':'none'));
+    var heartTier=iAmt>0?'isch':(aAmt>0?'ami':'none');
+    var autoOn=(brainTier!=='vasc')||(heartTier!=='isch');
+    var parts=[];
+    if(brainTier==='none') parts.push('뇌혈관 미보유');
+    else if(brainTier==='hem') parts.push('뇌출혈만 보유');
+    else if(brainTier==='stroke') parts.push('뇌졸중까지 보유');
+    if(heartTier==='none') parts.push('허혈성심장 미보유');
+    else if(heartTier==='ami') parts.push('급성심근경색만 보유');
+    var sub=autoOn
+      ?(parts.join(' · ')+' · 기본 ON')
+      :'뇌혈관·허혈성 전체 범위 보유 · 기본 OFF';
+    return {
+      autoOn:autoOn, brainTier:brainTier, heartTier:heartTier,
+      vAmt:vAmt, sAmt:sAmt, mAmt:mAmt, iAmt:iAmt, aAmt:aAmt,
+      sub:sub
+    };
+  }
+
+  /* v190: 슬라이드 A — 뇌·심장 보장범위 (심평원 발병 비중 x 포함 범위 동심원 SVG) */
+  function cvScopeSlide(opt){
+    opt=opt||{};
+    var step=opt.step!=null?opt.step:'보완 설계';
+    var info=opt.info||cvScopeGapInfo(opt.bItems||[]);
+    var bt=info.brainTier, ht=info.heartTier;
+
+    var cFill=function(held, wide){
+      if(!held) return '#F1F5F9';
+      return wide?'#DBEAFE':'#FFF7ED';
+    };
+    var cStroke=function(held, wide){
+      if(!held) return '#CBD5E1';
+      return wide?'#0A3A78':'#F58220';
+    };
+    var cDash=function(held){ return held?'':' stroke-dasharray="4 3"'; };
+    var cTxt=function(held, wide){
+      if(!held) return '#64748B';
+      return wide?'#0A3A78':'#B85A0C';
+    };
+
+    var bOuterHeld=(bt==='vasc');
+    var bMidHeld=(bt==='vasc'||bt==='stroke');
+    var bInHeld=(bt==='vasc'||bt==='stroke'||bt==='hem');
+    var bWide=bOuterHeld;
+
+    var brainSvg=
+      '<svg class="cv-svg" viewBox="0 0 492 260" role="img" aria-label="뇌혈관 질환 보장범위 포함 관계 및 발병률">'+
+        '<circle cx="130" cy="130" r="118" fill="'+(bOuterHeld?'#EDF4FC':'#F8FAFC')+'" stroke="'+(bOuterHeld?'#0A3A78':'#94A3B8')+'" stroke-width="'+(bOuterHeld?'2.2':'1.4')+'"'+cDash(bOuterHeld)+'/>'+
+        '<circle cx="130" cy="160" r="82" fill="'+(bOuterHeld?'#D7E7F8':(bMidHeld?'#FFF4EA':'#F1F5F9'))+'" stroke="'+(bOuterHeld?'#3B6EA5':(bMidHeld?'#D97706':'#CBD5E1'))+'" stroke-width="'+(bMidHeld?'1.8':'1.3')+'"'+cDash(bMidHeld)+'/>'+
+        '<circle cx="130" cy="195" r="43" fill="'+(bOuterHeld?'#BBD5F2':(bt==='stroke'?'#FDE4CC':(bInHeld?'#FFF4EA':'#E2E8F0')))+'" stroke="'+(bOuterHeld?'#0A3A78':(bInHeld?'#C2410C':'#CBD5E1'))+'" stroke-width="'+(bInHeld?'1.8':'1.3')+'"'+cDash(bInHeld)+'/>'+
+        '<text x="130" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="'+(bOuterHeld?'#0A3A78':'#475569')+'">뇌혈관 전체</text>'+
+        '<text x="130" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="'+(bOuterHeld?'#1E3A5F':(bMidHeld?'#9A3412':'#64748B'))+'">뇌졸중</text>'+
+        '<text x="130" y="200" text-anchor="middle" font-size="12" font-weight="800" fill="'+(bOuterHeld?'#0A3A78':(bInHeld?'#9A3412':'#64748B'))+'">뇌출혈</text>'+
+
+        '<line x1="212" y1="45" x2="262" y2="45" stroke="'+(bOuterHeld?'#0A3A78':'#94A3B8')+'" stroke-width="1.1"/>'+
+        '<circle cx="212" cy="45" r="2.6" fill="'+(bOuterHeld?'#0A3A78':'#94A3B8')+'"/>'+
+        '<text x="272" y="32" font-size="12.5" font-weight="700" fill="#475569">뇌혈관 전체</text>'+
+        '<text x="272" y="55" font-size="11.5" font-weight="600" fill="#64748B">발병률 <tspan dx="4" font-size="18" font-weight="800" fill="'+(bOuterHeld?'#0A3A78':'#0F172A')+'">100%</tspan></text>'+
+        '<line x1="272" y1="62" x2="476" y2="62" stroke="#E2E8F0" stroke-width="1"/>'+
+        '<text x="272" y="77" font-size="11" font-weight="500" fill="#64748B">'+(bOuterHeld?'보유 중 · 뇌경색·뇌동맥류 전체 포함':'뇌경색·뇌동맥류 등 전체 구간')+'</text>'+
+
+        '<line x1="206" y1="129" x2="262" y2="129" stroke="'+(bt==='stroke'?'#C2410C':'#94A3B8')+'" stroke-width="1.1"/>'+
+        '<circle cx="206" cy="129" r="2.6" fill="'+(bt==='stroke'?'#C2410C':'#94A3B8')+'"/>'+
+        '<text x="272" y="116" font-size="12.5" font-weight="700" fill="'+(bt==='stroke'?'#9A3412':'#475569')+'">뇌졸중</text>'+
+        '<text x="272" y="139" font-size="11.5" font-weight="600" fill="#64748B">발병률 <tspan dx="4" font-size="18" font-weight="800" fill="'+(bt==='stroke'?'#C2410C':'#0F172A')+'">약 60%대</tspan></text>'+
+        '<line x1="272" y1="146" x2="476" y2="146" stroke="#E2E8F0" stroke-width="1"/>'+
+        '<text x="272" y="161" font-size="11" font-weight="500" fill="#64748B">'+(bt==='stroke'?'현재 보유 구간 · 뇌동맥류 등 제외':'뇌경색 + 뇌출혈 (기타 뇌혈관 제외)')+'</text>'+
+
+        '<line x1="172" y1="207" x2="262" y2="207" stroke="'+(bt==='hem'?'#C2410C':'#94A3B8')+'" stroke-width="1.1"/>'+
+        '<circle cx="172" cy="207" r="2.6" fill="'+(bt==='hem'?'#C2410C':'#94A3B8')+'"/>'+
+        '<text x="272" y="194" font-size="12.5" font-weight="700" fill="'+(bt==='hem'?'#9A3412':'#475569')+'">뇌출혈</text>'+
+        '<text x="272" y="217" font-size="11.5" font-weight="600" fill="#64748B">발병률 <tspan dx="4" font-size="18" font-weight="800" fill="'+(bt==='hem'?'#C2410C':'#0F172A')+'">약 10%</tspan></text>'+
+        '<line x1="272" y1="224" x2="476" y2="224" stroke="#E2E8F0" stroke-width="1"/>'+
+        '<text x="272" y="239" font-size="11" font-weight="500" fill="#64748B">'+(bt==='hem'?'현재 보유 구간 · 약 90% 사각지대':'혈관 파열 출혈만 제한 보장')+'</text>'+
+      '</svg>';
+
+    var hOuterHeld=(ht==='isch');
+    var hInHeld=(ht==='isch'||ht==='ami');
+
+    var heartSvg=
+      '<svg class="cv-svg" viewBox="0 0 492 260" role="img" aria-label="허혈성 심장질환 보장범위 포함 관계 및 발병률">'+
+        '<circle cx="130" cy="130" r="118" fill="'+(hOuterHeld?'#EDF4FC':'#F8FAFC')+'" stroke="'+(hOuterHeld?'#0A3A78':'#94A3B8')+'" stroke-width="'+(hOuterHeld?'2.2':'1.4')+'"'+cDash(hOuterHeld)+'/>'+
+        '<circle cx="130" cy="185" r="53" fill="'+(hOuterHeld?'#BBD5F2':(hInHeld?'#FFF4EA':'#E2E8F0'))+'" stroke="'+(hOuterHeld?'#0A3A78':(hInHeld?'#C2410C':'#CBD5E1'))+'" stroke-width="'+(hInHeld?'1.8':'1.3')+'"'+cDash(hInHeld)+'/>'+
+        '<text x="130" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="'+(hOuterHeld?'#0A3A78':'#475569')+'">허혈성 심장 전체</text>'+
+        '<text x="130" y="180" text-anchor="middle" font-size="12" font-weight="800" fill="'+(hOuterHeld?'#0A3A78':(hInHeld?'#9A3412':'#64748B'))+'">급성</text>'+
+        '<text x="130" y="197" text-anchor="middle" font-size="12" font-weight="800" fill="'+(hOuterHeld?'#0A3A78':(hInHeld?'#9A3412':'#64748B'))+'">심근경색</text>'+
+
+        '<line x1="231" y1="69" x2="262" y2="69" stroke="'+(hOuterHeld?'#0A3A78':'#94A3B8')+'" stroke-width="1.1"/>'+
+        '<circle cx="231" cy="69" r="2.6" fill="'+(hOuterHeld?'#0A3A78':'#94A3B8')+'"/>'+
+        '<text x="272" y="56" font-size="12.5" font-weight="700" fill="#475569">허혈성 심장 전체</text>'+
+        '<text x="272" y="79" font-size="11.5" font-weight="600" fill="#64748B">발병률 <tspan dx="4" font-size="18" font-weight="800" fill="'+(hOuterHeld?'#0A3A78':'#0F172A')+'">100%</tspan></text>'+
+        '<line x1="272" y1="86" x2="476" y2="86" stroke="#E2E8F0" stroke-width="1"/>'+
+        '<text x="272" y="101" font-size="11" font-weight="500" fill="#64748B">'+(hOuterHeld?'보유 중 · 협심증까지 전체 포함':'협심증·만성허혈성 전체 포함')+'</text>'+
+
+        '<line x1="183" y1="185" x2="262" y2="185" stroke="'+(ht==='ami'?'#C2410C':'#94A3B8')+'" stroke-width="1.1"/>'+
+        '<circle cx="183" cy="185" r="2.6" fill="'+(ht==='ami'?'#C2410C':'#94A3B8')+'"/>'+
+        '<text x="272" y="172" font-size="12.5" font-weight="700" fill="'+(ht==='ami'?'#9A3412':'#475569')+'">급성심근경색</text>'+
+        '<text x="272" y="195" font-size="11.5" font-weight="600" fill="#64748B">발병률 <tspan dx="4" font-size="18" font-weight="800" fill="'+(ht==='ami'?'#C2410C':'#0F172A')+'">약 10~15%</tspan></text>'+
+        '<line x1="272" y1="202" x2="476" y2="202" stroke="#E2E8F0" stroke-width="1"/>'+
+        '<text x="272" y="217" font-size="11" font-weight="500" fill="#64748B">'+(ht==='ami'?'현재 보유 구간 · 협심증 등 제외':'혈관 급성 폐색만 제한 보장')+'</text>'+
+      '</svg>';
+
+    var bHeadStatus=bt==='vasc'?('뇌혈관 '+lrFmtMan(info.vAmt)+' 보유'):(bt==='stroke'?('뇌졸중 '+lrFmtMan(info.sAmt)+'만 보유'):(bt==='hem'?('뇌출혈 '+lrFmtMan(info.mAmt)+'만 보유'):'뇌혈관 진단금 미보유'));
+    var hHeadStatus=ht==='isch'?('허혈성 '+lrFmtMan(info.iAmt)+' 보유'):(ht==='ami'?('급성심근경색 '+lrFmtMan(info.aAmt)+'만 보유'):'허혈성 심장 진단금 미보유');
+    var bFoot=bt==='vasc'?'현재 뇌혈관질환 전체 100% 구간이 보장됩니다.':(bt==='stroke'?'뇌동맥류·기타 뇌혈관질환 등 약 30~40% 구간이 비어 있습니다.':(bt==='hem'?'발병 비중이 큰 뇌경색·뇌동맥류 등 약 90% 구간이 보장 사각지대입니다.':'뇌혈관질환 진단금이 없어 전체 구간 보완이 필요합니다.'));
+    var hFoot=ht==='isch'?'현재 협심증을 포함한 허혈성 심장질환 전체가 보장됩니다.':(ht==='ami'?'허혈성 심장질환의 대다수를 차지하는 협심증 등 약 85~90% 구간이 비어 있습니다.':'허혈성 심장질환 진단금이 없어 전체 구간 보완이 필요합니다.');
+
+    var keyTxt='';
+    if(bt==='vasc'&&ht==='isch'){
+      keyTxt='뇌혈관질환·허혈성심장질환 <b>전체 범위</b>를 보유 중이며, 진단금 한도와 반복 치료비 구성을 함께 점검하면 <span class="nw">충분합니다</span>';
+    } else if((bt==='hem'||bt==='stroke')||(ht==='ami')){
+      keyTxt='현재 가입된 구간은 발병 비중이 낮은 <b>좁은 범위</b> 중심이므로, 뇌혈관·허혈성 전체로 <span class="nw">보장 범위를</span> 넓히는 것이 <span class="nw">우선입니다</span>';
+    } else {
+      keyTxt='뇌·심장 진단금은 금액보다 <b>실제 발병 비중이 높은 구간을 포함하는지</b>가 핵심이므로, 뇌혈관·허혈성 전체 범위로 <span class="nw">채워야</span> 합니다';
+    }
+    var fineParts=[];
+    if(opt.srcFoot) fineParts.push(opt.srcFoot);
+    fineParts.push('건강보험심사평가원(심평원) 의료통계 기준 발병 비중 일반 추이(연령·성별·진단코드 기준에 따라 세부 비율 상이)');
+
+    return {dark:false, kind:'cv_scope', label:'뇌·심장 보장범위', step:step,
+      notes:'뇌·심장 질환은 진단금 액수보다 실제 많이 발생하는 구간을 포함하는지가 먼저입니다. 뇌혈관질환 중 뇌출혈은 약 10%, 뇌졸중은 약 60%대이며, 허혈성 심장질환 중 급성심근경색은 약 10~15% 수준입니다. 고객님 분석지 기준으로 보유 구간만 색으로 표시하고 비어 있는 사각지대를 함께 확인합니다.',
+      html:'<p class="sub r" style="--i:0">뇌·심장 보장 범위 점검 · 심평원 발병 비중 기준</p>'+
+           '<h2 class="r" style="--i:1">진단금 액수보다 <span class="hl">어디까지 <span class="nw">보장되는지</span></span>가 먼저입니다</h2>'+
+           '<div class="cv-scope-grid r" style="--i:2">'+
+             '<div class="cv-panel'+(bt==='vasc'?' ok':'')+'">'+
+               '<div class="cv-ph"><b>뇌혈관 질환</b><span class="cv-st'+(bt==='vasc'?' ok':(bt==='none'?' none':' warn'))+'">'+esc(bHeadStatus)+'</span></div>'+
+               brainSvg+
+               '<p class="cv-pf">'+esc(bFoot)+'</p>'+
+             '</div>'+
+             '<div class="cv-panel'+(ht==='isch'?' ok':'')+'">'+
+               '<div class="cv-ph"><b>허혈성 심장질환</b><span class="cv-st'+(ht==='isch'?' ok':(ht==='none'?' none':' warn'))+'">'+esc(hHeadStatus)+'</span></div>'+
+               heartSvg+
+               '<p class="cv-pf">'+esc(hFoot)+'</p>'+
+             '</div>'+
+           '</div>'+
+           '<div class="keyline r" style="--i:3">'+keyTxt+'</div>'+
+           '<p class="fineprint r" style="--i:4">* '+fineParts.join(' · ')+'.</p>'};
+  }
+
+  /* v191: 슬라이드 A-2 — 뇌혈관 전체 vs 뇌졸중만 vs 뇌출혈만 vs 급성심근경색만 실전 비교 */
+  function cvCaseSlide(opt){
+    opt=opt||{};
+    var step=opt.step!=null?opt.step:'보완 설계';
+    var info=opt.info||cvScopeGapInfo(opt.bItems||[]);
+    var bt=info.brainTier, ht=info.heartTier;
+
+    var rows=[
+      {
+        nm:'뇌혈관질환 전체', rate:'100%',
+        inc:'뇌출혈 · 뇌경색 · 비파열 뇌동맥류 · 모야모야병 등',
+        exc:'없음 (뇌혈관 최대 보장 범위)',
+        cls:'is-wide'+(bt==='vasc'?' is-held':''),
+        held:bt==='vasc'?'현재 보유 구간':''
+      },
+      {
+        nm:'뇌졸중만 가입', rate:'약 60%대',
+        inc:'뇌출혈 · 뇌경색 (혈관 파열 · 폐색)',
+        exc:'비파열 뇌동맥류 · 기타 뇌혈관질환 제외',
+        cls:'is-warn'+(bt==='stroke'?' is-held':''),
+        held:bt==='stroke'?'현재 보유 구간':''
+      },
+      {
+        nm:'뇌출혈만 가입', rate:'약 10%',
+        inc:'뇌혈관 파열로 인한 출혈만 보장',
+        exc:'뇌경색(약 50% 이상) · 뇌동맥류 모두 제외',
+        cls:'is-warn'+(bt==='hem'?' is-held':''),
+        held:bt==='hem'?'현재 보유 구간':''
+      },
+      {
+        nm:'급성심근경색만 가입', rate:'약 10~15%',
+        inc:'심장 혈관의 급성 폐색만 보장',
+        exc:'협심증 · 만성허혈성 심장질환(약 85~90%) 제외',
+        cls:'is-warn'+(ht==='ami'?' is-held':''),
+        held:ht==='ami'?'현재 보유 구간':''
+      }
+    ];
+
+    var tbody=rows.map(function(r){
+      return '<tr class="'+r.cls+'">'+
+        '<td class="case-nm">'+esc(r.nm)+(r.held?'<span class="held-note">'+esc(r.held)+'</span>':'')+'</td>'+
+        '<td class="case-rate num">'+esc(r.rate)+'</td>'+
+        '<td class="case-inc">'+esc(r.inc)+'</td>'+
+        '<td class="case-exc">'+esc(r.exc)+'</td>'+
+      '</tr>';
+    }).join('');
+
+    var fineParts=[];
+    if(opt.srcFoot) fineParts.push(opt.srcFoot);
+    fineParts.push('건강보험심사평가원(심평원) 의료통계 기준 발병 비중 일반 추이 · 실제 지급 여부는 약관상 질병분류코드(I60~I69, I20~I25) 기준 적용');
+
+    return {dark:false, kind:'cv_scope', label:'진단별 보장범위 비교', step:step,
+      notes:'앞 장의 동심원을 실제 진단 상황으로 풀어 비교합니다. 뇌혈관질환 전체는 뇌경색·뇌동맥류까지 포괄하지만, 뇌졸중만 있으면 비파열 뇌동맥류가 빠지고, 뇌출혈만 있으면 발병 비중이 가장 큰 뇌경색이 제외됩니다. 심장 역시 급성심근경색만 있으면 대다수를 차지하는 협심증이 보장되지 않습니다.',
+      html:'<p class="sub r" style="--i:0">뇌·심장 특약별 실제 보장 차이 · 진단명 기준</p>'+
+           '<h2 class="r" style="--i:1">같은 뇌·심장 진단이어도 <span class="hl">가입한 특약에 따라</span> <span class="nw">지급 여부가</span> 갈립니다</h2>'+
+           '<table class="cv-ed-tbl r" style="--i:2">'+
+             '<thead><tr><th>가입 특약</th><th class="num">발병률 비중</th><th>실제 보장되는 진단</th><th>보장되지 않는 구간 (사각지대)</th></tr></thead>'+
+             '<tbody>'+tbody+'</tbody>'+
+           '</table>'+
+           '<div class="keyline r" style="--i:3">실제 발병 빈도가 높은 뇌경색·뇌동맥류·협심증을 빠뜨리지 않으려면, <b>뇌혈관질환·허혈성심장질환 전체</b>로 <span class="nw">준비해야</span> 합니다</div>'+
+           '<p class="fineprint r" style="--i:4">* '+fineParts.join(' · ')+'.</p>'};
+  }
+
+  /* v190: 보장분석지 기준 뇌·심장 수술비 · 비관혈 시술 · 주요치료비 상태 판정 */
+  function cvTxGapInfo(bItems){
+    var list=bItems||[];
+    var isLack=function(x){ return !!(x&&((x.st==='부족')||(!x.st&&(x.need||0)>0&&(x.have||0)<(x.need||0)))); };
+    var hv=function(x){ return x?(x.have||0):0; };
+    var findAll=function(re, excl){
+      return list.filter(function(x){ var s=sqz(x.nm); return re.test(s)&&(!excl||!excl.test(s)); });
+    };
+
+    var surgList=findAll(/뇌혈관질환.*수술|허혈성심장질환.*수술|뇌혈관수술|허혈성.*수술|심장수술|뇌수술|2대질환.*수술|뇌심.*수술|순환계.*수술/);
+    var surgHave=surgList.reduce(function(a,x){ return a+hv(x); }, 0);
+    var surgAnyLack=surgList.some(isLack);
+    var surgAnyZero=surgList.some(function(x){ return hv(x)===0; });
+    var surg;
+    if(!surgList.length||surgHave===0){
+      surg={level:'none', status:'미보유', detail:'뇌혈관·허혈성 수술비 가입 내역 없음'};
+    } else if(surgAnyZero||surgAnyLack){
+      var sParts=surgList.slice(0,2).map(function(x){ return x.nm.replace(/질환수술$/,'').replace(/수술$/,'')+' '+(hv(x)>0?lrFmtMan(hv(x)):'미가입'); });
+      surg={level:'low', status:'보완 필요', detail:sParts.join(' · ')};
+    } else {
+      var sOk=surgList.slice(0,2).map(function(x){ return x.nm.replace(/질환수술$/,'').replace(/수술$/,'')+' '+lrFmtMan(hv(x)); });
+      surg={level:'ok', status:'보유', detail:sOk.join(' · ')};
+    }
+
+    var nonInvList=findAll(/비관혈|혈전용해|혈전제거|스텐트|코일|중재시술|경피적|혈관성형/);
+    var nonInvHave=nonInvList.reduce(function(a,x){ return a+hv(x); }, 0);
+    var nonInv;
+    if(nonInvList.length&&nonInvHave>0){
+      nonInv=nonInvList.some(isLack)
+        ?{level:'low', status:'보완 필요', detail:nonInvList[0].nm+' '+lrFmtMan(nonInvHave)+' (권장 대비 부족)'}
+        :{level:'ok', status:'보유', detail:nonInvList[0].nm+' '+lrFmtMan(nonInvHave)};
+    } else if(surg.level==='ok'){
+      nonInv={level:'low', status:'약관 확인', detail:'별도 시술 특약 미확인 · 기존 수술 약관 확인'};
+    } else {
+      nonInv={level:'none', status:'미보유', detail:'스텐트·코일색전술 등 비관혈 시술 보장 공백'};
+    }
+
+    var mjList=findAll(/순환계.*주요치료|뇌혈관.*주요치료|허혈성.*주요치료|2대.*주요치료|특정순환계.*치료|뇌심.*주요치료|순환계통합치료|뇌혈관.*치료비|허혈성.*치료비/, /암/);
+    var mjHave=mjList.reduce(function(a,x){ return a+hv(x); }, 0);
+    var majorTx;
+    if(!mjList.length||mjHave===0){
+      majorTx={level:'none', status:'미보유', detail:'반복 시술·재발 대비 주요치료비 없음'};
+    } else if(mjList.some(isLack)){
+      majorTx={level:'low', status:'보완 필요', detail:mjList[0].nm+' '+lrFmtMan(mjHave)+' (보완 권장)'};
+    } else {
+      majorTx={level:'ok', status:'보유', detail:mjList[0].nm+' '+lrFmtMan(mjHave)};
+    }
+
+    var autoOn=(surg.level!=='ok')||(majorTx.level!=='ok');
+    var gaps=[];
+    if(surg.level!=='ok') gaps.push('뇌·심장 수술비 '+surg.status);
+    if(majorTx.level!=='ok') gaps.push('주요치료비 '+majorTx.status);
+    var sub=autoOn
+      ?(gaps.join(' · ')+' · 기본 ON')
+      :'뇌·심장 수술비·주요치료비 보유 · 기본 OFF';
+
+    return {autoOn:autoOn, surg:surg, nonInv:nonInv, majorTx:majorTx, sub:sub};
+  }
+
+  /* v190: 슬라이드 B — 뇌·심장 수술·치료비 (최초 1회 진단금 vs 반복 수술·치료비 타임라인 SVG) */
+  function cvTxSlide(opt){
+    opt=opt||{};
+    var step=opt.step!=null?opt.step:'보완 설계';
+    var info=opt.info||cvTxGapInfo(opt.bItems||[]);
+
+    var tlSvg=
+      '<svg class="cv-tl-svg" viewBox="0 0 980 256" role="img" aria-label="최초 1회 진단금과 반복 수술·주요치료비 보장 흐름 비교">'+
+        '<rect x="0" y="0" width="980" height="256" fill="#FFFFFF"/>'+
+        '<line x1="0" y1="1" x2="980" y2="1" stroke="#0A3A78" stroke-width="2.2"/>'+
+        '<line x1="0" y1="255" x2="980" y2="255" stroke="#CBD5E1" stroke-width="1.2"/>'+
+        '<line x1="208" y1="18" x2="208" y2="238" stroke="#E2E8F0" stroke-width="1.2"/>'+
+        '<line x1="22" y1="128" x2="958" y2="128" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="5 5"/>'+
+
+        '<text x="30" y="56" font-size="17" font-weight="800" fill="#0A3A78">진단금</text>'+
+        '<text x="30" y="79" font-size="13" font-weight="600" fill="#64748B">최초 1회 지급 후 소멸</text>'+
+
+        '<line x1="296" y1="66" x2="884" y2="66" stroke="#CBD5E1" stroke-width="2.4" stroke-dasharray="6 6"/>'+
+        '<circle cx="296" cy="66" r="19" fill="#0A3A78"/>'+
+        '<path d="M288 66 l5 5 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'+
+        '<text x="296" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#0A3A78">최초 진단</text>'+
+        '<text x="296" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#0A3A78">1회 지급 완료</text>'+
+
+        '<circle cx="492" cy="66" r="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>'+
+        '<line x1="486" y1="60" x2="498" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>'+
+        '<line x1="498" y1="60" x2="486" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>'+
+        '<text x="492" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B">1차 시술</text>'+
+        '<text x="492" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#94A3B8">지급 종료</text>'+
+
+        '<circle cx="688" cy="66" r="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>'+
+        '<line x1="682" y1="60" x2="694" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>'+
+        '<line x1="694" y1="60" x2="682" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>'+
+        '<text x="688" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B">재시술 · 추적</text>'+
+        '<text x="688" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#94A3B8">지급 종료</text>'+
+
+        '<circle cx="884" cy="66" r="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>'+
+        '<line x1="878" y1="60" x2="890" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>'+
+        '<line x1="890" y1="60" x2="878" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>'+
+        '<text x="884" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B">재발 · 추가 치료</text>'+
+        '<text x="884" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#94A3B8">보장 소멸</text>'+
+
+        '<text x="30" y="182" font-size="17" font-weight="800" fill="#B85A0C">수술 · 주요치료비</text>'+
+        '<text x="30" y="205" font-size="13" font-weight="600" fill="#64748B">시술 · 재발 시 반복 보장</text>'+
+
+        '<line x1="296" y1="190" x2="492" y2="190" stroke="#CBD5E1" stroke-width="2.4" stroke-dasharray="5 5"/>'+
+        '<line x1="492" y1="190" x2="884" y2="190" stroke="#F58220" stroke-width="3.6"/>'+
+
+        '<circle cx="296" cy="190" r="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.2"/>'+
+        '<text x="296" y="160" text-anchor="middle" font-size="13.5" font-weight="700" fill="#64748B">진단 확정</text>'+
+        '<text x="296" y="229" text-anchor="middle" font-size="12.5" font-weight="600" fill="#64748B">치료 계획 수립</text>'+
+
+        '<circle cx="492" cy="190" r="19" fill="#F58220"/>'+
+        '<path d="M484 190 l5 5 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'+
+        '<text x="492" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#B85A0C">스텐트 · 코일색전술</text>'+
+        '<text x="492" y="229" text-anchor="middle" font-size="13" font-weight="800" fill="#B85A0C">1차 시술 지급</text>'+
+
+        '<circle cx="688" cy="190" r="19" fill="#F58220"/>'+
+        '<path d="M680 190 l5 5 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'+
+        '<text x="688" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#B85A0C">혈관 재협착 재시술</text>'+
+        '<text x="688" y="229" text-anchor="middle" font-size="13" font-weight="800" fill="#B85A0C">반복 보장</text>'+
+
+        '<circle cx="884" cy="190" r="19" fill="#F58220"/>'+
+        '<path d="M876 190 l5 5 l10 -11" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'+
+        '<text x="884" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#B85A0C">재발 · 주요치료</text>'+
+        '<text x="884" y="229" text-anchor="middle" font-size="13" font-weight="800" fill="#B85A0C">회당 · 연간 반복</text>'+
+      '</svg>';
+
+    var mkStat=function(title, item){
+      var cls=item.level==='ok'?' ok':(item.level==='low'?' warn':' none');
+      return '<div class="cv-stat'+cls+'">'+
+        '<div class="cv-stat-top"><b>'+esc(title)+'</b><span>'+esc(item.status)+'</span></div>'+
+        '<p>'+esc(item.detail)+'</p>'+
+      '</div>';
+    };
+    var statsHtml=
+      '<div class="cv-stat-grid r" style="--i:3">'+
+        mkStat('뇌·심장 수술비', info.surg)+
+        mkStat('비관혈 시술 보장', info.nonInv)+
+        mkStat('주요치료비', info.majorTx)+
+      '</div>';
+
+    var needItems=[];
+    if(info.surg.level!=='ok') needItems.push('뇌·심장 수술비');
+    if(info.nonInv.level!=='ok') needItems.push('비관혈 시술');
+    if(info.majorTx.level!=='ok') needItems.push('주요치료비');
+    var keyTxt=needItems.length
+      ?('현재 분석지 기준 <b>'+esc(needItems.join(' · '))+'</b> 구간에 공백이 있어, 최초 진단 이후 반복되는 시술·재발 <span class="nw">비용을</span> 별도로 대비해야 <span class="nw">합니다</span>')
+      :'뇌·심장 수술비와 주요치료비가 함께 준비되어 있어 최초 진단 이후 반복 시술·재발 구간까지 <span class="nw">대응할</span> 수 있습니다';
+
+    var fineParts=[];
+    if(opt.srcFoot) fineParts.push(opt.srcFoot);
+    fineParts.push('비관혈 시술(스텐트·코일색전술·혈전용해 등) 및 순환계 주요치료비 지급 횟수·연간 한도·감액 조건은 상품별 약관 기준 적용');
+
+    return {dark:false, kind:'cv_tx', label:'뇌·심장 수술·치료비', step:step,
+      notes:'뇌·심장 질환 진단금은 최초 1회 지급으로 끝나지만, 실제 치료 현장에서는 스텐트 삽입술이나 코일색전술 같은 비관혈 시술과 재시술·재발 관리가 반복됩니다. 하단에 고객님 분석지 기준으로 뇌·심장 수술비, 비관혈 시술 보장, 주요치료비 3가지 보유 현황을 함께 짚어 보완 방향을 안내합니다.',
+      html:'<p class="sub r" style="--i:0">뇌·심장 수술 · 치료비 구조 비교 · 진단금과 반복 보장의 차이</p>'+
+           '<h2 class="r" style="--i:1">진단금은 <span class="hl">최초 1회</span>로 끝나지만, <span class="nw">치료는</span> 반복됩니다</h2>'+
+           '<div class="cv-tl-wrap r" style="--i:2">'+tlSvg+'</div>'+
+           statsHtml+
+           '<div class="keyline r" style="--i:4">'+keyTxt+'</div>'+
+           '<p class="fineprint r" style="--i:5">* '+fineParts.join(' · ')+'.</p>'};
+  }
+
   /* v111: 1~5종 대표 수술 예시 장 (일상 다빈도 수술부터 중증 대수술까지 후킹) */
   function surgTierGuideSlide(opt){
     opt=opt||{};
@@ -10472,6 +10943,15 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var ctxInfo=cancerTxGapInfo(bItems);
     if(on('cancer_tx_cost', ctxInfo.autoOn)){
       out.push(cancerTxCostSlide({step:'보완 설계', srcFoot:srcFoot, bItems:bItems, info:ctxInfo}));
+    }
+    var cvScInfo=cvScopeGapInfo(bItems);
+    if(on('cv_scope', cvScInfo.autoOn)){
+      out.push(cvScopeSlide({step:'보완 설계', srcFoot:srcFoot, bItems:bItems, info:cvScInfo}));
+      out.push(cvCaseSlide({step:'보완 설계', srcFoot:srcFoot, bItems:bItems, info:cvScInfo}));
+    }
+    var cvTxInfo=cvTxGapInfo(bItems);
+    if(on('cv_tx', cvTxInfo.autoOn)){
+      out.push(cvTxSlide({step:'보완 설계', srcFoot:srcFoot, bItems:bItems, info:cvTxInfo}));
     }
     if(on('hosp_map', false)){
       out.push(tertiaryHospMapSlide({step:'보완 설계', srcFoot:srcFoot}));
@@ -11563,9 +12043,9 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   }
 
   var impEl=null, impHover=null, impEdKey=null, impFeed=null, stdRound='', stdReview=false;
-  var MODE_NAME={A:'가입안내서 · 설계안',B:'보장분석 리포트',V:'변액 가입안내서 (23장 PT)',C:'일반 표 · 재무 자료',T:'근로소득 원천징수영수증',P:'PDF 문서 · 리포트',D:'문서 · 마크다운',I:'사진 슬라이드'};
-  var CARD_SET={A:[['cover','표지'],['kpi','요약 KPI'],['mix','보험료 배분'],['part','파트 구분'],['cancer_role','암진단금과 항암치료비'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['detail','영역별 표'],['caution','유의사항'],['summary','정리']],B:[['cover','표지'],['kpi','종합 진단'],['contracts','보유계약'],['catmix','영역별 충족률'],['good','잘된 보장(유지)'],['part','전환 간지'],['gap_top','우선 보완 포인트'],['detail','핵심 부족 표'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['mcare_est','M-케어 예상 견적·지연(2장)'],['opt_detail','선택 영역 참고'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의사항'],['summary','상담 정리']],C:[['cover','표지'],['kpi','요약'],['chart','그래프'],['detail','표']],T:[['cover','표지'],['kpi','요약'],['detail','세금 계산 표']],P:[['cover','표지'],['detail','본문 · 목록'],['caution','유의사항']],V:[],D:[],I:[]};
-  var COMBO_SET=[['cover','표지'],['gap','현황 · 강점'],['contracts','보유계약 표'],['ba','보완 요약 · Before/After'],['rationale','특약 구성 근거'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['special','치료비 · 수술 특화'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['delay','상령일 · 지연 비용'],['prop_detail','제안 전체 담보 표'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의 · 정리']];
+  var MODE_NAME={A:'가입안내서 · 설계안',B:'보장분석 리포트',V:'변액 가입안내서 (PT 제안서)',C:'일반 표 · 재무 자료',T:'근로소득 원천징수영수증',P:'PDF 문서 · 리포트',D:'문서 · 마크다운',I:'사진 슬라이드'};
+  var CARD_SET={A:[['cover','표지'],['kpi','요약 KPI'],['mix','보험료 배분'],['part','파트 구분'],['cancer_role','암진단금과 항암치료비'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['detail','영역별 표'],['caution','유의사항'],['summary','정리']],B:[['cover','표지'],['kpi','종합 진단'],['contracts','보유계약'],['catmix','영역별 충족률'],['good','잘된 보장(유지)'],['part','전환 간지'],['gap_top','우선 보완 포인트'],['detail','핵심 부족 표'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['cv_scope','뇌·심장 보장범위'],['cv_tx','뇌·심장 수술·치료비'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['mcare_est','M-케어 예상 견적·지연(2장)'],['opt_detail','선택 영역 참고'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의사항'],['summary','상담 정리']],C:[['cover','표지'],['kpi','요약'],['chart','그래프'],['detail','표']],T:[['cover','표지'],['kpi','요약'],['detail','세금 계산 표']],P:[['cover','표지'],['detail','본문 · 목록'],['caution','유의사항']],V:[],D:[],I:[]};
+  var COMBO_SET=[['cover','표지'],['gap','현황 · 강점'],['contracts','보유계약 표'],['ba','보완 요약 · Before/After'],['rationale','특약 구성 근거'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['cv_scope','뇌·심장 보장범위'],['cv_tx','뇌·심장 수술·치료비'],['special','치료비 · 수술 특화'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['delay','상령일 · 지연 비용'],['prop_detail','제안 전체 담보 표'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의 · 정리']];
   /* 파일 검수 상태: 모달을 닫았다 열어도 유지, 슬라이드를 만들면 비움 */
   var RV={srcs:[], busy:0, useCombo:true, combo:{}, partDiv:true, coverTitle:'', maskPii:true};
   function setCards(src){ src.cards={}; (CARD_SET[src.mode]||[]).forEach(function(c){ src.cards[c[0]]=true; }); if('hosp_map' in src.cards) src.cards.hosp_map=false; /* v170: 상급종합병원 지도 기본 OFF */ }
@@ -11605,6 +12085,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         setCards(src);
         src.cards.opt_detail=false;
         src.cards.cancer_tx_cost=cancerTxGapInfo(lr.items).autoOn;
+        src.cards.cv_scope=cvScopeGapInfo(lr.items).autoOn;
+        src.cards.cv_tx=cvTxGapInfo(lr.items).autoOn;
         src.cards.surg_guide=lr.items.some(function(it){ return it.cat==='수술'&&it.st==='부족'; });
         src.cards.pension=!hasPen;
         src.cards.mcare_est=!!((lr.gender==='여'||lr.gender==='남')&&lr.age>=20&&lr.age<=65&&lrCoreLow>0);
@@ -11781,15 +12263,22 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     document.addEventListener('keydown',key,true);
     document.body.appendChild(g); var ok=g.querySelector('[data-ig="go"]'); if(ok) ok.focus();
   }
-  function openImport(){
+  function openImport(opt){
     if(impEl){ closeImport(); return; }
     if(!importAllowed()){ impGate(); return; }
+    var cat=(opt&&typeof opt==='object'&&!opt.target&&opt.cat)?String(opt.cat):'';
+    var impTitle=cat==='transfer'?'이관 상담 · 보장분석·설계서 덱 만들기':(cat==='db'?'DB 상담 · 자료로 덱 만들기':'자료로 슬라이드 덱 자동 만들기');
+    var impSub=cat==='transfer'
+      ?'보장분석 리포트 PDF·가입설계서 PDF를 끌어넣으면 부족 보장(뇌·심장·암·수술 등)과 통합 덱을 자동 구성합니다.'
+      :(cat==='db'
+        ?'변액 가입안내서 PDF(PT 제안서)·원천징수영수증·재테크 스터디 1~4차 원고를 끌어넣거나 붙여넣으면 슬라이드로 자동 구성합니다.'
+        :'PDF·엑셀·워드·PPT·이미지를 끌어넣거나, 카톡 시황·AI 답변·엑셀 표·메모 전체를 복사해 붙여넣으면 슬라이드로 자동 구성합니다.');
     impEl=document.createElement('div'); impEl.className='cm-back'; impEl.setAttribute('data-gen','');
     if(typeof stdRound==='undefined') stdRound='';
-    impEl.innerHTML='<div class="imp-m" role="dialog" aria-label="자료로 덱 만들기">'+
-      '<header><h3>자료로 슬라이드 덱 자동 만들기</h3><button type="button" class="x" data-ix style="font:inherit;font-size:13px;font-weight:700;border:1px solid var(--n200);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer">닫기 (Esc)</button></header>'+
-      '<p class="subp">PDF·엑셀·워드·PPT·이미지를 끌어넣거나, 카톡 시황·AI 답변·엑셀 표·메모 전체를 복사해 붙여넣으면 슬라이드로 자동 구성합니다.</p>'+
-      '<div class="imp-std"><button type="button" class="std-tg" data-stg aria-label="표준 AI 프롬프트 펼치기">표준 AI 프롬프트 복사 <span aria-hidden="true">▾</span></button><ol class="imp-flow"><li>① 프롬프트 복사</li><li>② AI(ChatGPT · Claude · Gemini)에 자료와 함께 붙여넣기</li><li>③ 나온 결과 전체 복사 후 아래 칸에 붙여넣기</li></ol>'+
+    impEl.innerHTML='<div class="imp-m" role="dialog" aria-label="'+esc(impTitle)+'">'+
+      '<header><div class="imp-hd-l"><button type="button" class="imp-back" data-iback aria-label="이전 시작 화면으로 돌아가기">← 이전</button><h3>'+esc(impTitle)+'</h3></div><button type="button" class="x" data-ix style="font:inherit;font-size:13px;font-weight:700;border:1px solid var(--n200);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer">닫기 (Esc)</button></header>'+
+      '<p class="subp">'+esc(impSub)+'</p>'+
+      '<div class="imp-std'+(cat==='transfer'?' is-transfer':'')+'"><button type="button" class="std-tg" data-stg aria-label="표준 AI 프롬프트 펼치기">표준 AI 프롬프트 복사 <span aria-hidden="true">▾</span></button><ol class="imp-flow"><li>① 프롬프트 복사</li><li>② AI(ChatGPT · Claude · Gemini)에 자료와 함께 붙여넣기</li><li>③ 나온 결과 전체 복사 후 아래 칸에 붙여넣기</li></ol>'+
         '<div class="imp-std-row"><span class="lbl">회차 (선택)</span>'+['','1','2','3','4'].map(function(n){ return '<button type="button" data-round="'+n+'"'+(n===stdRound?' class="on"':'')+'>'+(n?n+'차':'없음')+'</button>'; }).join('')+
         '<label class="std-rv"><input type="checkbox" id="impStdRv"'+(stdReview?' checked':'')+'> 상담 방향 먼저 검토 후 슬라이드 생성</label>'+
         '<span class="sp"></span><button type="button" class="smbtn big std-go" data-ia="copy-std">표준 AI 프롬프트 복사</button></div></div>'+
@@ -12030,25 +12519,31 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         if(typeof RV.combo.cancer_role==='undefined') RV.combo.cancer_role=true;
         var ctxInfoC=cancerTxGapInfo(bSrc&&bSrc.lr?bSrc.lr.items:[]);
         if(typeof RV.combo.cancer_tx_cost==='undefined') RV.combo.cancer_tx_cost=ctxInfoC.autoOn;
+        var cvScInfoC=cvScopeGapInfo(bSrc&&bSrc.lr?bSrc.lr.items:[]);
+        if(typeof RV.combo.cv_scope==='undefined') RV.combo.cv_scope=cvScInfoC.autoOn;
+        var cvTxInfoC=cvTxGapInfo(bSrc&&bSrc.lr?bSrc.lr.items:[]);
+        if(typeof RV.combo.cv_tx==='undefined') RV.combo.cv_tx=cvTxInfoC.autoOn;
         var aSrcC=RV.srcs.filter(function(x){ return x.mode==='A'; })[0];
         var hasSurgC=!!((aSrcC&&/1[-~]5종|1[-~]7종|\d종수술/.test(aSrcC.text||''))||(bSrc&&bSrc.lr&&(bSrc.lr.items||[]).some(function(it){ return it.cat==='수술'&&it.st==='부족'; })));
         if(typeof RV.combo.surg_guide==='undefined') RV.combo.surg_guide=hasSurgC;
         if(typeof RV.combo.hosp_map==='undefined') RV.combo.hosp_map=false;
         if(typeof RV.combo.delay==='undefined') RV.combo.delay=true;
-        var cRatOn=RV.combo.rationale!==false, cCanOn=RV.combo.cancer_role!==false, cTxOn=RV.combo.cancer_tx_cost===true, cSgOn=RV.combo.surg_guide===true, cHmOn=RV.combo.hosp_map===true, cDelOn=RV.combo.delay!==false, cPenOn=RV.combo.pension!==false, cPropOn=RV.combo.prop_detail!==false;
+        var cRatOn=RV.combo.rationale!==false, cCanOn=RV.combo.cancer_role!==false, cTxOn=RV.combo.cancer_tx_cost===true, cCvScOn=RV.combo.cv_scope===true, cCvTxOn=RV.combo.cv_tx===true, cSgOn=RV.combo.surg_guide===true, cHmOn=RV.combo.hosp_map===true, cDelOn=RV.combo.delay!==false, cPenOn=RV.combo.pension!==false, cPropOn=RV.combo.prop_detail!==false;
         var hasPenC=bSrc&&bSrc.lr&&bSrc.lr.pensions&&bSrc.lr.pensions.length>0;
         var cTxSub=ctxInfoC.autoOn?('진단금 충분 · '+ctxInfoC.lackNames.slice(0,2).join('·')+' 부족 감지 · 기본 ON'):'진단금 충분 + 암수술·항암 부족 시 자동 ON';
         var cPills='<div class="rv-lr-opts">'+
           '<label class="rv-lr-pill'+(cRatOn?' on':'')+'"><input type="checkbox" data-cc="rationale"'+(cRatOn?' checked':'')+'> 특약 구성 근거 (1장) <span class="st">'+(cRatOn?'ON':'OFF')+'</span><span class="subt">보장분석과 설계서를 맞춰 왜 이 특약인지 보여줘요</span></label>'+
           '<label class="rv-lr-pill'+(cCanOn?' on':'')+'"><input type="checkbox" data-cc="cancer_role"'+(cCanOn?' checked':'')+'> 암진단금과 항암치료비 (1장) <span class="st">'+(cCanOn?'ON':'OFF')+'</span><span class="subt">생활비(진단금)와 실제 치료비(항암)의 역할 차이</span></label>'+
           '<label class="rv-lr-pill'+(cTxOn?' on':'')+'"><input type="checkbox" data-cc="cancer_tx_cost"'+(cTxOn?' checked':'')+'> 항암치료 종류와 비용 (1장) <span class="st">'+(cTxOn?'ON':'OFF')+'</span><span class="subt">'+esc(cTxSub)+'</span></label>'+
+          '<label class="rv-lr-pill'+(cCvScOn?' on':'')+'"><input type="checkbox" data-cc="cv_scope"'+(cCvScOn?' checked':'')+'> 뇌·심장 보장범위 (2장) <span class="st">'+(cCvScOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvScInfoC.sub)+'</span></label>'+
+          '<label class="rv-lr-pill'+(cCvTxOn?' on':'')+'"><input type="checkbox" data-cc="cv_tx"'+(cCvTxOn?' checked':'')+'> 뇌·심장 수술·치료비 (1장) <span class="st">'+(cCvTxOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvTxInfoC.sub)+'</span></label>'+
           '<label class="rv-lr-pill'+(cSgOn?' on':'')+'"><input type="checkbox" data-cc="surg_guide"'+(cSgOn?' checked':'')+'> 1~5종 대표 수술 예시 (1장) <span class="st">'+(cSgOn?'ON':'OFF')+'</span><span class="subt">백내장·치핵·용종 절제·맹장부터 심장·뇌 대수술까지</span></label>'+
           '<label class="rv-lr-pill'+(cHmOn?' on':'')+'"><input type="checkbox" data-cc="hosp_map"'+(cHmOn?' checked':'')+'> 권역별 상급종합병원 지도 (1장) <span class="st">'+(cHmOn?'ON':'OFF')+'</span><span class="subt">제5기 47개소 전국 권역 지도 · 제6기 최신 동향</span></label>'+
           '<label class="rv-lr-pill'+(cDelOn?' on':'')+'"><input type="checkbox" data-cc="delay"'+(cDelOn?' checked':'')+'> 상령일 · 지연 비용 (1장) <span class="st">'+(cDelOn?'ON':'OFF')+'</span><span class="subt">+1세 · +5세에 가입하면 늘어나는 보험료</span></label>'+
           '<label class="rv-lr-pill'+(cPenOn?' on':'')+'"><input type="checkbox" data-cc="pension"'+(cPenOn?' checked':'')+'> 연금 준비 점검 (2장) <span class="st">'+(cPenOn?'ON':'OFF')+'</span><span class="subt">'+(hasPenC?'보유 연금 '+bSrc.lr.pensions.length+'건을 함께 점검해요':'보유 연금이 없어 노후 준비를 짚어요')+'</span></label>'+
           '<label class="rv-lr-pill'+(cPropOn?' on':'')+'"><input type="checkbox" data-cc="prop_detail"'+(cPropOn?' checked':'')+'> 제안 전체 담보 표 <span class="st">'+(cPropOn?'ON':'OFF')+'</span><span class="subt">설계서의 모든 담보를 영역별 표로</span></label>'+
           '</div>';
-        var COMBO_REST=COMBO_SET.filter(function(c){ return ['rationale','cancer_role','cancer_tx_cost','surg_guide','hosp_map','delay','pension','prop_detail'].indexOf(c[0])<0; });
+        var COMBO_REST=COMBO_SET.filter(function(c){ return ['rationale','cancer_role','cancer_tx_cost','cv_scope','cv_tx','surg_guide','hosp_map','delay','pension','prop_detail'].indexOf(c[0])<0; });
         h+='<div class="rv-combo"><label class="rv-combo-h"><input type="checkbox" data-rvcombo'+(RV.useCombo?' checked':'')+'><span><b>통합 덱 만들기</b><span class="rv-combo-s">보장분석에서 부족한 보장을 가입설계서로 채우는 흐름으로 한 덱을 만들어요</span></span></label>'+
           (RV.useCombo?cPills+cardsHTML(COMBO_REST,RV.combo,'data-cc'):'')+'</div>';
       }
@@ -12069,7 +12564,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         if(mk.length) h+='<p class="rv-meta">자료에서 읽은 정보: '+mk.map(function(k){ return k[1]+' '+esc(s.meta[k[0]]); }).join(' · ')+'</p>';
         if(s.mode==='B'&&s.lr&&!(hasA&&RV.useCombo)){
           var ctxInfoB=cancerTxGapInfo(s.lr.items);
-          var txOn=s.cards.cancer_tx_cost===true, hmOn=s.cards.hosp_map===true, estOn=s.cards.mcare_est!==false, penOn=s.cards.pension!==false, optOn=s.cards.opt_detail===true;
+          var cvScInfoS=cvScopeGapInfo(s.lr.items), cvTxInfoS=cvTxGapInfo(s.lr.items);
+          var txOn=s.cards.cancer_tx_cost===true, cvScOn=s.cards.cv_scope===true, cvTxOn=s.cards.cv_tx===true, hmOn=s.cards.hosp_map===true, estOn=s.cards.mcare_est!==false, penOn=s.cards.pension!==false, optOn=s.cards.opt_detail===true;
           var hasPen=s.lr.pensions&&s.lr.pensions.length>0;
           var optCnt=s.lr.items.filter(function(it){ return it.st==='부족'&&LR_CORE_CATS.indexOf(it.cat)<0; }).length;
           var txSub=ctxInfoB.autoOn?('진단금 충분 · '+ctxInfoB.lackNames.slice(0,2).join('·')+' 부족 감지 · 기본 ON'):'진단금 충분 + 암수술·항암 부족 시 자동 ON';
@@ -12077,6 +12573,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           var estSub=(s.lr.age>=20&&s.lr.age<=65&&(s.lr.gender==='여'||s.lr.gender==='남'))?(s.lr.age+'세 '+s.lr.gender+' 실측단가 · 기본 ON'):'20~65세 대상';
           h+='<div class="rv-lr-opts">'+
              '<label class="rv-lr-pill'+(txOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="cancer_tx_cost"'+(txOn?' checked':'')+'> 항암치료 종류와 비용 (1장) <span class="st">'+(txOn?'ON':'OFF')+'</span><span class="subt">'+esc(txSub)+'</span></label>'+
+             '<label class="rv-lr-pill'+(cvScOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="cv_scope"'+(cvScOn?' checked':'')+'> 뇌·심장 보장범위 (2장) <span class="st">'+(cvScOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvScInfoS.sub)+'</span></label>'+
+             '<label class="rv-lr-pill'+(cvTxOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="cv_tx"'+(cvTxOn?' checked':'')+'> 뇌·심장 수술·치료비 (1장) <span class="st">'+(cvTxOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvTxInfoS.sub)+'</span></label>'+
              '<label class="rv-lr-pill'+(hmOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="hosp_map"'+(hmOn?' checked':'')+'> 권역별 상급종합병원 지도 (1장) <span class="st">'+(hmOn?'ON':'OFF')+'</span><span class="subt">제5기 47개소 전국 권역 지도 · 제6기 최신 동향</span></label>'+
              '<label class="rv-lr-pill'+(estOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="mcare_est"'+(estOn?' checked':'')+'> M-케어 예상 견적 · 지연비용 (2장) <span class="st">'+(estOn?'ON':'OFF')+'</span><span class="subt">'+estSub+'</span></label>'+
              '<label class="rv-lr-pill'+(penOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="pension"'+(penOn?' checked':'')+'> 연금 준비 점검 (2장) <span class="st">'+(penOn?'ON':'OFF')+'</span><span class="subt">'+penSub+'</span></label>'+
@@ -12139,7 +12637,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
             var rvR=rvCat.filter(function(r){ return String(r.idx)===String(rvSel); })[0]||null;
             var rvAmt=rvR?rvR.amt:1000, rvPrem=rvR?rvR.prem:0;
             h+='<div class="rv-add" data-rvaddbox="'+si+'">'+
-              '<div class="rv-add-hd"><span>+ 특약 추가</span>'+
+              '<div class="rv-add-hd"><button type="button" class="pri rv-add-titlebtn" data-rvaddbtn="'+si+'">+ 특약 추가</button>'+
                 '<select data-rvaddsex="'+si+'" aria-label="성별"><option value="여"'+(s.addProf.sex==='여'?' selected':'')+'>여성</option><option value="남"'+(s.addProf.sex==='남'?' selected':'')+'>남성</option></select>'+
                 '<input type="number" min="20" max="65" data-rvaddage="'+si+'" value="'+s.addProf.age+'" aria-label="보험나이"><span>세</span>'+
                 '<span class="hint">'+(s.addProf.auto?'자동 인식 · ':'')+'연령·성별 맞춤 보험료 자동 반영</span></div>'+
@@ -12148,7 +12646,6 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
                 '<input type="text" data-rvaddnm="'+si+'" placeholder="특약명 직접 입력" style="display:'+(rvSel==='custom'?'':'none')+'">'+
                 '<label class="fld">가입금액 <input type="number" min="1" step="100" data-rvaddamt="'+si+'" value="'+rvAmt+'">만원</label>'+
                 '<label class="fld">월 보험료 <input type="number" min="0" step="10" data-rvaddprem="'+si+'" value="'+rvPrem+'">원</label>'+
-                '<button type="button" class="pri" data-rvaddbtn="'+si+'">+ 추가</button>'+
               '</div></div>';
           }
           if(s.mode==='C'){
@@ -12270,6 +12767,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       for(var i=0;i<t.attributes.length;i++){ var an=t.attributes[i].name; if(an.indexOf('data-rc-')===0){ RV.srcs[+an.slice(8)].cards[t.attributes[i].value]=t.checked; return renderReview(); } }
     });
     impEl.addEventListener('click',async function(e){
+      if(e.target.closest&&e.target.closest('[data-iback]')){ closeImport(); openStart(); return; }
       if(e.target===impEl||e.target.hasAttribute('data-ix')) return closeImport();
       var tb=e.target.closest('[data-it]'); if(tb){ tab=tb.getAttribute('data-it'); return paintTab(); }
       var pm=e.target.closest('[data-pm]');
@@ -12403,18 +12901,29 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
             });
           }
         }
-        if(mode==='replace' && !(await window.__wsmDlg.confirm('현재 덱의 슬라이드를 모두 지우고 새 덱 '+list.length+'장으로 교체하시겠습니까? (⌘/Ctrl+Z로 되돌릴 수 있습니다)'))) return;
+        if(mode==='replace' && !(await window.__wsmDlg.confirm('현재 덱의 슬라이드를 모두 지우고 새 덱 '+list.length+'장으로 교체하시겠습니까?'))) return;
         commit(); try{ if(window.WSM_PET) window.WSM_PET.earn('import_deck'); }catch(_){}
         selectBlk(null); clearCells(); hideFmt();
         var at=CFG.slides.length;
         if(mode==='replace'){ deck.innerHTML=''; CFG.slides=[]; at=0; }
         else if(anchorId){ for(var k=0;k<CFG.slides.length;k++){ if(CFG.slides[k].id===anchorId){ at=k+1; break; } } }
-        var baseId=Date.now().toString(36), added=[], firstId='';
+        var baseId=Date.now().toString(36), added=[], firstId='', hasVarPt=false, varFundCodes=[], lastFundSelId='';
         list.forEach(function(item,idx){
           var id='g'+baseId+'_'+idx;
+          if(item.isVarPt){
+            hasVarPt=true;
+            if(item.ptId==='s9'&&!document.getElementById('s9')) id='s9';
+            else if(item.ptId&&/^s_fund_sel_/.test(item.ptId)&&!document.getElementById(item.ptId)) id=item.ptId;
+          }
           var sec=document.createElement('section');
           sec.className='slide'+(item.dark?' dark':'');
           sec.id=id; sec.setAttribute('data-label',item.label);
+          if(item.fundCodes){
+            sec.setAttribute('data-fund-codes',item.fundCodes);
+            varFundCodes=item.fundCodes.split(',').filter(Boolean);
+          }
+          if(item.fundWeights) sec.setAttribute('data-fund-weights',item.fundWeights);
+          if(item.ptId&&/^s_fund_sel_/.test(item.ptId)) lastFundSelId=id;
           sec.innerHTML=item.html;
           deck.appendChild(sec); wrap(sec);
           added.push({id:id,on:true,custom:true,step:item.step||'',notes:item.notes||''});
@@ -12429,11 +12938,17 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         if(tab==='file'){ RV.srcs=[]; RV.combo={}; RV.useCombo=true; RV.coverTitle=''; }
         closeImport(); if(mode==='replace') cloudDetach(); applyPlannerStore(mode==='replace'); refresh(); recovHard();
         autoTidy(added.map(function(a){ return a.id; }));
+        if(hasVarPt){
+          if(window.WebbyMVP) setTimeout(function(){ try{ window.WebbyMVP.mount(); }catch(_){} }, 40);
+          if(window.WSM_FUND&&window.WSM_FUND.autoReports&&varFundCodes.length&&lastFundSelId){
+            setTimeout(function(){ try{ window.WSM_FUND.autoReports(varFundCodes, lastFundSelId); }catch(_){} }, 700);
+          }
+        }
         var first=document.getElementById(firstId);
         if(first){ first.classList.add('in'); first.scrollIntoView(); }
         if(root.classList.contains('sp-open')) buildPanel();
         commit();
-        toast(mode==='replace'?('새 덱 '+list.length+'장으로 교체했습니다. ⌘/Ctrl+Z로 되돌릴 수 있습니다.'):(list.length+'장을 현재 슬라이드 뒤에 추가했습니다'+(covToDivUsed?' (표지 → 간지 변환)':'')+'. ⌘/Ctrl+Z로 되돌릴 수 있습니다.'),3200);
+        toast(mode==='replace'?('새 덱 '+list.length+'장으로 교체했습니다.'):(list.length+'장을 현재 슬라이드 뒤에 추가했습니다'+(covToDivUsed?' (표지 → 간지 변환)':'')+'.'),3200);
       }catch(err){ fileErr(err,'슬라이드를 생성하지 못했습니다'); } }
     });
     impEl.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-stg]'); if(t) impEl.querySelector('.imp-m').classList.toggle('std-open'); });
@@ -12739,7 +13254,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var selR=catList.filter(function(r){ return String(r.idx)===String(selVal); })[0]||null;
     var addAmt=selR?selR.amt:1000, addPrem=selR?selR.prem:0;
     var addBox='<div class="mc-add">'+
-      '<div class="mc-add-hd"><span>+ 특약 추가</span>'+
+      '<div class="mc-add-hd"><button type="button" class="pri rv-add-titlebtn" data-mcaddbtn>+ 특약 추가</button>'+
         '<select data-mcsex aria-label="성별"><option value="여"'+(M.sex==='여'?' selected':'')+'>여성</option><option value="남"'+(M.sex==='남'?' selected':'')+'>남성</option></select>'+
         '<input type="number" min="20" max="65" data-mcage value="'+M.age+'" aria-label="보험나이"><span>세</span>'+
         '<span class="hint">'+(M.ageAuto?'설계서 기준 자동 인식 · ':'')+'연령·성별 맞춤 M-케어 실측 요율 자동 산출</span></div>'+
@@ -12748,7 +13263,6 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         '<input type="text" data-mcaddnm placeholder="특약명 직접 입력" style="display:'+(selVal==='custom'?'':'none')+'">'+
         '<label class="fld">가입금액 <input type="number" min="1" step="100" data-mcaddamt value="'+addAmt+'">만원</label>'+
         '<label class="fld">월 보험료 <input type="number" min="0" step="10" data-mcaddprem value="'+addPrem+'">원</label>'+
-        '<button type="button" class="pri" data-mcaddbtn>+ 추가</button>'+
       '</div></div>';
     return '<div class="mc-sum"><p>추정 월 보험료: 약 <b id="mcNow">'+mcMan(T.now)+'</b></p><p class="mc-diff" id="mcDiff">'+mcDiffTxt(T)+'</p></div>'+
       (M.prod?'<p class="mc-prod">'+esc(M.prod)+' · 특약 '+M.items.length+'개</p>':'')+
@@ -15043,7 +15557,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       refresh(); if(root.classList.contains('sp-open')) buildPanel();
       var first=document.getElementById(added[0].id); if(first){ first.classList.add('in'); first.scrollIntoView(); }
       commit();
-      if(p&&p.msg!==false) toast((p&&p.msg)||(added.length+'장을 지금 장 뒤에 추가했어요. ⌘/Ctrl+Z로 되돌릴 수 있어요.'),3200);
+      if(p&&p.msg!==false) toast((p&&p.msg)||(added.length+'장을 지금 장 뒤에 추가했어요.'),3200);
       return {ids:added.map(function(a){ return a.id; }), idMap:idMap};
     }, openImport:function(){ openImport(); }, load:function(p){
       WSM_H.loading=true;
@@ -15838,7 +16352,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   async function openDeck(id,skipAsk){
     var it=C.list.filter(function(x){ return x.id===id; })[0];
-    if(!skipAsk&&!(await window.__wsmDlg.confirm('「'+((it&&it.title)||'클라우드 덱')+'」을 열까요? 지금 화면의 덱은 이 덱으로 바뀌어요. (⌘/Ctrl+Z로 되돌릴 수 있어요)'))) return;
+    if(!skipAsk&&!(await window.__wsmDlg.confirm('「'+((it&&it.title)||'클라우드 덱')+'」을 열까요? 지금 화면의 덱은 이 덱으로 바뀌어요.'))) return;
     return C.sb.from('decks').select('id,title,payload,updated_at').eq('id',id).single().then(function(r){
       if(r.error) throw r.error;
       detach(); W.load(r.data.payload||{}); attach(r.data.id,r.data.title,r.data.updated_at); W.markCloud(W.hi()); close();
@@ -16085,7 +16599,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   async function copyTeam(id){
     var it=C.team.items.filter(function(x){ return x.id===id; })[0];
-    if(!(await window.__wsmDlg.confirm('「'+((it&&it.title)||'팀 공용 템플릿')+'」을 내 화면에 복사할까요? 지금 화면의 덱은 이 템플릿으로 바뀌어요. (⌘/Ctrl+Z로 되돌릴 수 있어요)'))) return;
+    if(!(await window.__wsmDlg.confirm('「'+((it&&it.title)||'팀 공용 템플릿')+'」을 내 화면에 복사할까요? 지금 화면의 덱은 이 템플릿으로 바뀌어요.'))) return;
     return C.sb.from('team_templates').select('title,payload').eq('id',id).single().then(function(r){
       if(r.error||!r.data) throw r.error||new Error('none');
       detach(); W.load(r.data.payload||{}); close();
@@ -16674,7 +17188,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   async function sqOpen(id,skipAsk){
     var x=(C.sq.decks||[]).filter(function(d){ return d.id===id; })[0];
     if(!skipAsk){
-      var q='팀 덱 「'+((x&&x.title)||'팀 덱')+'」을 열까요? 지금 화면의 덱은 이 덱으로 바뀌고, 고칠 때마다 팀 자료에 저장돼요. (⌘/Ctrl+Z로 되돌릴 수 있어요)';
+      var q='팀 덱 「'+((x&&x.title)||'팀 덱')+'」을 열까요? 지금 화면의 덱은 이 덱으로 바뀌고, 고칠 때마다 팀 자료에 저장돼요.';
       if(editingOther(x)) q=whoName(x.editing_by)+'님이 지금 이 덱을 열어 두었어요. 함께 열면 서로의 커서와 고친 내용이 실시간으로 보여요. 열까요?';
       if(!(await window.__wsmDlg.confirm(q))) return;
     }
@@ -16896,7 +17410,7 @@ html.ip-on,html.ip-on body{overflow:hidden!important}
   }
   async function admPeek(id){
     var x=(C.adm.tdecks||[]).filter(function(d){ return d.id===id; })[0];
-    if(!(await window.__wsmDlg.confirm('「'+((x&&x.title)||'팀 덱')+'」을 열어볼까요? 지금 화면의 덱이 바뀌어요. 열어본 덱은 고쳐도 저장되지 않아요. (⌘/Ctrl+Z로 되돌릴 수 있어요)'))) return;
+    if(!(await window.__wsmDlg.confirm('「'+((x&&x.title)||'팀 덱')+'」을 열어볼까요? 지금 화면의 덱이 바뀌어요. 열어본 덱은 고쳐도 저장되지 않아요.'))) return;
     adm('team_deck_read',{id:id}).then(function(j){
       var it=j.item; if(!it){ return admMsg(admErr(j),'err'); }
       detach(); W.load(it.payload||{}); C.peek={id:id,title:it.title}; close();
@@ -26852,6 +27366,88 @@ html.pm #s9 .mvp-toggle,html.pm #s9 .mvp-picker{display:none!important}
 .hm-next p b{display:inline;font-size:inherit;color:#C2410C;margin:0}
 </style>
 
+<style id="wsm-cv-css">
+.cv-scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px;align-items:stretch}
+.cv-panel{background:#FFFFFF;border:0;border-top:2px solid #0A3A78;border-bottom:1px solid #CBD5E1;border-radius:0;padding:10px 4px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.cv-panel.ok{border-top-color:#0A3A78}
+.cv-ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:7px;border-bottom:1px solid #E2E8F0}
+.cv-ph b{font-family:var(--font-head);font-size:14px;font-weight:800;color:#0F172A;letter-spacing:-.02em}
+.cv-st{font-size:12px;font-weight:700;color:#64748B;white-space:nowrap}
+.cv-st.ok{color:#0A3A78}
+.cv-st.warn{color:#B85A0C}
+.cv-st.none{color:#475569}
+.cv-svg{width:100%;height:auto;max-height:310px;display:block}
+.cv-pf{margin:0;padding-top:8px;border-top:1px solid #E2E8F0;font-size:12.5px;line-height:1.48;color:#475569;font-weight:500;word-break:keep-all}
+
+.cv-ed-tbl{width:100%;border-collapse:collapse;margin-top:16px;border-top:2px solid #0A3A78;border-bottom:1.5px solid #0F172A;font-size:14px;background:#FFFFFF}
+.cv-ed-tbl th{padding:11px 14px;text-align:left;font-size:12px;font-weight:700;color:#64748B;border-bottom:1px solid #CBD5E1;letter-spacing:-.01em;white-space:nowrap}
+.cv-ed-tbl th.num,.cv-ed-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv-ed-tbl td{padding:15px 14px;border-bottom:1px solid #E2E8F0;color:#334155;line-height:1.48;vertical-align:middle;word-break:keep-all}
+.cv-ed-tbl tbody tr:last-child td{border-bottom:0}
+.cv-ed-tbl td.case-nm{font-family:var(--font-head);font-size:15.5px;font-weight:800;color:#0F172A;white-space:nowrap;width:18%}
+.cv-ed-tbl td.case-rate{font-family:var(--font-head);font-size:17px;font-weight:800;color:#0F172A;width:15%}
+.cv-ed-tbl td.case-inc{width:33%;color:#1E293B;font-weight:500}
+.cv-ed-tbl td.case-exc{width:34%;color:#64748B}
+.cv-ed-tbl tr.is-wide td.case-nm,.cv-ed-tbl tr.is-wide td.case-rate{color:#0A3A78}
+.cv-ed-tbl tr.is-warn td.case-exc{color:#9A3412;font-weight:600}
+.cv-ed-tbl tr.is-held td:first-child{box-shadow:inset 3px 0 0 #F58220}
+.cv-ed-tbl tr.is-wide.is-held td:first-child{box-shadow:inset 3px 0 0 #0A3A78}
+.cv-ed-tbl .held-note{display:block;margin-top:3px;font-family:var(--font-body);font-size:11px;font-weight:700;color:#B85A0C}
+.cv-ed-tbl tr.is-wide .held-note{color:#0A3A78}
+
+.cv-tl-wrap{margin-top:12px}
+.cv-tl-svg{width:100%;height:auto;max-height:305px;display:block}
+.cv-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+
+.dca-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:18px;align-items:stretch}
+.dca-cell{background:#FFFFFF;border-top:1.5px solid #CBD5E1;border-bottom:1px solid #E2E8F0;padding:14px 2px 16px;display:flex;flex-direction:column;gap:12px}
+.dca-cell.hero{border-top:2px solid #0A3A78}
+.dca-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dca-hd b{font-family:var(--font-head);font-size:16px;font-weight:800;color:#0F172A;letter-spacing:-.02em}
+.dca-cell.hero .dca-hd b{color:#0A3A78}
+.dca-body{display:grid;grid-template-columns:1.05fr 1.15fr;gap:18px;align-items:center}
+.dca-svg{width:100%;height:auto;display:block}
+.dca-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-left:16px;border-left:1px solid #E2E8F0}
+.dca-side{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.dca-side.dca-r{align-items:flex-end;text-align:right}
+.dca-lbl{font-size:12.5px;font-weight:800;color:#475569;white-space:nowrap;letter-spacing:-.01em}
+.dca-side.win .dca-lbl{color:#0A3A78}
+.dca-side.accent .dca-lbl{color:#B85A0C}
+.dca-val{font-family:var(--font-head);font-size:19px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15}
+.dca-side.win .dca-val{font-size:23px;font-weight:800;color:#0A3A78}
+.dca-side.accent .dca-val{font-size:24px;font-weight:800;color:#C2410C;padding-bottom:3px;border-bottom:2px solid #F58220}
+.dca-sep{font-family:var(--font-head);font-size:11px;font-weight:800;color:#94A3B8;letter-spacing:.06em;align-self:center;padding:0 2px}
+.cv-stat{background:#FAFBFD;border:1px solid #E2E8F0;border-top:3px solid #94A3B8;border-radius:8px;padding:11px 14px}
+.cv-stat.ok{border-top-color:#0A3A78;background:#F8FBFF}
+.cv-stat.warn{border-top-color:#F58220;background:#FFFBF7}
+.cv-stat-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.cv-stat-top b{font-family:var(--font-head);font-size:15px;font-weight:800;color:var(--n900,#0F172A);letter-spacing:-.02em}
+.cv-stat-top span{font-size:12.5px;font-weight:800;color:#475569;white-space:nowrap}
+.cv-stat.ok .cv-stat-top span{color:#0A3A78}
+.cv-stat.warn .cv-stat-top span{color:#B85A0C}
+.cv-stat p{margin:0;font-size:13px;line-height:1.42;color:#475569;font-weight:500;word-break:keep-all}
+.st-sec{margin-top:14px;padding:14px 16px;border:1px solid #E2E8F0;border-radius:12px;background:#FAFBFD}
+.st-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.st-sec-hd b{font-size:15px;font-weight:800;color:var(--navy,#0A3A78);letter-spacing:-.02em}
+.st-sec-hd span{font-size:12px;color:#64748B;font-weight:500}
+.st-sec .db-sec.in-slot{margin:0 0 10px!important;padding:0!important;border:0!important;background:transparent!important}
+.st-sec .db-sec.in-slot .db-sec-hd{display:none!important}
+.st-cat-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:12px 42px 12px 14px;font:inherit;text-align:left;color:var(--n900,#0F172A);background:#fff;border:1px solid #CBD5E1;border-radius:9px;cursor:pointer;word-break:keep-all;transition:border-color .14s,background .14s}
+.st-cat-btn:hover{border-color:var(--navy,#0A3A78);background:#F8FAFC}
+.st-cat-btn .st-t{font-size:14.5px;font-weight:800;color:var(--navy,#0A3A78)}
+.st-cat-btn .st-d{font-size:12.5px;line-height:1.45;color:#64748B}
+.st-cat-btn .st-arr{position:absolute;right:14px;top:50%;margin-top:-9px;color:#94A3B8}
+.st-cat-btn:hover .st-arr{color:var(--navy,#0A3A78)}
+.imp-hd-l{display:flex;align-items:center;gap:10px;min-width:0}
+.imp-back{font:inherit;font-size:13px;font-weight:700;color:var(--navy,#0A3A78);background:#F8FAFC;border:1px solid #CBD5E1;border-radius:6px;padding:6px 11px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.imp-back:hover{background:#EFF6FF;border-color:var(--navy,#0A3A78)}
+.imp-std.is-transfer{display:none!important}
+.rv-add-titlebtn{font:inherit;font-size:13px;font-weight:800;color:#fff;background:var(--navy,#0A3A78);border:0;border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap;line-height:1.2;transition:background .14s}
+.rv-add-titlebtn:hover{background:#072B59}
+.rv-add-titlebtn:active{transform:scale(.98)}
+</style>
+
+
 
 <style id="wsm-db112-css">
 /* v112: 상단 툴바 확장 + 버튼 크기 확대 + 중복 버튼(자료로 덱 만들기/대본) 정리 */
@@ -28049,12 +28645,31 @@ html.tool:not(.is-mob) .ins>button{
           <thead><tr><th>반드시 확인할 단점</th><th>구체적 주의사항</th><th>상쇄하는 장점 · 실전 해법</th></tr></thead>
           <tbody>
             <tr><td>적격 · 중도해지 추징</td><td>55세 전 해지 시 공제 원금+수익에 <b>16.5% 기타소득세</b></td><td><b>비상금 분리 후 세액공제 한도(월 50~75만)만 납입</b>해 만기 유지</td></tr>
-            <tr class="hero"><td><b>비적격 · 초기 사업비</b></td><td>초기(1~6년) 해지 시 사업비로 원금 손실 가능</td><td><b>장기유지 보너스(최대 28.2%) + 추납 0%</b>로 장기 유지 시 비용 상쇄·역전</td></tr>
+            <tr><td><b>비적격 · 초기 사업비</b></td><td>초기(1~6년) 해지 시 사업비로 원금 손실 가능</td><td><b>장기유지 보너스(최대 28.2%) + 추납 0%</b>로 장기 유지 시 비용 상쇄·역전</td></tr>
             <tr><td>비적격 · 비과세 요건</td><td>월 150만(5년납·10년 유지) / 일시납 1억 초과 시 과세</td><td>요건만 맞추면 <b>평생 15.4% 비과세 · 종신형은 한도 무제한</b> 적용</td></tr>
           </tbody>
         </table>
         <div class="keyline r" style="--i:3">단기 해지할 돈만 피하면 <mark class="wsm-hl">세액공제 환급 + 보너스·추납 0% + 평생 비과세</mark>가 단점을 압도하는 구조가 됩니다</div>
         <p class="fineprint r" style="--i:4">* 소득세법 시행령 제25조(저축성보험 비과세) 및 보험업법 청약철회(15일 이내, 청약일 30일 한도) 기준.</p>
+      </section>`
+        }
+,
+        {
+          id: "ap_tax_cmp_4", step: "적격vs비적격",
+          note: "적격 vs 비적격 보강: 해외 ETF 직접투자 리밸런싱 시 매매수수료·양도세 22% 누수와 변액 MVP 계약 내부 무료 펀드변경·과세이연·비과세를 대비합니다.",
+          html: `<section class="slide" id="ap_tax_cmp_4" data-label="리밸런싱 세금 누수 대비">
+        <p class="sub r" style="--i:0">세제적격 · 직접투자 vs 변액 MVP · 리밸런싱 단계 세금·비용 누수</p>
+        <h2 class="r" style="--i:1">종목을 바꿀 때마다 <span class="hl"><span class="nw">세금이 빠지면</span></span> 복리가 꺾입니다</h2>
+        <table class="ftbl t-zebra compact r" style="--i:2">
+          <thead><tr><th>비교 항목</th><th>해외 ETF 직접투자</th><th>변액 MVP (계약 내부 운용)</th></tr></thead>
+          <tbody>
+            <tr><td>종목 · 비중 교체</td><td>매매수수료 + <b>양도차익 22% 과세</b> (연 250만 초과분)</td><td><b>펀드 변경 연 12회 무료 · 매매세금 0원</b></td></tr>
+            <tr><td>복리 재투자 원천</td><td>세금 납부만큼 원금 축소 후 재투자</td><td><b>세금 몫까지 계약 내부에서 과세이연 복리</b></td></tr>
+            <tr class="hero"><td><b>장기 수령 단계</b></td><td>배당 15.4% · 매매차익 22% 지속 과세</td><td><b>요건 충족 시 보험차익 전액 비과세</b> (월 150만·5년납·10년유지)</td></tr>
+          </tbody>
+        </table>
+        <div class="keyline r" style="--i:3">장기 투자에서 <mark class="wsm-hl">리밸런싱마다 새는 22% 양도세</mark>를 막아주는 과세이연·비과세 구조가 복리 격차를 만듭니다</div>
+        <p class="fineprint r" style="--i:4">* 2026년 세법 기준(일시납 1억 원 한도 포함). 변액보험은 펀드 운용보수와 보험 사업비가 별도 발생하며 실적배당형으로 원금 손실이 가능합니다.</p>
       </section>`
         }
       ]
@@ -28561,6 +29176,145 @@ html.tool:not(.is-mob) .ins>button{
           </tbody>
         </table>
         <p class="fineprint r" style="--i:3">* ETF 이름부터 찾지 않습니다. 지표 → 수혜기업 → 집중 범위 → 상품 구조 순서로 고릅니다. 업황은 바뀔 수 있습니다.</p>
+      </section>` },
+        { id: "aps_stock_4", step: "주식",
+          note: "주식 섹터 4/5 (S&P500 단독 투자 반론): 일본 34년 장기 침체, 2000~2009년 S&P500(-0.95%) vs 신흥국(+9.8%) 순환, 상위 10개 종목 39% 집중 리스크를 짚으며 글로벌 분산의 필요성을 설명합니다.",
+          html: `<section class="slide" id="aps_stock_4" data-label="주식 · S&P500 단독 투자 반론">
+        <p class="sub r" style="--i:0">섹터 01 · 주식 · 글로벌 분산이 필요한 이유</p>
+        <h2 class="r" style="--i:1">미국을 중심에 두되, <span class="hl"><span class="nw">미국만은</span> 아닙니다</span></h2>
+        <div class="rail c3 r" style="--i:2">
+          <div><p class="stat accent">34<span class="u">년</span></p><p class="cap"><b>1등 시장도 무너진다</b>일본 닛케이 225가 1989년 고점을 다시 넘기까지 걸린 시간 <span class="nw">(2024.2.22 경신)</span></p></div>
+          <div><p class="stat">-0.95<span class="u">%</span></p><p class="cap"><b>같은 10년, 다른 결과</b>2000~2009년 S&amp;P500 연평균 -0.95% vs <mark class="wsm-hl">신흥국 +9.8%</mark> <span class="nw">(2010년대엔 역전)</span></p></div>
+          <div><p class="stat accent">39<span class="u">%</span></p><p class="cap"><b>500개가 아니라 상위 10개</b>S&amp;P500 내 상위 10개 종목 집중 비중 <span class="nw">(2026.9.30 기준)</span> · 쏠림 리스크 확대</p></div>
+        </div>
+        <div class="keyline r" style="--i:3">미국을 중심에 두되 쏠림이 커지면 <mark class="wsm-hl">분기마다 덜어내고 글로벌 분산</mark>하는 구조가 필요합니다</div>
+        <p class="fineprint r" style="--i:4">* 출처: Bloomberg · S&amp;P Dow Jones Indices(2026.9.30 기준). 과거 시장 성과가 미래 수익을 보장하지 않으며 원금 손실이 발생할 수 있습니다.</p>
+      </section>` },
+        { id: "aps_stock_5", step: "주식",
+          note: "주식 섹터 5/7 (거치식 vs 매월 적립식 4패턴 시각화): 설명을 덜어내고 4가지 주가 경로 그래프와 목돈 거치식 VS 매월 적립식 수익률 대비만 한눈에 보여줍니다.",
+          html: `<section class="slide" id="aps_stock_5" data-label="주식 · 거치식 vs 적립식 4패턴">
+        <p class="sub r" style="--i:0">섹터 01 · 주식 · 같은 주가 경로, 다른 수익률 (거치식 vs 매월 적립식)</p>
+        <h2 class="r" style="--i:1">같은 주가 경로라도 <span class="hl"><span class="nw">매월 적립식</span>은</span> 결과가 달라집니다</h2>
+        <div class="dca-grid r" style="--i:2">
+          <div class="dca-cell">
+            <div class="dca-hd"><b>지속 우상향</b></div>
+            <div class="dca-body">
+              <svg class="dca-svg" viewBox="0 0 260 94" role="img" aria-label="지속 우상향 주가 경로">
+                <line x1="8" y1="74" x2="252" y2="74" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="8" y1="88" x2="252" y2="88" stroke="#E2E8F0" stroke-width="1"/>
+                <path d="M12 74 L72 59 L132 44 L192 29 L244 16 L244 88 L12 88 Z" fill="#F1F5F9"/>
+                <polyline points="12,74 72,59 132,44 192,29 244,16" fill="none" stroke="#0A3A78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="74" r="3" fill="#64748B"/>
+                <circle cx="244" cy="16" r="3.8" fill="#0A3A78"/>
+                <text x="12" y="66" font-size="10" font-weight="600" fill="#64748B">시작</text>
+                <text x="244" y="10" text-anchor="end" font-size="10.5" font-weight="800" fill="#0A3A78">+100%</text>
+              </svg>
+              <div class="dca-vs">
+                <div class="dca-side win"><span class="dca-lbl">목돈 거치식</span><span class="dca-val">+100.0%</span></div>
+                <span class="dca-sep">VS</span>
+                <div class="dca-side dca-r"><span class="dca-lbl">매월 적립식</span><span class="dca-val">+39.3%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dca-cell">
+            <div class="dca-hd"><b>지속 우하향</b></div>
+            <div class="dca-body">
+              <svg class="dca-svg" viewBox="0 0 260 94" role="img" aria-label="지속 우하향 주가 경로">
+                <line x1="8" y1="20" x2="252" y2="20" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="8" y1="88" x2="252" y2="88" stroke="#E2E8F0" stroke-width="1"/>
+                <path d="M12 20 L72 34 L132 49 L192 63 L244 76 L244 88 L12 88 Z" fill="#F8FAFC"/>
+                <polyline points="12,20 72,34 132,49 192,63 244,76" fill="none" stroke="#64748B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="20" r="3" fill="#64748B"/>
+                <circle cx="244" cy="76" r="3.8" fill="#475569"/>
+                <text x="12" y="13" font-size="10" font-weight="600" fill="#64748B">시작</text>
+                <text x="244" y="67" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748B">-50%</text>
+              </svg>
+              <div class="dca-vs">
+                <div class="dca-side"><span class="dca-lbl">목돈 거치식</span><span class="dca-val">-50.0%</span></div>
+                <span class="dca-sep">VS</span>
+                <div class="dca-side dca-r win"><span class="dca-lbl">매월 적립식</span><span class="dca-val">-29.1%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dca-cell hero">
+            <div class="dca-hd"><b>횡보 후 박스권 상향</b></div>
+            <div class="dca-body">
+              <svg class="dca-svg" viewBox="0 0 260 94" role="img" aria-label="횡보 후 박스권 상향 주가 경로">
+                <line x1="8" y1="44" x2="252" y2="44" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="8" y1="88" x2="252" y2="88" stroke="#E2E8F0" stroke-width="1"/>
+                <path d="M12 44 L56 74 L114 78 L172 72 L212 42 L244 20 L244 88 L12 88 Z" fill="#FFF7ED"/>
+                <polyline points="12,44 56,74 114,78 172,72 212,42 244,20" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="44" r="3" fill="#64748B"/>
+                <circle cx="244" cy="20" r="4" fill="#C2410C"/>
+                <text x="244" y="13" text-anchor="end" font-size="10.5" font-weight="800" fill="#C2410C">+25%</text>
+              </svg>
+              <div class="dca-vs">
+                <div class="dca-side"><span class="dca-lbl">목돈 거치식</span><span class="dca-val">+25.0%</span></div>
+                <span class="dca-sep">VS</span>
+                <div class="dca-side dca-r accent"><span class="dca-lbl">매월 적립식</span><span class="dca-val">+61.7%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dca-cell hero">
+            <div class="dca-hd"><b>횡보 후 박스권 하향</b></div>
+            <div class="dca-body">
+              <svg class="dca-svg" viewBox="0 0 260 94" role="img" aria-label="횡보 후 박스권 하향 주가 경로">
+                <line x1="8" y1="26" x2="252" y2="26" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="8" y1="88" x2="252" y2="88" stroke="#E2E8F0" stroke-width="1"/>
+                <path d="M12 26 L56 74 L114 79 L172 75 L212 58 L244 48 L244 88 L12 88 Z" fill="#FFF7ED"/>
+                <polyline points="12,26 56,74 114,79 172,75 212,58 244,48" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="26" r="3" fill="#64748B"/>
+                <circle cx="244" cy="48" r="4" fill="#C2410C"/>
+                <text x="244" y="40" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748B">-25%</text>
+              </svg>
+              <div class="dca-vs">
+                <div class="dca-side"><span class="dca-lbl">목돈 거치식</span><span class="dca-val">-25.0%</span></div>
+                <span class="dca-sep">VS</span>
+                <div class="dca-side dca-r accent"><span class="dca-lbl">매월 적립식</span><span class="dca-val">+2.7%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fineprint r" style="--i:3">* 동일 가격 경로 가정 시뮬레이션 예시이며, 실제 시장 환경·펀드 보수·비용에 따라 결과가 달라질 수 있고 원금 손실이 가능합니다.</p>
+      </section>` },
+        { id: "aps_stock_5b", step: "주식",
+          note: "주식 섹터 6/7 (적립식 분할 매수 원리 부연 설명): 앞 장의 4패턴 그래프에서 왜 매월 적립식이 변동성을 기회로 바꾸는지 평균 매입가 인하(코스트 애버리징) 원리를 말로 풀어 설명합니다.",
+          html: `<section class="slide" id="aps_stock_5b" data-label="주식 · 적립식 평균매입가 원리">
+        <p class="sub r" style="--i:0">섹터 01 · 주식 · 적립식 분할 매수의 원리 (코스트 애버리징)</p>
+        <h2 class="r" style="--i:1">시장을 맞히기 어렵기 때문에, <span class="hl"><span class="nw">적립식 구조</span>가</span> 변동성을 기회로 바꿉니다</h2>
+        <div class="rail c3 r" style="--i:2">
+          <div>
+            <p class="item">고점과 저점은 지나고 나서 압니다</p>
+            <p class="cap">목돈을 한 번에 넣는 거치식은 진입 시점이 수익률을 좌우합니다. 타이밍이 어긋나면 본전을 회복할 때까지 긴 시간을 버텨야 합니다.</p>
+          </div>
+          <div>
+            <p class="item accent">내릴수록 더 많은 수량을 삽니다</p>
+            <p class="cap">매달 같은 금액을 납입하면 주가가 하락한 구간에서 자동으로 더 많은 좌수를 매수해 전체 평균 매입 단가가 내려갑니다.</p>
+          </div>
+          <div>
+            <p class="item">작은 반등에도 먼저 수익권에 닿습니다</p>
+            <p class="cap">앞 장의 박스권 하향(-25%)처럼 원점을 회복하지 못해도, 낮아진 평균 매입가 덕분에 플러스(+2.7%)로 돌아설 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="keyline r" style="--i:3">예측이 아니라 <mark class="wsm-hl">매달 납입하는 적립식 구조</mark>가 하락장을 위기가 아닌 평균 매입가 인하 기회로 바꿉니다</div>
+        <p class="fineprint r" style="--i:4">* 분할 매수(코스트 애버리징)는 변동성 완화 원리이며, 지속 하락장에서는 원금 손실이 발생할 수 있습니다.</p>
+      </section>` },
+        { id: "aps_stock_6", step: "주식",
+          note: "주식 섹터 6/6 (리밸런싱 실행 원칙): 문서화된 정보 전달 단계에서 수익률 기준(감정 개입)과 날짜 기준(정기 규칙) 리밸런싱의 차이를 비교해 장기 자산배분 실행 원칙을 안내합니다.",
+          html: `<section class="slide" id="aps_stock_6" data-label="주식 · 리밸런싱 실행 원칙">
+        <p class="sub r" style="--i:0">섹터 01 · 주식 · 리밸런싱 실행 원칙 (수익률 기준 vs 날짜 기준)</p>
+        <h2 class="r" style="--i:1">수익률이 아니라 <span class="hl"><span class="nw">날짜</span>로</span> 리밸런싱해야 실행됩니다</h2>
+        <table class="ftbl t-zebra compact r" style="--i:2">
+          <thead><tr><th>비교 기준</th><th>수익률 기준 (감정 개입)</th><th>날짜 기준 (정기 규칙)</th></tr></thead>
+          <tbody>
+            <tr><td>조정 트리거</td><td>&ldquo;10% 오르면 팔고 내리면 사자&rdquo;</td><td><b>분기·반기 등 정해진 날짜에 정기 실행</b></td></tr>
+            <tr><td>상승장 대응</td><td>더 오를 것 같아 매도 미룸 → 고점 추격</td><td><b>오른 자산 비중을 원칙대로 축소</b></td></tr>
+            <tr><td>하락장 대응</td><td>더 내릴 것 같아 공포 매도 → 저점 이탈</td><td><b>내린 우량 자산을 저가에 분할 매수</b></td></tr>
+            <tr class="hero"><td><b>장기 실행 결과</b></td><td>판단 흔들림으로 <b>실행 실패 반복</b></td><td><b>감정 배제 · 일관된 자산배분 원칙 유지</b></td></tr>
+          </tbody>
+        </table>
+        <div class="keyline r" style="--i:3">투자 성과를 가르는 것은 예측력보다 <mark class="wsm-hl">실행 규칙</mark>입니다 — 정해진 날짜에 비중을 맞출 때 장기 분산이 완성됩니다</div>
+        <p class="fineprint r" style="--i:4">* 정기 리밸런싱은 자산배분 원칙을 유지하기 위한 운용 방법이며, 시장 변동에 따라 원금 손실이 발생할 수 있습니다.</p>
       </section>` }
       ]
     },
@@ -28761,18 +29515,21 @@ html.tool:not(.is-mob) .ins>button{
       mVa = Math.max(0, totalM - mPs - mIrp);
     }
 
-    const simTaxQ = (mon, yr, rate) => {
+    const FEE_PS = 0.0025;   /* 연금저축펀드 ETF 실부담 보수 연 0.25% */
+    const FEE_IRP = 0.0050;  /* IRP ETF 보수 + 운용·자산관리수수료 연 0.50% */
+    const simTaxQ = (mon, yr, rate, feeDrag) => {
       if (mon <= 0 || yr <= 0) return 0;
-      const rM = rate / 12;
+      const effRate = Math.max(0, rate - (feeDrag || 0));
+      const rM = effRate > 0 ? (Math.pow(1 + effRate, 1 / 12) - 1) : 0;
       const k = Math.min(yr, py) * 12;
       const d = Math.max(0, yr - py) * 12;
       let bal = rM > 0 ? mon * ((Math.pow(1 + rM, k) - 1) / rM) * (1 + rM) : mon * k;
       if (d > 0) bal *= Math.pow(1 + rM, d);
       return Math.round(bal);
     };
-    const evalTaxQ = (mon, limitYr) => {
+    const evalTaxQ = (mon, limitYr, feeDrag) => {
       const paid = mon * 12 * py;
-      const endBal = simTaxQ(mon, totalYrs, r);
+      const endBal = simTaxQ(mon, totalYrs, r, feeDrag);
       const credYr = Math.min(mon * 12, limitYr);
       const credit = Math.round(credYr * py * cRate);
       const nonDedPaid = Math.max(0, paid - credYr * py);
@@ -28787,19 +29544,19 @@ html.tool:not(.is-mob) .ins>button{
     const evalVa = (mon) => {
       const paid = mon * 12 * py;
       const endBal = mon > 0 ? simVariable(mon, py, totalYrs, r, { prodKey, extraMonthly: 0 }) : 0;
-      const bonus = mon > 0 ? calcProductBonuses(prodKey, mon, py).total : 0;
+      const bonus = (mon > 0 && prod.hasBonus) ? calcProductBonuses(prodKey, mon, py).total : 0;
       const netMon = Math.round(endBal / (payoutYrs * 12));
       return { paid, endBal, credit: 0, taxRate: 0, tax: 0, netBal: endBal, netMon, bonus, over1500: false };
     };
 
-    const soloPs  = evalTaxQ(totalM, 600);
-    const soloIrp = evalTaxQ(totalM, 900);
+    const soloPs  = evalTaxQ(totalM, 600, FEE_PS);
+    const soloIrp = evalTaxQ(totalM, 900, FEE_IRP);
     const soloVa  = evalVa(totalM);
 
     /* 3계좌 병행: 적격(연저펀 최대 600 + IRP 합산 900 한도) + 비과세 변액 */
     const qMon = mPs + mIrp;
     const qPaid = qMon * 12 * py;
-    const qEnd = simTaxQ(qMon, totalYrs, r);
+    const qEnd = simTaxQ(mPs, totalYrs, r, FEE_PS) + simTaxQ(mIrp, totalYrs, r, FEE_IRP);
     const qCredYr = Math.min(900, Math.min(600, mPs * 12) + mIrp * 12);
     const qCredit = Math.round(qCredYr * py * cRate);
     const qTaxable = Math.max(0, qEnd - Math.max(0, qPaid - qCredYr * py));
@@ -28824,7 +29581,7 @@ html.tool:not(.is-mob) .ins>button{
       bonus: vaPart.bonus
     };
 
-    return { prodKey, prod, totalM, py, age, ret, totalYrs, payoutYrs, ratePct, r, creditPct, mPs, mIrp, mVa, soloPs, soloIrp, soloVa, combo, simTaxQ };
+    return { prodKey, prod, totalM, py, age, ret, totalYrs, payoutYrs, ratePct, r, creditPct, mPs, mIrp, mVa, soloPs, soloIrp, soloVa, combo, simTaxQ, FEE_PS, FEE_IRP };
   }
 
   function buildApPenSimSlides(ps) {
@@ -28874,7 +29631,7 @@ html.tool:not(.is-mob) .ins>button{
     const qMon = c.mPs + c.mIrp;
     const qCredYr = Math.min(900, Math.min(600, c.mPs * 12) + c.mIrp * 12);
     const sCombo = mkLine("3계좌 병행(세후+공제)", (yr) => {
-      const qB = c.simTaxQ(qMon, yr, c.r);
+      const qB = c.simTaxQ(c.mPs, yr, c.r, c.FEE_PS) + c.simTaxQ(c.mIrp, yr, c.r, c.FEE_IRP);
       const qP = qMon * 12 * Math.min(yr, c.py);
       const cred = qCredYr * Math.min(yr, c.py) * (c.creditPct / 100);
       const qTax = Math.max(0, qB - Math.max(0, qP - qCredYr * Math.min(yr, c.py))) * c.combo.qTaxRate;
@@ -28882,7 +29639,7 @@ html.tool:not(.is-mob) .ins>button{
       return Math.round(qB - qTax + vB + cred);
     });
     const sSoloPs = mkLine("연저펀 단독(세후+공제)", (yr) => {
-      const b = c.simTaxQ(c.totalM, yr, c.r);
+      const b = c.simTaxQ(c.totalM, yr, c.r, c.FEE_PS);
       const p0 = c.totalM * 12 * Math.min(yr, c.py);
       const cy = Math.min(c.totalM * 12, 600);
       const cred = cy * Math.min(yr, c.py) * (c.creditPct / 100);
@@ -28905,12 +29662,12 @@ html.tool:not(.is-mob) .ins>button{
           <tbody>
             <tr><td><b>연금저축펀드</b> 단독</td><td>연 600만 공제 · ETF 100% 자유운용 · ${taxTag(c.soloPs.taxRate, c.soloPs.over1500)}</td><td>+${fmtShortUk(c.soloPs.credit)}</td><td>${fmtShortUk(c.soloPs.endBal)}</td><td><b>월 ${fmtM(c.soloPs.netMon)}</b></td></tr>
             <tr><td><b>IRP</b> 단독</td><td>합산 900만 공제 · 안전자산 30% 의무 · 중도인출 제한</td><td>+${fmtShortUk(c.soloIrp.credit)}</td><td>${fmtShortUk(c.soloIrp.endBal)}</td><td><b>월 ${fmtM(c.soloIrp.netMon)}</b></td></tr>
-            <tr><td><b>변액연금 ${c.prod.short}</b> 단독</td><td>수익 전액 비과세(0%) · 건보료 제외 · 장기 보너스</td><td>없음 (비적격)</td><td>${fmtShortUk(c.soloVa.endBal)}</td><td><b>월 ${fmtM(c.soloVa.netMon)}</b></td></tr>
+            <tr><td><b>변액연금 ${c.prod.short}</b> 단독</td><td>수익 전액 비과세(0%) · 건보료 제외 · ${c.prod.hasBonus ? `장기유지 보너스(${calcProductBonuses(c.prodKey, c.totalM, c.py).pctLabel || "포함"})` : "낮은 사업비 · 유연 활용"}</td><td>없음 (비적격)</td><td>${fmtShortUk(c.soloVa.endBal)}</td><td><b>월 ${fmtM(c.soloVa.netMon)}</b></td></tr>
             <tr class="hero"><td><b>3계좌 합산</b><br><span class="nw">(${comboSplitTxt})</span></td><td><b>적격 월 ${c.combo.qNetMon}만(${c.combo.qOver1500 ? "16.5%" : "5.5%"}) + 비과세 변액 월 ${c.combo.vaNetMon}만</b></td><td><b>+${fmtShortUk(c.combo.credit)}</b></td><td><b>${fmtShortUk(c.combo.endBal)}</b></td><td><b>총 월 ${fmtM(c.combo.netMon)}</b>${monDiffPs > 0 ? ` (+${monDiffPs}만)` : ""}</td></tr>
           </tbody>
         </table>
         <div class="keyline r" style="--i:3">${advTxt} — 공제 환급은 지금 챙기고, 수령할 땐 과세 구간(연 1,500만)을 피해 비과세로 받습니다</div>
-        <p class="fineprint r" style="--i:4">* 세액공제 ${c.creditPct}% 기준(연저펀 연 600만 · IRP 합산 연 900만 한도), 연 ${c.ratePct}% 동일 수익률 가정(변액은 사업비·장기유지 보너스 반영). 실제 실적·세법에 따라 달라질 수 있습니다.</p>
+        <p class="fineprint r" style="--i:4">* 세액공제 ${c.creditPct}% 기준(연저펀 연 600만 · IRP 합산 연 900만 한도), 실효 연 ${c.ratePct}% 복리 가정(연저펀 보수 연 0.25% · IRP 수수료·보수 연 0.50%, 변액 ${c.prod.short}은 사업비${c.prod.hasBonus ? "·장기유지 보너스" : "(보너스 없음)"} 반영). 실제 실적·세법에 따라 달라질 수 있습니다.</p>
       </section>`
       },
       {
@@ -28936,7 +29693,7 @@ html.tool:not(.is-mob) .ins>button{
     const cRate = creditPct / 100;
     const ratePct = [6, 8].includes(Number(p.rate)) ? Number(p.rate) : 6;
     const r = ratePct / 100;
-    const rM = r / 12;
+    const rM = r > 0 ? (Math.pow(1 + r, 1 / 12) - 1) : 0;
     const totalYrs = cycles * 3;
     const totalPaid = m * 12 * totalYrs;
 
@@ -30753,6 +31510,40 @@ html.tool:not(.is-mob) .ins>button{
     });
     deepSlides.forEach(ds => finalSlides.push(ds));
 
+    const slideRebalRule = {
+      id: "s_mvp_rebal", on: true, step: "MVP펀드",
+      note: "수익률 기준(감정) vs 기간 기준(규칙) 리밸런싱 비교: 혼자 투자할 때의 4가지 벽(시간·정보·자신감·뚝심)을 짚고, MVP가 1·4·7·10월 날짜 기준으로 기계적 실행하는 이유를 설명합니다.",
+      html: `<section class="slide" id="s_mvp_rebal" data-label="감정 vs 규칙 리밸런싱">
+        <p class="sub r" style="--i:0">PART 02 · 혼자 투자할 때 부딪히는 4가지 벽 (시간 · 정보 · 자신감 · 뚝심)</p>
+        <h2 class="r" style="--i:1">수익률이 아니라 <span class="hl"><span class="nw">날짜</span>로</span> 리밸런싱해야 실행됩니다</h2>
+        <table class="ftbl t-zebra compact r" style="--i:2">
+          <thead><tr><th>비교 기준</th><th>수익률 기준 (감정 개입)</th><th>기간 기준 (MVP 규칙)</th></tr></thead>
+          <tbody>
+            <tr><td>조정 트리거</td><td>&ldquo;10% 오르면 팔고 내리면 사자&rdquo;</td><td><b>매년 1·4·7·10월 분기 정기 실행</b></td></tr>
+            <tr><td>상승장 대응</td><td>더 오를 것 같아 매도 미룸 → 고점 추격</td><td><b>오른 자산 비중을 기계적으로 축소</b></td></tr>
+            <tr><td>하락장 대응</td><td>더 내릴 것 같아 공포 매도 → 저점 이탈</td><td><b>내린 우량 자산을 저가에 분할 매수</b></td></tr>
+            <tr class="hero"><td><b>장기 실행 결과</b></td><td>판단 흔들림으로 <b>실행 실패 반복</b></td><td><b>감정 배제 · 일관된 분산 원칙 유지</b></td></tr>
+          </tbody>
+        </table>
+        <div class="keyline r" style="--i:3">투자 성과를 가르는 것은 판단력보다 <mark class="wsm-hl">실행력</mark>입니다 — 그래서 MVP는 날짜로 실행합니다</div>
+        <p class="fineprint r" style="--i:4">* 분기 리밸런싱은 자산배분 원칙을 유지하기 위한 운용 규칙이며, 시장 변동에 따라 원금 손실이 발생할 수 있습니다.</p>
+      </section>`
+    };
+    const slideMvp3Axis = {
+      id: "s_mvp_3axis", on: true, step: "MVP펀드",
+      note: "PART 02 클로징: 4대 위기(닷컴·서브프라임·코로나·러우전쟁) 회복 사례와 MVP 3축(언제·어디에·어떻게)으로 정리합니다.",
+      html: `<section class="slide" id="s_mvp_3axis" data-label="MVP 시스템 3축 요약">
+        <p class="sub r" style="--i:0">PART 02 · 글로벌 MVP 시스템 3축 요약</p>
+        <h2 class="r" style="--i:1">시장의 판단은 <span class="hl">MVP</span>에, 고객님은 <span class="hl"><span class="nw">본업과 납입</span>에</span> 집중하세요</h2>
+        <div class="rail c3 r" style="--i:2">
+          <div><p class="sub" style="margin-bottom:8px">01 언제</p><p class="item accent">연 4회 분기 리밸런싱</p><p class="cap">매년 <mark class="wsm-hl">1·4·7·10월 날짜 기준</mark>으로 시장 감정과 무관하게 비중을 기계적 조정합니다.</p></div>
+          <div><p class="sub" style="margin-bottom:8px">02 어디에</p><p class="item">글로벌 ETF 분산</p><p class="cap">국가·섹터·주식·채권·대체자산으로 <mark class="wsm-hl">특정 시장 쏠림 리스크를 완화</mark>합니다.</p></div>
+          <div><p class="sub" style="margin-bottom:8px">03 어떻게</p><p class="item accent">매월 적립식 분할 매수</p><p class="cap">하락장 저가 매수 효과로 <mark class="wsm-hl">변동성을 평균 매입가 인하 기회</mark>로 전환합니다.</p></div>
+        </div>
+        <div class="keyline r" style="--i:3">닷컴(-49.1% · 56개월) · 금융위기(-56.8% · 49개월) · 코로나(-33.9% · 5개월) · 긴축(-25.4% · 15개월)을 <mark class="wsm-hl">규칙·분산·적립 3축</mark>으로 통과합니다</div>
+        <p class="fineprint r" style="--i:4">* 위기별 낙폭·회복기간은 S&amp;P500 지수 과거 사례 기준이며, 미래 수익 및 원금을 보장하지 않습니다.</p>
+      </section>`
+    };
     // PART 02: 글로벌 MVP 펀드 운용
     addBase("s6", "", "PART 02 간지: 미래에셋생명 글로벌 MVP 펀드 운용 철학과 2026 Q4 전략·성과.");
     finalSlides.push(slideFunds72);
@@ -30784,6 +31575,8 @@ html.tool:not(.is-mob) .ins>button{
         });
       });
     }
+
+    finalSlides.push(slideMvp3Axis);
 
     // PART 03: 인생그래프(45~세) & 생애 활용 전략 (중복 장표 제거!)
     addBase("s10", "", "PART 03 간지: 생애 타임라인(만 45세~ 개시 가능)과 활용 전략.");
@@ -30871,6 +31664,11 @@ html.tool:not(.is-mob) .ins>button{
         if (n === 0) return "동일";
         return (n > 0 ? "+" : "-") + fmtShortUk(Math.abs(n));
       };
+      const fmtGapMan = (d) => {
+        const n = Math.abs(Math.round(d));
+        if (n === 0) return "동일";
+        return fmtShortUk(n);
+      };
       const fmtPct = (v, paid) => paid > 0 ? Math.round((v / paid) * 100) + "%" : "-";
 
       const evaluated = allPlans.map(pl => {
@@ -30892,24 +31690,22 @@ html.tool:not(.is-mob) .ins>button{
       const altB  = evaluated[1];
       const multiBest6 = evaluated.reduce((best, cur) => cur.v6 > best.v6 ? cur : best, baseP);
 
+      const mkPlanTh = (pl, idx) => `<th class="cmp-col cmp-c${idx % 4}">${pl.label}</th>`;
       const accumTh = isTwo
-        ? `<th>비교 항목</th><th>안 A · ${baseP.label}</th><th>안 B · ${altB.label}</th><th>차이 (B - A)</th>`
-        : `<th>비교 항목</th>` + evaluated.map(pl => `<th>안 ${pl.letter} · ${pl.label}</th>`).join("");
+        ? `<th class="cmp-meta-th">비교 항목</th>${mkPlanTh(baseP, 0)}${mkPlanTh(altB, 1)}<th class="cmp-diff-th">차이</th>`
+        : `<th class="cmp-meta-th">비교 항목</th>` + evaluated.map((pl, i) => mkPlanTh(pl, i)).join("");
 
       const accumRow = (title, fnVal, fnDiff, isHero, isBoldAll) => {
-        if (isTwo) {
-          const aTxt = fnVal(baseP), bTxt = fnVal(altB), dTxt = fnDiff ? fnDiff(altB, baseP) : "";
-          return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td><td>${aTxt}</td><td>${bTxt}</td><td>${isBoldAll || isHero ? `<b>${dTxt}</b>` : dTxt}</td></tr>`;
-        }
-        return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td>` +
-          evaluated.map(pl => `<td>${fnVal(pl)}</td>`).join("") + `</tr>`;
+        const cells = evaluated.map((pl, i) => `<td class="cmp-col cmp-c${i % 4}">${fnVal(pl)}</td>`).join("");
+        const diffCell = isTwo ? `<td class="cmp-diff-td">${isBoldAll || isHero ? `<b>${fnDiff ? fnDiff(altB, baseP) : ""}</b>` : (fnDiff ? fnDiff(altB, baseP) : "")}</td>` : "";
+        return `<tr${isHero ? ' class="hero"' : ''}><td class="cmp-meta-td">${isHero ? `<b>${title}</b>` : title}</td>${cells}${diffCell}</tr>`;
       };
 
       const bonusRowHtml = prodInfo.hasBonus
         ? accumRow(
             "장기유지 보너스",
             (pl) => `<b>+${fmtShortUk(pl.bns.total)}</b> (${pl.bns.pctLabel})`,
-            (b, a) => fmtDiffMan(b.bns.total - a.bns.total),
+            (b, a) => fmtGapMan(b.bns.total - a.bns.total),
             true, true
           )
         : "";
@@ -30917,16 +31713,18 @@ html.tool:not(.is-mob) .ins>button{
         ? accumRow(
             `직접설정 연 ${customRatePct}%`,
             (pl) => `${fmtShortUk(pl.vCust)} (${fmtPct(pl.vCust, pl.paid)})`,
-            (b, a) => fmtDiffMan(b.vCust - a.vCust),
+            (b, a) => fmtGapMan(b.vCust - a.vCust),
             false, true
           )
         : "";
 
-      const accumKeyline = isTwo
-        ? `연 6% 가정 시 안 B는 안 A 대비 <mark class="wsm-hl">${fmtDiffMan(altB.v6 - baseP.v6)}</mark>${prodInfo.hasBonus ? ` · 장기유지 보너스 차이는 <mark class="wsm-hl">${fmtDiffMan(altB.bns.total - baseP.bns.total)}</mark>` : ""} 차이가 발생합니다`
-        : `연 6% 가정 시 ${evaluated.length}개 안 중 <mark class="wsm-hl">안 ${multiBest6.letter} (${fmtShortUk(multiBest6.v6)})</mark>가 가장 높으며, 기준 안 A 대비 <mark class="wsm-hl">${fmtDiffMan(multiBest6.v6 - baseP.v6)}</mark> 차이가 납니다`;
+      const sorted6 = evaluated.slice().sort((a, b) => b.v6 - a.v6);
+      const hi6 = sorted6[0], lo6 = sorted6[sorted6.length - 1];
+      const accumKeyline = hi6.v6 === lo6.v6
+        ? `연 6% 가정 시 비교 조건의 예상 적립금은 <mark class="wsm-hl">${fmtShortUk(hi6.v6)}</mark>으로 동일합니다`
+        : `연 6% 가정 시 <mark class="wsm-hl">${hi6.label} (${fmtShortUk(hi6.v6)})</mark>이 가장 높으며, ${lo6.label} 대비 <mark class="wsm-hl">+${fmtShortUk(hi6.v6 - lo6.v6)}</mark>${prodInfo.hasBonus && hi6.bns.total !== lo6.bns.total ? ` · 장기유지 보너스 <mark class="wsm-hl">${fmtDiffMan(hi6.bns.total - lo6.bns.total)}</mark>` : ""} 차이가 납니다`;
 
-      const planSummaryTxt = evaluated.map(pl => `안 ${pl.letter}(${pl.label})`).join(" · ");
+      const planSummaryTxt = evaluated.map(pl => pl.label).join(" vs ");
 
       finalSlides.push({
         id: "s_cmp_accum", on: true, step: "조건비교",
@@ -30934,15 +31732,15 @@ html.tool:not(.is-mob) .ins>button{
         html: `<section class="slide" id="s_cmp_accum" data-label="조건별 적립금 비교">
           <p class="sub r" style="--i:0">${prodInfo.cat} ${prodInfo.short} · 조건 비교 시뮬레이션 (1/2) · ${cmpTargetAge}세(${cmpTotalYrs}년 경과) 기준</p>
           <h2 class="r" style="--i:1">같은 ${prodInfo.short}, <span class="hl">납입 조건과 수익률</span>에 따라 결과가 갈립니다</h2>
-          <table class="ftbl t-zebra compact r" style="--i:2">
+          <table class="ftbl cmp-tbl compact r" style="--i:2">
             <thead><tr>${accumTh}</tr></thead>
             <tbody>
-              ${accumRow("총 납입원금", (pl) => fmtShortUk(pl.paid), (b, a) => fmtDiffMan(b.paid - a.paid), false, false)}
+              ${accumRow("총 납입원금", (pl) => fmtShortUk(pl.paid), (b, a) => fmtGapMan(b.paid - a.paid), false, false)}
               ${bonusRowHtml}
-              ${accumRow("공시 연 3.75% 적립금", (pl) => `${fmtShortUk(pl.v375)} (${fmtPct(pl.v375, pl.paid)})`, (b, a) => fmtDiffMan(b.v375 - a.v375), false, false)}
-              ${accumRow("예시 연 6.0% 적립금", (pl) => `<b>${fmtShortUk(pl.v6)}</b> (${fmtPct(pl.v6, pl.paid)})`, (b, a) => fmtDiffMan(b.v6 - a.v6), true, true)}
+              ${accumRow("공시 연 3.75% 적립금", (pl) => `${fmtShortUk(pl.v375)} (${fmtPct(pl.v375, pl.paid)})`, (b, a) => fmtGapMan(b.v375 - a.v375), false, false)}
+              ${accumRow("예시 연 6.0% 적립금", (pl) => `<b>${fmtShortUk(pl.v6)}</b> (${fmtPct(pl.v6, pl.paid)})`, (b, a) => fmtGapMan(b.v6 - a.v6), true, true)}
               ${custRowHtml}
-              ${accumRow("예시 연 8.0% 적립금", (pl) => `${fmtShortUk(pl.v8)} (${fmtPct(pl.v8, pl.paid)})`, (b, a) => fmtDiffMan(b.v8 - a.v8), false, true)}
+              ${accumRow("예시 연 8.0% 적립금", (pl) => `${fmtShortUk(pl.v8)} (${fmtPct(pl.v8, pl.paid)})`, (b, a) => fmtGapMan(b.v8 - a.v8), false, true)}
             </tbody>
           </table>
           <div class="keyline r" style="--i:3">${accumKeyline}</div>
@@ -30969,13 +31767,12 @@ html.tool:not(.is-mob) .ins>button{
           steps: pl.bns.items.length ? pl.bns.items.map(x => x.when.split(" ")[0]).join("·") : "미해당"
         }));
         const vTh = isTwo
-          ? `<th>활용 · 수령 기준</th><th>안 A · ${baseP.label}</th><th>안 B · ${altB.label}</th><th>차이 (B - A)</th>`
-          : `<th>활용 · 수령 기준</th>` + evaluated.map(pl => `<th>안 ${pl.letter} · ${pl.label}</th>`).join("");
+          ? `<th class="cmp-meta-th">활용 · 수령 기준</th>${mkPlanTh(baseP, 0)}${mkPlanTh(altB, 1)}<th class="cmp-diff-th">차이</th>`
+          : `<th class="cmp-meta-th">활용 · 수령 기준</th>` + evaluated.map((pl, i) => mkPlanTh(pl, i)).join("");
         const vRow = (title, fnVal, fnDiff, isHero) => {
-          if (isTwo) {
-            return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td><td>${fnVal(vulEval[0])}</td><td>${fnVal(vulEval[1])}</td><td><b>${fnDiff(vulEval[1], vulEval[0])}</b></td></tr>`;
-          }
-          return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td>` + vulEval.map(v => `<td>${fnVal(v)}</td>`).join("") + `</tr>`;
+          const cells = vulEval.map((v, i) => `<td class="cmp-col cmp-c${i % 4}">${fnVal(v)}</td>`).join("");
+          const diffCell = isTwo ? `<td class="cmp-diff-td"><b>${fnDiff(vulEval[1], vulEval[0])}</b></td>` : "";
+          return `<tr${isHero ? ' class="hero"' : ''}><td class="cmp-meta-td">${isHero ? `<b>${title}</b>` : title}</td>${cells}${diffCell}</tr>`;
         };
 
         finalSlides.push({
@@ -30984,13 +31781,13 @@ html.tool:not(.is-mob) .ins>button{
           html: `<section class="slide" id="s_cmp_payout" data-label="생활자금·사망보장 비교">
             <p class="sub r" style="--i:0">${prodInfo.full} · 조건 비교 (2/2) · 보너스 · 생활자금 선지급 · 사망보장</p>
             <h2 class="r" style="--i:1">보너스 구간과 <span class="hl">생활자금 · 사망보장</span> 규모가 함께 달라집니다</h2>
-            <table class="ftbl t-zebra compact r" style="--i:2">
+            <table class="ftbl cmp-tbl compact r" style="--i:2">
               <thead><tr>${vTh}</tr></thead>
               <tbody>
-                ${vRow("장기유지 보너스 구간", (v) => `${v.steps} (+${fmtShortUk(v.pl.bns.total)})`, (b, a) => fmtDiffMan(b.pl.bns.total - a.pl.bns.total), false)}
-                ${vRow("생활자금 선지급 (연 6%)", (v) => `<b>월 약 ${v.liv6.toLocaleString("ko-KR")}만 원</b> (${livYrs}년)`, (b, a) => `${fmtDiffMan(b.liv6 - a.liv6)}/월`, true)}
-                ${vRow("생활자금 선지급 (연 8%)", (v) => `월 약 ${v.liv8.toLocaleString("ko-KR")}만 원 (${livYrs}년)`, (b, a) => `${fmtDiffMan(b.liv8 - a.liv8)}/월`, false)}
-                ${vRow("사망보장 유지 시 (연 6%)", (v) => `<b>예상 약 ${fmtShortUk(v.death6)}</b>`, (b, a) => fmtDiffMan(b.death6 - a.death6), true)}
+                ${vRow("장기유지 보너스 구간", (v) => `${v.steps} (+${fmtShortUk(v.pl.bns.total)})`, (b, a) => fmtGapMan(b.pl.bns.total - a.pl.bns.total), false)}
+                ${vRow("생활자금 선지급 (연 6%)", (v) => `<b>월 약 ${v.liv6.toLocaleString("ko-KR")}만 원</b> (${livYrs}년)`, (b, a) => b.liv6 === a.liv6 ? "동일" : `${fmtGapMan(b.liv6 - a.liv6)}/월`, true)}
+                ${vRow("생활자금 선지급 (연 8%)", (v) => `월 약 ${v.liv8.toLocaleString("ko-KR")}만 원 (${livYrs}년)`, (b, a) => b.liv8 === a.liv8 ? "동일" : `${fmtGapMan(b.liv8 - a.liv8)}/월`, false)}
+                ${vRow("사망보장 유지 시 (연 6%)", (v) => `<b>예상 약 ${fmtShortUk(v.death6)}</b>`, (b, a) => fmtGapMan(b.death6 - a.death6), true)}
               </tbody>
             </table>
             <div class="keyline r" style="--i:3">납입기간(7·10·15년)에 따라 <mark class="wsm-hl">85·121·181회차 보너스</mark>가 단계별로 가산되며, 노후엔 <mark class="wsm-hl">생활자금 선지급(${livRule})</mark> 또는 사망보장 유지 중 선택합니다</div>
@@ -31007,28 +31804,28 @@ html.tool:not(.is-mob) .ins>button{
           bnsM: prodInfo.hasBonus ? calcMonthlyAnnuity(pl.bns.total, cmpPayoutYrs, annRate) : 0
         }));
         const aTh = isTwo
-          ? `<th>수익률 · 수령 기준</th><th>안 A · ${baseP.label}</th><th>안 B · ${altB.label}</th><th>월 차액 (B - A)</th>`
-          : `<th>수익률 · 수령 기준</th>` + evaluated.map(pl => `<th>안 ${pl.letter} · ${pl.label}</th>`).join("");
+          ? `<th class="cmp-meta-th">수익률 · 수령 기준</th>${mkPlanTh(baseP, 0)}${mkPlanTh(altB, 1)}<th class="cmp-diff-th">월 차액</th>`
+          : `<th class="cmp-meta-th">수익률 · 수령 기준</th>` + evaluated.map((pl, i) => mkPlanTh(pl, i)).join("");
         const aRow = (title, fnVal, fnDiff, isHero, isBoldDiff) => {
-          if (isTwo) {
-            const d = fnDiff(annEval[1], annEval[0]);
-            return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td><td>${fnVal(annEval[0])}</td><td>${fnVal(annEval[1])}</td><td>${isHero || isBoldDiff ? `<b>${d}</b>` : d}</td></tr>`;
-          }
-          return `<tr${isHero ? ' class="hero"' : ''}><td>${isHero ? `<b>${title}</b>` : title}</td>` + annEval.map(v => `<td>${fnVal(v)}</td>`).join("") + `</tr>`;
+          const cells = annEval.map((v, i) => `<td class="cmp-col cmp-c${i % 4}">${fnVal(v)}</td>`).join("");
+          const d = isTwo ? fnDiff(annEval[1], annEval[0]) : "";
+          const diffCell = isTwo ? `<td class="cmp-diff-td">${isHero || isBoldDiff ? `<b>${d}</b>` : d}</td>` : "";
+          return `<tr${isHero ? ' class="hero"' : ''}><td class="cmp-meta-td">${isHero ? `<b>${title}</b>` : title}</td>${cells}${diffCell}</tr>`;
         };
         const bonusAnnRow = prodInfo.hasBonus
           ? aRow(
               "보너스 기여분 (월 환산)",
               (v) => `월 약 +${v.bnsM.toLocaleString("ko-KR")}만 (총 +${fmtShortUk(v.pl.bns.total)})`,
-              (b, a) => `${fmtDiffMan(b.bnsM - a.bnsM)}/월`,
+              (b, a) => b.bnsM === a.bnsM ? "동일" : `${fmtGapMan(b.bnsM - a.bnsM)}/월`,
               false, true
             )
           : "";
-        const bestAnn6 = annEval.reduce((best, cur) => cur.a6 > best.a6 ? cur : best, annEval[0]);
-        const diffCum6 = (isTwo ? (annEval[1].a6 - annEval[0].a6) : (bestAnn6.a6 - annEval[0].a6)) * 12 * cmpPayoutYrs;
-        const payKeyline = isTwo
-          ? `연 6% 기준 ${cmpPayoutYrs}년 누적 수령액 차이는 <mark class="wsm-hl">${fmtDiffMan(diffCum6)}</mark> — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원 · 종소세/건보료 제외</mark>로 전액 실수령합니다`
-          : `연 6% · ${cmpPayoutYrs}년 수령 시 <mark class="wsm-hl">안 ${bestAnn6.pl.letter} 월 약 ${bestAnn6.a6.toLocaleString("ko-KR")}만 원</mark> (기준 안 A 대비 누적 ${fmtDiffMan(diffCum6)}) — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원</mark>으로 실수령합니다`;
+        const sortedAnn6 = annEval.slice().sort((a, b) => b.a6 - a.a6);
+        const hiAnn6 = sortedAnn6[0], loAnn6 = sortedAnn6[sortedAnn6.length - 1];
+        const diffCum6 = (hiAnn6.a6 - loAnn6.a6) * 12 * cmpPayoutYrs;
+        const payKeyline = diffCum6 > 0
+          ? `연 6% · ${cmpPayoutYrs}년 수령 시 <mark class="wsm-hl">${hiAnn6.pl.label}</mark> 기준 <mark class="wsm-hl">월 약 ${hiAnn6.a6.toLocaleString("ko-KR")}만 원</mark> (${loAnn6.pl.label} 대비 누적 +${fmtShortUk(diffCum6)}) — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원</mark>으로 실수령합니다`
+          : `연 6% · ${cmpPayoutYrs}년 수령 시 <mark class="wsm-hl">월 약 ${hiAnn6.a6.toLocaleString("ko-KR")}만 원</mark> — 비과세 요건 충족 시 <mark class="wsm-hl">세금 0원 · 종소세/건보료 제외</mark>로 전액 실수령합니다`;
 
         finalSlides.push({
           id: "s_cmp_payout", on: true, step: "조건비교",
@@ -31036,12 +31833,12 @@ html.tool:not(.is-mob) .ins>button{
           html: `<section class="slide" id="s_cmp_payout" data-label="예상 월 연금액 비교">
             <p class="sub r" style="--i:0">${prodInfo.cat} ${prodInfo.short} · 조건 비교 (2/2) · ${cmpTargetAge}세 개시 · ${cmpPayoutYrs}년 수령 가정</p>
             <h2 class="r" style="--i:1">은퇴 후 매달 받는 <span class="hl">비과세 연금</span>이 이렇게 달라집니다</h2>
-            <table class="ftbl t-zebra compact r" style="--i:2">
+            <table class="ftbl cmp-tbl compact r" style="--i:2">
               <thead><tr>${aTh}</tr></thead>
               <tbody>
-                ${aRow("공시 연 3.75% 시 월 수령", (v) => `월 약 ${v.a375.toLocaleString("ko-KR")}만 원`, (b, a) => `${fmtDiffMan(b.a375 - a.a375)}/월`, false, false)}
-                ${aRow("예시 연 6.0% 시 월 수령", (v) => `<b>월 약 ${v.a6.toLocaleString("ko-KR")}만 원</b>`, (b, a) => `${fmtDiffMan(b.a6 - a.a6)}/월`, true, true)}
-                ${aRow("예시 연 8.0% 시 월 수령", (v) => `월 약 ${v.a8.toLocaleString("ko-KR")}만 원`, (b, a) => `${fmtDiffMan(b.a8 - a.a8)}/월`, false, true)}
+                ${aRow("공시 연 3.75% 시 월 수령", (v) => `월 약 ${v.a375.toLocaleString("ko-KR")}만 원`, (b, a) => b.a375 === a.a375 ? "동일" : `${fmtGapMan(b.a375 - a.a375)}/월`, false, false)}
+                ${aRow("예시 연 6.0% 시 월 수령", (v) => `<b>월 약 ${v.a6.toLocaleString("ko-KR")}만 원</b>`, (b, a) => b.a6 === a.a6 ? "동일" : `${fmtGapMan(b.a6 - a.a6)}/월`, true, true)}
+                ${aRow("예시 연 8.0% 시 월 수령", (v) => `월 약 ${v.a8.toLocaleString("ko-KR")}만 원`, (b, a) => b.a8 === a.a8 ? "동일" : `${fmtGapMan(b.a8 - a.a8)}/월`, false, true)}
                 ${bonusAnnRow}
               </tbody>
             </table>
@@ -31084,7 +31881,11 @@ html.tool:not(.is-mob) .ins>button{
         label: sec.getAttribute("data-label") || ("장 " + (idx + 1)),
         step: cfgIt.step || "",
         notes: cfgIt.note || "",
-        html: sec.innerHTML
+        html: sec.innerHTML,
+        ptId: sec.id || "",
+        fundCodes: sec.getAttribute("data-fund-codes") || "",
+        fundWeights: sec.getAttribute("data-fund-weights") || "",
+        isVarPt: true
       };
     });
   };
@@ -31187,7 +31988,7 @@ html.tool:not(.is-mob) .ins>button{
     const n = (rawHtml.match(/<section[^>]*class="[^"]*\bslide\b/g) || []).length;
     const res = W.insertDeckAfter({
       html: wrapStageHtml(rawHtml), slides: slidesCfg, afterId: curS ? curS.id : "",
-      msg: `${stage} ${n}장을 지금 장 뒤에 추가했어요` + (cv ? " · 표지는 간지로 바꿨어요" : "") + ". ⌘/Ctrl+Z로 되돌릴 수 있어요."
+      msg: `${stage} ${n}장을 지금 장 뒤에 추가했어요` + (cv ? " · 표지는 간지로 바꿨어요" : "") + "."
     });
     if (!res) return;
     if (stage === "PT") {
@@ -31223,7 +32024,13 @@ html.tool:not(.is-mob) .ins>button{
       '</div>' +
       '<div class="db-subpanel" id="db-subpanel" hidden></div>';
 
-    stList.parentNode.insertBefore(sec, stList);
+    const dbSlot = dlg.querySelector(".st-db-slot");
+    if (dbSlot) {
+      sec.classList.add("in-slot");
+      dbSlot.appendChild(sec);
+    } else {
+      stList.parentNode.insertBefore(sec, stList);
+    }
 
     const subEl = sec.querySelector("#db-subpanel");
     let activeTab = "";
@@ -31233,8 +32040,17 @@ html.tool:not(.is-mob) .ins>button{
     const apFlow = { open: true, ed: { off: {}, titles: {}, html: {} } };
     const otState = { checked: { start: true, basic: true, isa: true, taxq: true, taxnq: true, port: true, end: true }, ed: { off: {}, html: {} }, flowOpen: true, fp: null };
 
+    const dbImpBtn = dlg.querySelector('[data-st="import-db"]');
+    const trSec = dlg.querySelector('[data-stsec="transfer"]');
+    const stFoot = dlg.querySelector('.st-foot');
     function renderSub() {
       sec.querySelectorAll(".db-st-btn").forEach(b => b.classList.toggle("on", b.dataset.dbst === activeTab));
+      [dbImpBtn, trSec, stList, stFoot].forEach(el => {
+        if (!el) return;
+        el.hidden = !!activeTab;
+        el.style.display = activeTab ? "none" : "";
+      });
+      sec.style.marginBottom = activeTab ? "0" : "";
       if (!activeTab) { subEl.hidden = true; return; }
       subEl.hidden = false;
       subEl.removeAttribute("hidden");
@@ -32726,5 +33542,251 @@ button.lw-top:hover{text-decoration-color:#0E2A47}
   html.fit:not(.pm) #deck>.slide:not(.cur):not(.edcur){content-visibility:auto;contain-intrinsic-size:auto 720px}
 }
 </style>
+
+<style id="wsm-csel-css">
+select:not([multiple]):not([size]){
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  background-color:#fff!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23475569' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 9px center!important;
+  background-size:12px 12px!important;
+  padding-right:28px!important;
+  border:1px solid #CBD5E1!important;
+  border-radius:7px!important;
+  color:#0F172A!important;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif!important;
+  font-weight:700!important;
+  cursor:pointer!important;
+  transition:border-color .14s,background-color .14s,box-shadow .14s!important;
+}
+select:not([multiple]):not([size]):hover{
+  border-color:#94A3B8!important;
+  background-color:#F8FAFC!important;
+}
+select:not([multiple]):not([size]):focus,
+select:not([multiple]):not([size]).wsm-csel-open{
+  outline:none!important;
+  border-color:#0A3A78!important;
+  box-shadow:0 0 0 2px rgba(10,58,120,.12)!important;
+  background-color:#fff!important;
+}
+.wsm-csel-menu{
+  position:fixed;
+  z-index:2147483645;
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:10px;
+  padding:5px;
+  box-shadow:0 14px 36px rgba(15,23,42,.16);
+  overflow-y:auto;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  box-sizing:border-box;
+  animation:wsmDlgFade .1s ease-out;
+}
+.wsm-csel-grp{
+  padding:7px 10px 4px;
+  font-size:11.5px;
+  font-weight:800;
+  color:#64748B;
+  letter-spacing:-.01em;
+}
+.wsm-csel-opt{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+  border:0;
+  background:transparent;
+  text-align:left;
+  font:inherit;
+  font-size:13.5px;
+  font-weight:500;
+  line-height:1.38;
+  color:#1E293B;
+  padding:8px 12px 8px 30px;
+  border-radius:7px;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.wsm-csel-opt:hover,.wsm-csel-opt.hi{
+  background:#F8FAFC;
+  color:#0F172A;
+}
+.wsm-csel-opt.sel{
+  background:#EFF6FF;
+  color:#0A3A78;
+  font-weight:700;
+}
+.wsm-csel-opt.dis{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.wsm-csel-chk{
+  position:absolute;
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+  width:13px;
+  height:13px;
+  color:#0A3A78;
+}
+</style>
+<script id="wsm-csel-js">
+(function(){
+  if (window.__wsmCselInit) return;
+  window.__wsmCselInit = true;
+  var menu = null, curSel = null, hiIdx = -1;
+
+  function closeMenu(){
+    if (menu && menu.parentNode) menu.parentNode.removeChild(menu);
+    menu = null;
+    if (curSel) curSel.classList.remove('wsm-csel-open');
+    curSel = null;
+    hiIdx = -1;
+  }
+
+  function isEligible(el){
+    return !!(el && el.tagName === 'SELECT' && !el.disabled && !el.multiple && !(el.size && el.size > 1));
+  }
+
+  function pickOption(sel, val){
+    var changed = sel.value !== val;
+    sel.value = val;
+    closeMenu();
+    try { sel.focus({ preventScroll: true }); } catch(_) { try { sel.focus(); } catch(_){} }
+    if (changed) {
+      sel.dispatchEvent(new Event('input', { bubbles: true }));
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
+  function setHi(idx){
+    if (!menu) return;
+    var btns = menu.querySelectorAll('.wsm-csel-opt:not(.dis)');
+    if (!btns.length) return;
+    hiIdx = (idx + btns.length) % btns.length;
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('hi', i === hiIdx);
+    btns[hiIdx].scrollIntoView({ block: 'nearest' });
+  }
+
+  function openMenu(sel){
+    if (curSel === sel && menu) { closeMenu(); return; }
+    closeMenu();
+    curSel = sel;
+    sel.classList.add('wsm-csel-open');
+
+    menu = document.createElement('div');
+    menu.className = 'wsm-csel-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('data-gen', '');
+
+    var chkSvg = '<svg class="wsm-csel-chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-6.8"/></svg>';
+
+    function appendOpt(opt){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wsm-csel-opt' + (opt.selected ? ' sel' : '') + (opt.disabled ? ' dis' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', opt.selected ? 'true' : 'false');
+      btn.dataset.val = opt.value;
+      btn.innerHTML = (opt.selected ? chkSvg : '') + '<span></span>';
+      btn.querySelector('span').textContent = opt.textContent || opt.label || '';
+      if (!opt.disabled) {
+        btn.addEventListener('mousedown', function(ev){
+          ev.preventDefault();
+          ev.stopPropagation();
+          pickOption(sel, opt.value);
+        });
+      }
+      menu.appendChild(btn);
+    }
+
+    var children = sel.children;
+    for (var i = 0; i < children.length; i++) {
+      var ch = children[i];
+      if (ch.tagName === 'OPTGROUP') {
+        var g = document.createElement('div');
+        g.className = 'wsm-csel-grp';
+        g.textContent = ch.label || '';
+        menu.appendChild(g);
+        for (var j = 0; j < ch.children.length; j++) {
+          if (ch.children[j].tagName === 'OPTION') appendOpt(ch.children[j]);
+        }
+      } else if (ch.tagName === 'OPTION') {
+        appendOpt(ch);
+      }
+    }
+
+    document.body.appendChild(menu);
+
+    var r = sel.getBoundingClientRect();
+    var minW = Math.max(Math.round(r.width), 160);
+    menu.style.minWidth = minW + 'px';
+    menu.style.maxWidth = Math.min(360, window.innerWidth - 20) + 'px';
+
+    var spaceBelow = window.innerHeight - r.bottom - 12;
+    var spaceAbove = r.top - 12;
+    var naturalH = menu.scrollHeight + 4;
+    var openUp = (spaceBelow < Math.min(naturalH, 220)) && (spaceAbove > spaceBelow);
+    var maxH = Math.max(120, Math.min(300, openUp ? spaceAbove : spaceBelow));
+    menu.style.maxHeight = maxH + 'px';
+
+    var mh = Math.min(naturalH, maxH);
+    var top = openUp ? Math.max(8, r.top - mh - 4) : Math.min(window.innerHeight - mh - 8, r.bottom + 4);
+    var mw = menu.offsetWidth;
+    var left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left));
+    menu.style.top = Math.round(top) + 'px';
+    menu.style.left = Math.round(left) + 'px';
+
+    var selBtn = menu.querySelector('.wsm-csel-opt.sel');
+    if (selBtn) selBtn.scrollIntoView({ block: 'nearest' });
+  }
+
+  document.addEventListener('mousedown', function(e){
+    if (menu && menu.contains(e.target)) return;
+    var sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (isEligible(sel)) {
+      e.preventDefault();
+      e.stopPropagation();
+      openMenu(sel);
+      return;
+    }
+    if (menu) closeMenu();
+  }, true);
+
+  document.addEventListener('keydown', function(e){
+    if (menu && curSel) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); setHi(hiIdx + 1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); setHi(hiIdx < 0 ? 0 : hiIdx - 1); return; }
+      if (e.key === 'Enter' || e.key === ' ') {
+        var btns = menu.querySelectorAll('.wsm-csel-opt:not(.dis)');
+        if (hiIdx >= 0 && btns[hiIdx]) {
+          e.preventDefault(); e.stopPropagation();
+          pickOption(curSel, btns[hiIdx].dataset.val);
+        } else {
+          e.preventDefault(); e.stopPropagation(); closeMenu();
+        }
+        return;
+      }
+    } else if (isEligible(document.activeElement)) {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); e.stopPropagation();
+        openMenu(document.activeElement);
+      }
+    }
+  }, true);
+
+  window.addEventListener('resize', closeMenu);
+  document.addEventListener('scroll', function(e){
+    if (menu && e.target !== menu && !(menu.contains && menu.contains(e.target))) closeMenu();
+  }, true);
+})();
+</script>
 </body>
 </html>
