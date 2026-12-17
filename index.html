@@ -8514,7 +8514,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           html:'<p class="sub r" style="--i:0">보험료는 어디에 쓰이나요 · 단위 월 보험료</p>'+
                '<h2 class="r" style="--i:1">'+(pct[topI]>=50?'보험료의 절반 이상이 <span class="hl">'+esc(sc(top.k))+'</span>에 배정되어 있습니다':'보험료 비중이 가장 큰 영역은 <span class="hl">'+esc(sc(top.k))+'</span>입니다')+'</h2>'+
                '<div class="blk-chart r" style="--i:2" data-block="chart" data-spec="'+esc(JSON.stringify(spec))+'"></div>'+
-               '<div class="keyline r" style="--i:3">'+catArr.map(function(c,i){ return i===topI?'<b>'+esc(sc(c.k))+' '+pct[i]+'%</b>':esc(sc(c.k))+' '+pct[i]+'%'; }).join(' · ')+'</div>'});
+               '<div class="keyline r" style="--i:3">'+catArr.map(function(c,i){ return i===topI?'<mark class="wsm-hl">'+esc(sc(c.k))+' '+pct[i]+'%</mark>':esc(sc(c.k))+' '+pct[i]+'%'; }).join(' · ')+'</div>'});
       }
       /* 영역마다: 파트 구분 장 → 세부 묶음(진단비 · 치료비 · 수술 …)별 표 */
       var SUBS=[[],
@@ -8917,6 +8917,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     }
     return {gen:gen, cycle:cycle, startDate:startFmt, endDate:endFmt, rejoinDate:rejoinDate, rejoinYear:cycle>0?sy+cycle:null, insurer:lrCleanInsurer(insurer||''), product:lrShortProd(product||'')};
   }
+  /* 재가입 주기 없는 1세대 구실손 · 2세대 초기(전기) 실손 판별 (1~5종 종수술 강제 어필 제외 대상) */
+  function isNoRejoinSilson(sil){
+    return !!(sil && sil.cycle===0 && /1세대|2세대\s*초기/.test(sil.gen||''));
+  }
   function beforeAfterSlides(rowsA,rowsB){
     var ra=normRows(rowsA), rb=normRows(rowsB); if(ra.length<2||rb.length<2) return [];
     var P=proposalItems(ra[0],ra.slice(1)), G=gapItems(rb[0],rb.slice(1)), lines=[], cmn=commonParen(P.items);
@@ -8946,6 +8950,18 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
   var LR_CAT_ORDER=['사망/장해','암진단/치료','뇌/심장진단','수술','입원','치매/간병','실손의료비','치아/기타'];
   var LR_CORE_CATS=['암진단/치료','뇌/심장진단','수술','실손의료비'];
   var LR_OPT_CATS=['사망/장해','치매/간병','입원','치아/기타'];
+  /* 이차암·소액암(유사암)·일반 질병/재해수술은 핵심 보완 및 충족률 산출에서 제외하고 선택 영역 참고로 분류 */
+  function isLrOptItem(it){
+    if(!it) return false;
+    var nm=sqz(it.nm||'');
+    if(/이차암|소액암|유사암/.test(nm)) return true;
+    if(/질병수술|재해수술|상해수술/.test(nm)&&!/뇌|심장|허혈|혈관|암/.test(nm)) return true;
+    return false;
+  }
+  function isLrCoreItem(it, coreCats){
+    if(!it||isLrOptItem(it)) return false;
+    return (coreCats||LR_CORE_CATS).indexOf(it.cat)>-1;
+  }
   var LR_CAT_SHORT={'사망/장해':'사망 · 장해','암진단/치료':'암 진단 · 치료','뇌/심장진단':'뇌 · 심장','수술':'수술','입원':'입원 · 통원','치매/간병':'치매 · 간병','실손의료비':'실손의료비','치아/기타':'치아 · 기타'};
   var LR_INSURER_RE=/^(미래에셋생명|삼성생명|삼성화재|한화생명|한화손해보험(?:\([^)]+\))?|교보생명|신한라이프(?:\([^)]+\))?|KB손해보험(?:\([^)]+\))?|KB라이프(?:\([^)]+\))?|KB생명|DB손해보험(?:\([^)]+\))?|DB손해(?:\([^)]+\))?|DB생명(?:\([^)]+\))?|현대해상|메리츠화재|흥국생명|흥국화재|동양생명|농협생명|농협손해(?:보험)?|NH농협\S*|라이나생명|AIA생명|처브라이프|푸본현대생명|KDB생명|ABL생명|iM라이프|DGB생명|하나생명|하나손해(?:보험)?|롯데손해(?:보험)?|MG손해(?:보험)?|수협공제|우체국|신협|새마을금고|캐롯손해\S*|AXA손해\S*)\s+(.+)$/;
 
@@ -9603,7 +9619,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     if(!items.length) items=(lr.items||[]).slice();
     if(!items.length) return [];
 
-    var isCore=function(x){ return CORE_CATS.indexOf(x.cat)>-1; };
+    var isCore=function(x){ return isLrCoreItem(x, CORE_CATS); };
     var okItems=items.filter(function(x){ return x.st==='충분'; });
     var midItems=items.filter(function(x){ return x.st==='보통'; });
     var lowItems=items.filter(function(x){ return x.st==='부족'; });
@@ -9616,9 +9632,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     var who=(lr.customer?lr.customer+'님':'고객님');
     var hasPension=(lr.pensions&&lr.pensions.length>0);
 
-    // Category statistics (average capped coverage ratio)
-    var catStats=LR_CAT_ORDER.map(function(ck){
-      var list=items.filter(function(x){ return x.cat===ck; });
+    // Category statistics (average capped coverage ratio; 수술 영역은 뇌·심장 / 암 / 종(질병·재해) 3축 분리)
+    var calcCatStat=function(key, name, core, list){
       var cOk=list.filter(function(x){ return x.st==='충분'; }).length;
       var cMid=list.filter(function(x){ return x.st==='보통'; }).length;
       var cLow=list.filter(function(x){ return x.st==='부족'; }).length;
@@ -9626,19 +9641,54 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         if(x.need<=0) return a+(x.have>0?1:0);
         return a+Math.min(1,Math.max(0,x.have/x.need));
       },0)/list.length*100):0;
-      return {key:ck, name:LR_CAT_SHORT[ck]||ck, core:CORE_CATS.indexOf(ck)>-1, total:list.length, ok:cOk, mid:cMid, low:cLow, score:score, list:list};
-    }).filter(function(c){ return c.total>0&&!(HEALTH&&c.key==='실손의료비'); });
+      return {key:key, name:name, core:core, total:list.length, ok:cOk, mid:cMid, low:cLow, score:score, list:list};
+    };
+    var catStats=[], hasSurgSplit=false;
+    LR_CAT_ORDER.forEach(function(ck){
+      if(HEALTH&&ck==='실손의료비') return;
+      var list=items.filter(function(x){ return x.cat===ck; });
+      if(!list.length) return;
+      if(ck==='암진단/치료'){
+        var coreCan=list.filter(function(x){ return !isLrOptItem(x); });
+        if(coreCan.length) list=coreCan;
+      }
+      if(ck==='수술'){
+        var coreSurg=list.filter(function(x){ return !isLrOptItem(x); });
+        var sCv=coreSurg.filter(function(x){ return /뇌|심장|허혈|혈관|심근|순환/.test(x.nm||''); });
+        var sCan=coreSurg.filter(function(x){ return /암/.test(x.nm||'')&&!/뇌|심장|허혈|혈관|심근|순환/.test(x.nm||''); });
+        var subDefs=[
+          ['수술_뇌심','뇌 · 심장 수술',sCv],
+          ['수술_암','암 수술',sCan]
+        ].filter(function(d){ return d[2].length>0; });
+        if(subDefs.length>=1){
+          hasSurgSplit=subDefs.length>=2;
+          subDefs.forEach(function(d){ catStats.push(calcCatStat(d[0], d[1], true, d[2])); });
+          return;
+        }
+        return;
+      }
+      catStats.push(calcCatStat(ck, LR_CAT_SHORT[ck]||ck, CORE_CATS.indexOf(ck)>-1, list));
+    });
 
-    var strongCats=catStats.slice().sort(function(a,b){ return b.score-a.score; }).filter(function(c){ return c.score>=50; });
-    var weakCoreCats=catStats.filter(function(c){ return c.core&&c.low>0; }).sort(function(a,b){ return a.score-b.score; });
-    var topCat=catStats.slice().sort(function(a,b){ return b.score-a.score; })[0];
+    var strongRank=function(a,b){
+      var aFull=a.low===0?1:0, bFull=b.low===0?1:0;
+      if(aFull!==bFull) return bFull-aFull;
+      if(b.score!==a.score) return b.score-a.score;
+      return (b.core?1:0)-(a.core?1:0);
+    };
+    var strongCats=catStats.filter(function(c){ return c.score>=60; }).sort(strongRank);
+    if(!strongCats.length) strongCats=catStats.filter(function(c){ return c.score>=50; }).sort(strongRank);
+    var strongTopKeys={};
+    strongCats.slice(0,2).forEach(function(c){ if(c.low===0||c.score>=70) strongTopKeys[c.key]=true; });
+    var weakCoreCats=catStats.filter(function(c){ return c.core&&c.low>0&&!strongTopKeys[c.key]; }).sort(function(a,b){ return a.score-b.score; });
+    var topCat=strongCats[0]||catStats.slice().sort(strongRank)[0];
     var weakCore=weakCoreCats[0]||null;
 
     var byNm={}; items.forEach(function(x){ byNm[sqz(x.nm)]=x; });
     var getI=function(k){ return byNm[sqz(k)]||null; };
     var out=[];
     var srcFoot='출처: 종합보장분석 리포트'+(lr.date?' ('+esc(lr.date)+' 기준)':'');
-    var exclNote='사망 · 후유장해 · 치매 · 간병 · 입원 · 치아 제외';
+    var exclNote='사망 · 후유장해 · 치매 · 간병 · 입원 · 치아 · 이차암 · 소액암 · 일반수술 제외';
 
     // 1. 표지 (dark)
     var covTag='종합 보장 분석'+(lr.date?' · '+lr.date:'');
@@ -9710,30 +9760,37 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       });
     }
 
-    // 4. 8대 영역별 충족률 차트 (step: 종합 진단)
+    // 4. 8대 영역별 충족률 차트 (step: 종합 진단, 수술 3축 분리 반영)
     if(catStats.length>=3){
-      var hiIdx=0; catStats.forEach(function(c,i){ if(c.score>catStats[hiIdx].score) hiIdx=i; });
+      var hiIdx=0;
+      if(topCat){
+        var tIdx=catStats.findIndex(function(c){ return c.key===topCat.key; });
+        if(tIdx>=0) hiIdx=tIdx;
+      }
       if(weakCore && !(topCat && topCat.score>=50)){
-        var wIdx=catStats.findIndex(function(c){ return c.name===weakCore.name; });
+        var wIdx=catStats.findIndex(function(c){ return c.key===weakCore.key; });
         if(wIdx>=0) hiIdx=wIdx;
       }
-      var spec={type:'progress', hi:hiIdx+1, mute:true, max:100, h:285,
+      var chartH=catStats.length>=9?315:285;
+      var spec={type:'progress', hi:hiIdx+1, mute:true, max:100, h:chartH,
         labels:catStats.map(function(c){ return c.name; }),
         series:[{name:'충족률', values:catStats.map(function(c){ return c.score; }), raw:catStats.map(function(c){ return c.score+'%'; })}]};
-      var lrEun=function(s){ var c=String(s||'').trim(); var cd=c?c.charCodeAt(c.length-1):0; return (cd>=0xAC00&&cd<=0xD7A3&&(cd-0xAC00)%28===0)?'는':'은'; };
+      var lrEun=function(s){ var c=String(s||'').replace(/\([^)]*\)/g,'').trim(); var cd=c?c.charCodeAt(c.length-1):0; return (cd>=0xAC00&&cd<=0xD7A3&&(cd-0xAC00)%28===0)?'는':'은'; };
       var mixH2;
       if(!weakCore) mixH2=''+CORE_NM+' 영역이 <span class="hl">고르게 잘 갖춰져</span> 있습니다';
-      else if(topCat&&topCat.score>=50) mixH2='<span class="hl">'+esc(topCat.name)+'</span>'+lrEun(topCat.name)+' 탄탄하고, <span class="hl">'+esc(weakCore.name)+'</span> 보완을 봅니다';
+      else if(topCat&&topCat.score>=50) mixH2='<span class="nw"><span class="hl">'+esc(topCat.name)+'</span>'+lrEun(topCat.name)+'</span> 탄탄하고, <span class="hl">'+esc(weakCore.name)+'</span> 보완을 봅니다';
       else mixH2='핵심 영역 중 <span class="hl">'+esc(weakCore.name)+'</span>부터 채워야 합니다';
       var strTxt=strongCats.length?strongCats.slice(0,2).map(function(c){ return esc(c.name)+'('+c.score+'%)'; }).join(' · '):'기존 핵심 담보 보유';
-      var wkTxt=weakCoreCats.length?weakCoreCats.slice(0,3).map(function(c){ return esc(c.name); }).join(' · '):''+CORE_NM+' 영역 충족';
+      var wkTxt=weakCoreCats.length?weakCoreCats.slice(0,3).map(function(c){ return esc(c.name)+'('+c.score+'%)'; }).join(' · '):''+CORE_NM+' 영역 충족';
+      var subLbl=(HEALTH?'보장 영역별 충족률':'8대 보장 영역별 충족률')+(hasSurgSplit?' (뇌·심 · 암 수술 분리)':'')+' · 권장금액 대비';
+      var surgNote=' · 이차암·소액암·일반(질병·재해) 수술은 선택 영역으로 분리';
       out.push({dark:false, kind:'catmix', label:'영역별 충족률', step:'종합 진단',
-        notes:(HEALTH?'보장 영역별':'8대 영역별')+' 권장금액 대비 평균 충족률입니다. 잘 갖춰진 영역을 유지하면서 '+CORE_NM+'('+CORE_LIST+') 중 부족한 구간을 우선 점검합니다.',
-        html:'<p class="sub r" style="--i:0">'+(HEALTH?'보장 영역별 충족률':'8대 보장 영역별 충족률')+' · 권장금액 대비</p>'+
+        notes:(HEALTH?'보장 영역별':'8대 영역별')+' 권장금액 대비 평균 충족률입니다.'+(hasSurgSplit?' 수술 영역은 뇌·심장 수술과 암 수술로 분리하고, 이차암·소액암·일반(질병·재해) 수술은 선택 영역으로 분리했습니다.':'')+' 잘 갖춰진 영역을 유지하면서 '+CORE_NM+'('+CORE_LIST+') 중 부족한 구간을 우선 점검합니다.',
+        html:'<p class="sub r" style="--i:0">'+subLbl+'</p>'+
              '<h2 class="r" style="--i:1">'+mixH2+'</h2>'+
              '<div class="blk-chart r" style="--i:2" data-block="chart" data-spec="'+esc(JSON.stringify(spec))+'"></div>'+
-             '<div class="keyline r" style="--i:3">강점: <b>'+strTxt+'</b> · 핵심 보완: <b>'+wkTxt+'</b></div>'+
-             '<p class="fineprint r" style="--i:4">* '+srcFoot+' · 선택 영역('+exclNote+')은 필요 시 별도 검토합니다.</p>'});
+             '<div class="keyline r" style="--i:3">강점: <mark class="wsm-hl">'+strTxt+'</mark> · 핵심 보완: <mark class="wsm-hl" data-hl="orange">'+wkTxt+'</mark></div>'+
+             '<p class="fineprint r" style="--i:4">* '+srcFoot+surgNote+' · 선택 영역('+exclNote+')은 필요 시 별도 검토합니다.</p>'});
     }
 
     // 5. 잘 준비된 보장 (강점 인정 · 유지 권장, step: 잘된 보장, 모든 영역 충분 항목 칭찬)
@@ -9800,8 +9857,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         recs.push({t:'뇌 · 심장 진단비 한도 보강', d:bhLow.slice(0,2).map(function(x){ return x.nm+'('+lrFmtMan(Math.abs(x.gap))+' 부족)'; }).join(', ')+' 구간을 보완합니다'});
       }
 
-      var cGen=getI('일반암진단'), cHi=getI('고액암진단'), cSec=getI('이차암진단'), cSm=getI('소액암진단'), cTgt=getI('표적항암약물치료비'), cRad=getI('항암방사선치료비');
-      var cLowAll=[cGen,cHi,cSec,cSm,cTgt,cRad].filter(function(x){ return x&&x.st==='부족'; });
+      var cGen=getI('일반암진단'), cHi=getI('고액암진단'), cTgt=getI('표적항암약물치료비'), cRad=getI('항암방사선치료비');
+      var cLowAll=[cGen,cHi,cTgt,cRad].filter(function(x){ return x&&x.st==='부족'; });
       if(cGen&&cGen.st==='부족'){
         recs.push({t:'일반암 진단비 보강', d:'현재 '+lrFmtMan(cGen.have)+'으로 권장 기준('+lrFmtMan(cGen.need)+') 대비 '+lrFmtMan(Math.abs(cGen.gap))+' 보완이 필요합니다'});
       } else if(cLowAll.length){
@@ -9810,7 +9867,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 
       var surgLow=coreLow.filter(function(x){ return x.cat==='수술'; });
       if(surgLow.length){
-        recs.push({t:'질병 · 3대 질환 수술비 보완', d:surgLow.slice(0,2).map(function(x){ return x.nm; }).join(' · ')+(surgLow.length>2?' 외 '+(surgLow.length-2)+'건':'')+' 구간을 보강해 반복 수술 리스크에 대비합니다'});
+        recs.push({
+          t:'뇌·심 · 암 수술비 보완',
+          d:surgLow.slice(0,2).map(function(x){ return x.nm+(x.have===0?'(0원)':''); }).join(' · ')+(surgLow.length>2?' 외 '+(surgLow.length-2)+'건':'')+' 구간을 보강해 3대 질병 반복 수술 리스크에 대비합니다'
+        });
       }
 
       var topN=recs.slice(0,3);
@@ -9858,7 +9918,9 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
     out.push(cvScopeSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
     out.push(cvCaseSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
     out.push(cvTxSlide({step:'보완 방향', srcFoot:srcFoot, bItems:items}));
-    // 8-A3. 1~5종 대표 수술 예시 (수술 부족 시 기본 ON)
+    // 8-A3a. 수술 정밀 점검 2장 (1장: 뇌·심장 vs 암 수술 / 2장: 실손의료비 x 1~5종 종 수술)
+    surgDetailSlides({step:'보완 방향', srcFoot:srcFoot, bItems:items, silson:lr.silson}).forEach(function(sl){ out.push(sl); });
+    // 8-A3b. 1~5종 대표 수술 예시 (수술 부족 시 기본 ON)
     out.push(surgTierGuideSlide({step:'보완 방향', srcFoot:srcFoot}));
     // 8-A4. 권역별 상급종합병원 지도 (v170: 기본 OFF, 카드 필터로 제외)
     out.push(tertiaryHospMapSlide({step:'보완 방향', srcFoot:srcFoot}));
@@ -9873,7 +9935,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           return '<tr><td>'+esc(x.nm)+'</td><td class="num">'+esc(lrFmtMan(x.need))+'</td><td class="num"><b>'+esc(hTxt)+'</b></td><td class="num">'+esc(lrFmtMan(x.gap))+'</td></tr>';
         }).join('');
         out.push({dark:false, kind:'opt_detail', label:'선택 참고 영역'+tg, step:'보완 방향',
-          notes:'사망·후유장해·치매·간병·입원·치아 영역 참고 표입니다. 필수 보완이 아니라 가족 상황과 필요에 따라 선택 검토합니다.',
+          notes:'사망·후유장해·치매·간병·입원·치아 및 이차암·소액암·일반(질병·재해) 수술 참고 표입니다. 필수 보완이 아니라 가족 상황과 필요에 따라 선택 검토합니다.',
           html:'<p class="sub r" style="--i:0">선택 검토 참고 · '+exclNote+tg+'</p>'+
                '<h2 class="r" style="--i:1"><span class="hl">선택 영역</span>은 필요에 따라 참고하십시오</h2>'+
                '<table class="ftbl t-zebra r" style="--i:2"><thead><tr><th>보장항목</th><th class="num">권장 기준</th><th class="num">현재 가입</th><th class="num">차이</th></tr></thead><tbody>'+trs+'</tbody></table>'+
@@ -9881,46 +9943,69 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       });
     }
 
-    // 8-C. M-케어 맞춤 예상 보완 견적 (3안 비교) 및 상령일 · 가입 지연 비용 (20~65세 & 성별 확인 시 자동 생성)
+    // 8-C. M-케어 맞춤 예상 보완 견적 (1안 부족 맞춤 · 2안 연령 표준 핵심) 및 상령일 · 가입 지연 비용
     var mSex=(lr.gender==='여'||lr.gender==='남')?lr.gender:'';
     var mAge=lr.age||0;
     if(mSex && mAge>=20 && mAge<=65 && coreLowN>0){
       var plans3=mcareBuild3Plans(mSex, mAge, coreLow);
-      if(plans3 && plans3.gap && plans3.std && plans3.full){
-        var gapDesc='주계약·납면 + 부족 핵심 '+(plans3.gapNames.length?plans3.gapNames.slice(0,2).map(function(s){ return s.replace(/질환진단|증진단|진단$/,''); }).join('·')+(plans3.gapNames.length>2?' 등':''):'진단')+' + 1~5종 수술';
-        var stdDesc='1안 + 3대 핵심진단 기본세트 + 표적·첨단방사선 ('+plans3.std.cnt+'개 특약)';
-        var fullDesc=mSex+'성 제시용 전체 ('+plans3.full.cnt+'개 특약 · 암통합케어·뇌심확장·간병 포함)';
-        var estRows=
-          '<tr><td><b>1안 · 부족 공백 맞춤</b></td><td>'+esc(gapDesc)+'</td><td class="num"><b>'+comma(plans3.gap.total)+'원</b></td></tr>'+
-          '<tr class="hero"><td><b>2안 · 표준 실속 보완</b></td><td>'+esc(stdDesc)+'</td><td class="num"><b>'+comma(plans3.std.total)+'원</b></td></tr>'+
-          '<tr><td><b>3안 · 종합 풀 보강</b></td><td>'+esc(fullDesc)+'</td><td class="num"><b>'+comma(plans3.full.total)+'원</b></td></tr>';
+      if(plans3 && plans3.gap && plans3.std){
+        var gap0=plans3.gap.total, std0=plans3.std.total;
+        var noRejM=isNoRejoinSilson(lr.silson);
+        var gapCoreList=plans3.gapNames.length
+          ?plans3.gapNames.slice(0,4).map(function(s){ return s.replace(/질환진단|증진단|치료비|진단$/,''); }).join(' · ')+(plans3.gapNames.length>4?' 외 '+(plans3.gapNames.length-4)+'건':'')
+          :'일반암 · 뇌혈관 · 허혈성 기본 진단';
+        var gapIdx=[
+          ['01','기본 · 납입면제','주계약(무해지) · 3대질병·80%장해 납입면제W'],
+          ['02','부족 핵심 보완','<mark class="wsm-hl">'+esc(gapCoreList)+'</mark> 부족 구간 직접 보강'],
+          ['03','수술 보강',noRejM?'필요 시 1~5종 수술 선택 조정':'1~5종 정액 수술비 포함 (실손 전환 대비)']
+        ];
+        var stdIdx=[
+          ['01','기본 · 납입면제','주계약(무해지) · 3대질병·80%장해 납입면제W'],
+          ['02','3대 핵심 진단','<mark class="wsm-hl">일반암·고액암 · 뇌혈관·허혈성·뇌출혈·급성심근경색</mark> 표준 세트'],
+          ['03','고액 항암 치료','표적항암약물 · 세기조절·양성자·중입자 첨단 방사선'],
+          ['04','수술 안전망',noRejM?'핵심 수술 중심 구성 (1~5종 선택 가능)':'1~5종 정액 수술비 포함 (일상~중증 반복 보장)']
+        ];
+        var mkIdxList=function(arr){
+          return '<ol class="mc2-idx">'+arr.map(function(r){
+            return '<li><span class="mc2-n">'+r[0]+'</span><div><b>'+esc(r[1])+'</b><span>'+r[2]+'</span></div></li>';
+          }).join('')+'</ol>';
+        };
         var silRef=lr.silson?(' · '+esc(lr.silson.gen)+(lr.silson.rejoinDate?'('+esc(lr.silson.rejoinDate)+' 전환)':'')):'';
-        out.push({dark:false, kind:'mcare_est', label:'예상 보완 견적 (3안)', step:'보완 방향',
-          notes:who+'('+mAge+'세·'+mSex+')의 핵심 부족 '+coreLowN+'건과 실손 전환 대비 1~5종 수술을 반영해 M-케어 연령별 실측 단가표로 산출한 3단계 참고 예상 견적입니다.',
+        out.push({dark:false, kind:'mcare_est', label:'예상 보완 견적 (1·2안)', step:'보완 방향',
+          notes:who+'('+mAge+'세·'+mSex+') 기준으로 1안은 부족 공백만 최소 보강한 금액, 2안은 이 나이에 핵심 보장을 표준으로 채웠을 때의 예상 금액대입니다. 각 안의 포함 특약을 개요식 인덱스로 비교합니다.',
           html:'<p class="sub r" style="--i:0">M-케어 맞춤 예상 견적 · '+mAge+'세 '+mSex+' 기준 (참고 예상치)</p>'+
-               '<h2 class="r" style="--i:1">부족 공백에 맞춘 <span class="hl">3단계 예상 보험료</span>입니다</h2>'+
-               '<table class="ftbl t-zebra r" style="--i:2"><thead><tr><th>보완 설계안</th><th>주요 포함 특약 (보장분석 연동)</th><th class="num">예상 월 보험료</th></tr></thead><tbody>'+estRows+'</tbody></table>'+
-               '<div class="keyline r" style="--i:3"><b>산출 기준:</b> '+esc(who)+'('+mAge+'세·'+mSex+') 핵심 부족 <b>'+coreLowN+'건</b> 보완 + 1~5종 수술'+silRef+' 반영</div>'+
+               '<h2 class="r" style="--i:1">'+mAge+'세 표준 핵심 보완은 <span class="hl">월 '+comma(std0)+'원대</span>입니다</h2>'+
+               '<div class="mc2-grid r" style="--i:2">'+
+                 '<div class="mc2-col">'+
+                   '<div class="mc2-hd"><div><span class="mc2-tag">1안 · 부족 공백 맞춤</span><p class="mc2-sub">분석지 부족 항목만 최소 보강 ('+plans3.gap.cnt+'개 특약)</p></div><p class="mc2-price">월 '+comma(gap0)+'원</p></div>'+
+                   mkIdxList(gapIdx)+
+                 '</div>'+
+                 '<div class="mc2-col hot">'+
+                   '<div class="mc2-hd"><div><span class="mc2-tag">2안 · '+mAge+'세 표준 핵심 보완</span><p class="mc2-sub"><mark class="wsm-hl" data-hl="orange">이 나이에 핵심을 표준으로 채우는 금액대</mark> ('+plans3.std.cnt+'개 특약)</p></div><p class="mc2-price">월 '+comma(std0)+'원</p></div>'+
+                   mkIdxList(stdIdx)+
+                 '</div>'+
+               '</div>'+
+               '<div class="keyline r" style="--i:3"><b>산출 기준:</b> '+esc(who)+'('+mAge+'세·'+mSex+') <mark class="wsm-hl">1안 부족 맞춤 월 '+comma(gap0)+'원</mark> · <mark class="wsm-hl" data-hl="orange">2안 '+mAge+'세 표준 핵심 월 '+comma(std0)+'원</mark>'+silRef+'</div>'+
                '<p class="fineprint r" style="--i:4">* 각 안은 기존 중복·비효율 특약 정리(배서) 및 리모델링으로 확보한 재원 범위 내에서 조정할 수 있습니다. 출처: 종합보장분석 리포트 및 M-케어 실측 단가표(상해 1급·비운전·본인 기준 참고 예상치이며 실제 보험료는 직업·병력·청약 시점 가입설계서로 확정).</p>'});
 
         if(mAge<=64){
           var a1=Math.min(65,mAge+1), a5=Math.min(65,mAge+5);
-          var std0=plans3.std.total, std1=mcareCalc(mSex,a1,plans3.selStd).total, std5=mcareCalc(mSex,a5,plans3.selStd).total;
-          var ful0=plans3.full.total, ful1=mcareCalc(mSex,a1,plans3.selFull).total, ful5=mcareCalc(mSex,a5,plans3.selFull).total;
-          var dS1=std1-std0, dS5=std5-std0, dF1=ful1-ful0, dF5=ful5-ful0;
+          var gap1=mcareCalc(mSex,a1,plans3.selGap).total, gap5=mcareCalc(mSex,a5,plans3.selGap).total;
+          var std1=mcareCalc(mSex,a1,plans3.selStd).total, std5=mcareCalc(mSex,a5,plans3.selStd).total;
+          var dG1=gap1-gap0, dG5=gap5-gap0, dS1=std1-std0, dS5=std5-std0;
           var chgLbl=lr.ageChangeDate?(' · 상령일 '+esc(lr.ageChangeDate)):'';
           var dlRows=
-            '<tr class="hero"><td><b>지금 가입 ('+mAge+'세)</b></td><td class="num"><b>'+comma(std0)+'원</b> (기준)</td><td class="num"><b>'+comma(ful0)+'원</b> (기준)</td><td>현재 보험나이 적용</td></tr>'+
-            '<tr><td>상령일 이후 ('+a1+'세)</td><td class="num">'+comma(std1)+'원 <span class="neg">(+'+comma(dS1)+'원)</span></td><td class="num">'+comma(ful1)+'원 <span class="neg">(+'+comma(dF1)+'원)</span></td><td>20년 총 +'+comma(dS1*240)+' ~ +'+comma(dF1*240)+'원</td></tr>';
+            '<tr class="hero"><td><b>지금 가입 ('+mAge+'세)</b></td><td class="num"><b>'+comma(gap0)+'원</b> (기준)</td><td class="num"><b>'+comma(std0)+'원</b> (기준)</td><td>현재 보험나이 적용</td></tr>'+
+            '<tr><td>상령일 이후 ('+a1+'세)</td><td class="num">'+comma(gap1)+'원 <span class="neg">(+'+comma(dG1)+'원)</span></td><td class="num">'+comma(std1)+'원 <span class="neg">(+'+comma(dS1)+'원)</span></td><td>20년 총 +'+comma(dG1*240)+' ~ +'+comma(dS1*240)+'원</td></tr>';
           if(a5>a1){
-            dlRows+='<tr><td>5년 뒤 가입 ('+a5+'세)</td><td class="num">'+comma(std5)+'원 <span class="neg">(+'+comma(dS5)+'원)</span></td><td class="num">'+comma(ful5)+'원 <span class="neg">(+'+comma(dF5)+'원)</span></td><td>20년 총 +'+comma(dS5*240)+' ~ +'+comma(dF5*240)+'원</td></tr>';
+            dlRows+='<tr><td>5년 뒤 가입 ('+a5+'세)</td><td class="num">'+comma(gap5)+'원 <span class="neg">(+'+comma(dG5)+'원)</span></td><td class="num">'+comma(std5)+'원 <span class="neg">(+'+comma(dS5)+'원)</span></td><td>20년 총 +'+comma(dG5*240)+' ~ +'+comma(dS5*240)+'원</td></tr>';
           }
           out.push({dark:false, kind:'mcare_est', label:'상령일 · 지연 비용', step:'보완 방향',
-            notes:'동일한 보장을 상령일 이후(+1세) 또는 5년 뒤(+5세) 가입할 때 연령 상승만으로 늘어나는 월 보험료와 20년 총납입 차액입니다.',
+            notes:'동일한 1안(부족 맞춤)·2안(연령 표준 핵심) 보장을 상령일 이후(+1세) 또는 5년 뒤(+5세) 가입할 때 연령 상승만으로 늘어나는 월 보험료와 20년 총납입 차액입니다.',
             html:'<p class="sub r" style="--i:0">가입 시점별 보험료 비교 · '+mAge+'세 '+mSex+chgLbl+'</p>'+
                  '<h2 class="r" style="--i:1">상령일 전후 <span class="hl">가입 지연 비용</span>을 비교합니다</h2>'+
-                 '<table class="ftbl t-zebra r" style="--i:2"><thead><tr><th>가입 시점</th><th class="num">2안 표준 실속 (월 차액)</th><th class="num">3안 풀 보강 (월 차액)</th><th>20년 총납입 추가 부담</th></tr></thead><tbody>'+dlRows+'</tbody></table>'+
-                 '<div class="keyline r" style="--i:3"><b>표준 실속 기준:</b> 상령일(+1세) 경과 시 20년 총 <b>+'+comma(dS1*240)+'원</b>'+(a5>a1?' · 5년 지연 시 <b>+'+comma(dS5*240)+'원</b>':'')+' 부담 증가</div>'+
+                 '<table class="ftbl t-zebra r" style="--i:2"><thead><tr><th>가입 시점</th><th class="num">1안 부족 맞춤 (월 차액)</th><th class="num">2안 '+mAge+'세 표준 핵심 (월 차액)</th><th>20년 총납입 추가 부담</th></tr></thead><tbody>'+dlRows+'</tbody></table>'+
+                 '<div class="keyline r" style="--i:3"><b>'+mAge+'세 표준 핵심(2안) 기준:</b> 상령일(+1세) 경과 시 20년 총 <mark class="wsm-hl" data-hl="orange">+'+comma(dS1*240)+'원</mark>'+(a5>a1?' · 5년 지연 시 <mark class="wsm-hl" data-hl="orange">+'+comma(dS5*240)+'원</mark>':'')+' 부담 증가</div>'+
                  '<p class="fineprint r" style="--i:4">* 출처: M-케어 연령별 실측 단가표(20년납 x 240회 단순환산 · 참고 예상치이며 실제 보험료는 직업·병력·청약 시점 가입설계서로 확정).</p>'});
         }
       }
@@ -10022,7 +10107,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
              '<div><p class="item">비과세로 지키기</p><p class="cap"><b>5년 납입 · 10년 유지</b>수익 전액 비과세(월 150만원 · 일시납 1억원 한도) · 종합소득세 미합산 · 건강보험료 미반영</p></div>'+
              '<div><p class="item accent">변액연금으로 키우기</p><p class="cap"><b>장기 투자 운용</b>투자 실적 연동으로 물가 상승에 대비 · 추가납입으로 초기 사업비 부담 완화 (원금 손실 가능)</p></div>'+
            '</div>'+
-           '<div class="keyline r" style="--i:3"><b>큰 틀 전략:</b> 은퇴 후 세금 · 건보료 방어는 비과세 · 변액연금 축으로 준비 (세부 설계는 2차 상담)</div>'+
+           '<div class="keyline r" style="--i:3"><b>큰 틀 전략:</b> 은퇴 후 세금 · 건보료 방어는 <mark class="wsm-hl">비과세 · 변액연금 축</mark>으로 준비 (세부 설계는 2차 상담)</div>'+
            '<p class="fineprint r" style="--i:4">* 출처: 소득세법 시행령(저축성보험 비과세 요건) 기준 · 변액연금은 투자 실적에 따라 원금 손실이 발생할 수 있으니 초기 사업비와 함께 확인하십시오.</p>'});
 
     // 11. 확인 및 유의사항 (step: 만기 · 정리)
@@ -10268,7 +10353,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
                '<p class="v">말 그대로 <strong>암 치료 자체</strong>에 드는 비용을 준비합니다<br><strong>표적 · 면역 · 항암약물 · 첨단 방사선</strong> 치료비 대비<br>비용 걱정으로 치료 선택이 좁아지지 않도록 보강'+txSub+'</p>'+
              '</div>'+
            '</div>'+
-           '<div class="key accent r" style="--i:3">진단금은 <b>가족의 생활을 지키는 돈</b>, 항암치료비는 <b>실제 치료를 감당하는 돈</b> — 역할이 다르므로 함께 준비합니다</div>'+
+           '<div class="key accent r" style="--i:3">진단금은 <mark class="wsm-hl">가족의 생활을 지키는 돈</mark>, 항암치료비는 <mark class="wsm-hl" data-hl="orange">실제 치료를 감당하는 돈</mark> — 역할이 다르므로 함께 준비합니다</div>'+
            '<p class="fineprint r" style="--i:4">* '+fineParts.join(' · ')+'.</p>'};
   }
 
@@ -10447,9 +10532,9 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 
     var keyTxt='';
     if(bt==='vasc'&&ht==='isch'){
-      keyTxt='뇌혈관질환·허혈성심장질환 <b>전체 범위</b>를 보유 중이며, 진단금 한도와 반복 치료비 구성을 함께 점검하면 <span class="nw">충분합니다</span>';
+      keyTxt='뇌혈관질환·허혈성심장질환 <mark class="wsm-hl">전체 범위</mark>를 보유 중이며, 진단금 한도와 반복 치료비 구성을 함께 점검하면 <span class="nw">충분합니다</span>';
     } else if((bt==='hem'||bt==='stroke')||(ht==='ami')){
-      keyTxt='현재 가입된 구간은 발병 비중이 낮은 <b>좁은 범위</b> 중심이므로, 뇌혈관·허혈성 전체로 <span class="nw">보장 범위를</span> 넓히는 것이 <span class="nw">우선입니다</span>';
+      keyTxt='현재 가입된 구간은 발병 비중이 낮은 <mark class="wsm-hl" data-hl="orange">좁은 범위</mark> 중심이므로, <mark class="wsm-hl">뇌혈관·허혈성 전체</mark>로 <span class="nw">보장 범위를</span> 넓히는 것이 <span class="nw">우선입니다</span>';
     } else {
       keyTxt='뇌·심장 진단금은 금액보다 <b>실제 발병 비중이 높은 구간을 포함하는지</b>가 핵심이므로, 뇌혈관·허혈성 전체 범위로 <span class="nw">채워야</span> 합니다';
     }
@@ -10536,7 +10621,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
              '<thead><tr><th>가입 특약</th><th class="num">발병률 비중</th><th>실제 보장되는 진단</th><th>보장되지 않는 구간 (사각지대)</th></tr></thead>'+
              '<tbody>'+tbody+'</tbody>'+
            '</table>'+
-           '<div class="keyline r" style="--i:3">실제 발병 빈도가 높은 뇌경색·뇌동맥류·협심증을 빠뜨리지 않으려면, <b>뇌혈관질환·허혈성심장질환 전체</b>로 <span class="nw">준비해야</span> 합니다</div>'+
+           '<div class="keyline r" style="--i:3">실제 발병 빈도가 높은 뇌경색·뇌동맥류·협심증을 빠뜨리지 않으려면, <mark class="wsm-hl">뇌혈관질환·허혈성심장질환 전체</mark>로 <span class="nw">준비해야</span> 합니다</div>'+
            '<p class="fineprint r" style="--i:4">* '+fineParts.join(' · ')+'.</p>'};
   }
 
@@ -10702,6 +10787,138 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
            '<p class="fineprint r" style="--i:5">* '+fineParts.join(' · ')+'.</p>'};
   }
 
+  /* v194: 수술 정밀 점검 (에디토리얼 .sign 레이아웃 · 재가입 주기 없는 1세대/2세대 전기 실손은 1~5종 어필 생략) */
+  function surgDetailSlides(opt){
+    opt=opt||{};
+    var step=opt.step!=null?opt.step:'보완 방향';
+    var bItems=opt.bItems||[];
+    var silson=opt.silson||null;
+    var skipTierSilson=isNoRejoinSilson(silson);
+    var byNm={}; bItems.forEach(function(x){ byNm[sqz(x.nm)]=x; });
+    var g=function(k){ return byNm[sqz(k)]||null; };
+    var sBrain=g('뇌혈관질환수술'), sHeart=g('허혈성심장질환수술'), sCan=g('암수술');
+    var silIn=g('질병입원의료비'), silOut=g('질병통원의료비');
+
+    var axisState=function(arr){
+      var valid=arr.filter(Boolean);
+      if(!valid.length) return {hot:false, badge:'확인 필요', ok:false};
+      var allOk=valid.every(function(x){ return x.st==='충분'; });
+      var allZero=valid.every(function(x){ return x.have===0; });
+      if(allOk) return {hot:false, badge:'충분 · 유지', ok:true};
+      if(allZero) return {hot:true, badge:'미가입 (0원)', ok:false};
+      return {hot:true, badge:'부족 · 보완', ok:false};
+    };
+
+    var cvSt=axisState([sBrain,sHeart]);
+    var canSt=axisState([sCan]);
+
+    var cvParts=[];
+    if(sBrain) cvParts.push('뇌혈관 '+(sBrain.have===0?'0원':lrFmtMan(sBrain.have)));
+    if(sHeart) cvParts.push('허혈성 '+(sHeart.have===0?'0원':lrFmtMan(sHeart.have)));
+    var cvAmt=cvParts.length?cvParts.join(' · '):'증권 확인 필요';
+    var cvNeedParts=[];
+    if(sBrain&&sBrain.need>0) cvNeedParts.push(lrFmtMan(sBrain.need));
+    if(sHeart&&sHeart.need>0&&(!sBrain||sHeart.need!==sBrain.need)) cvNeedParts.push(lrFmtMan(sHeart.need));
+    var cvRef=cvNeedParts.length?(' (권장 '+(sBrain&&sHeart&&sBrain.need===sHeart.need?'각 '+cvNeedParts[0]:cvNeedParts.join('·'))+')'):'';
+
+    var canAmt=sCan?(sCan.have===0?'미가입 (0원)':lrFmtMan(sCan.have)):'증권 확인 필요';
+    var canRef=(sCan&&sCan.need>0)?(' (권장 '+lrFmtMan(sCan.need)+')'):'';
+
+    // Slide 1: 3대 질병 수술 (뇌·심장 수술 / 암 수술) — Webby .sign.pair 에디토리얼 2열
+    var s1H2;
+    if(cvSt.ok && canSt.ok){
+      s1H2='뇌·심·암 수술은 충분하지만, <span class="hl">약관 조건</span>을 <span class="nw">확인합니다</span>';
+    } else if(!cvSt.ok && !canSt.ok){
+      s1H2='3대 질병 수술은 <span class="hl">뇌·심장과 암</span>을 나눠 <span class="nw">보강합니다</span>';
+    } else if(!cvSt.ok){
+      s1H2='암 수술은 유지하고, <span class="hl">뇌·심장 수술</span>을 <span class="nw">보강합니다</span>';
+    } else {
+      s1H2='뇌·심장 수술은 유지하고, <span class="hl">암 수술</span>을 <span class="nw">보강합니다</span>';
+    }
+
+    var cvColCls=cvSt.hot?'col hot':'col';
+    var canColCls=canSt.hot?'col hot':'col';
+    var cvSmallCol=cvSt.hot?'var(--orange-ink)':'var(--navy)';
+    var canSmallCol=canSt.hot?'var(--orange-ink)':'var(--navy)';
+
+    var s1Key=(cvSt.ok&&canSt.ok)
+      ?('<b>뇌·심장 수술('+esc(cvAmt)+')</b>과 <b>암 수술('+esc(canAmt)+')</b>은 유지하되, <mark class="wsm-hl">최초 1회한·80세 만기·로봇수술</mark> 조건을 증권으로 확인합니다')
+      :('3대 질병 수술은 진단금과 별개로 반복 치료를 방어합니다 — 부족한 <b>'+esc((!cvSt.ok&&!canSt.ok)?'뇌·심장·암 수술':(!cvSt.ok?'뇌·심장 수술':'암 수술'))+'</b> 한도와 반복 지급 조건을 함께 보강합니다');
+
+    var fine1=[];
+    if(opt.srcFoot) fine1.push(opt.srcFoot);
+    fine1.push('최초 1회한 vs 수술당 반복 지급, 비관혈 시술(스텐트·코일색전술) 및 로봇수술·유사암 감액 조건은 상품별 약관 기준 적용');
+
+    var s1Sub=skipTierSilson?'수술 정밀 점검 · 3대 질병 수술 (뇌·심장 · 암)':'수술 정밀 점검 (1/2) · 3대 질병 수술 (뇌·심장 · 암)';
+    var slide1={dark:false, kind:'surg_detail', label:'뇌·심 · 암 수술 점검', step:step,
+      notes:'3대 질병 수술을 뇌·심장 수술과 암 수술 두 축으로 나눠 현재 가입금액과 핵심 약관 체크포인트(최초 1회한, 비관혈 시술, 80세 만기, 다빈치 로봇수술)를 집중 점검합니다.'+(skipTierSilson?' 재가입 주기 없는 구실손 보유 고객이므로 1~5종 종수술 어필 장표는 자동 생략했습니다.':''),
+      html:'<p class="sub r" style="--i:0">'+s1Sub+'</p>'+
+           '<h2 class="r" style="--i:1">'+s1H2+'</h2>'+
+           '<div class="sign pair r" style="--i:2">'+
+             '<div class="'+cvColCls+'">'+
+               '<p class="label">2대 혈관수술 · '+esc(cvSt.badge)+'</p>'+
+               '<h3>뇌 · 심장 수술</h3>'+
+               '<p class="v">관혈(개두·개흉) 외 <strong>비관혈 시술</strong>(스텐트·코일색전술) 포함 여부<br><strong>최초 1회한 vs 수술당 반복 지급</strong> (혈관 재협착·재시술 대비)<br>'+(cvSt.ok?'권장 한도는 충족 · 최초 1회한 제한 여부만 약관 확인':'재시술 빈도가 높아 비관혈 포함 반복 지급형 보강 권장')+'<br><small style="display:inline-block;margin-top:10px;color:'+cvSmallCol+';font-weight:700">현재 '+esc(cvAmt+cvRef)+'</small></p>'+
+             '</div>'+
+             '<div class="'+canColCls+'">'+
+               '<p class="label">암직접치료 수술비 · '+esc(canSt.badge)+'</p>'+
+               '<h3>암 수술</h3>'+
+               '<p class="v"><strong>다빈치 로봇수술</strong>(비급여)·복강경 포함 및 <strong>유사암 감액</strong> 여부<br>재수술·전이 시 <strong>회당 반복 지급</strong>과 <strong>보장 만기(80세 등)</strong> 확인<br>'+(canSt.ok?'권장 기준은 충족 · 구계약 80세 만기와 로봇수술 한도 점검':'비급여 절제·재수술 비용 대비 암수술 회당 한도 보강 권장')+'<br><small style="display:inline-block;margin-top:10px;color:'+canSmallCol+';font-weight:700">현재 '+esc(canAmt+canRef)+'</small></p>'+
+             '</div>'+
+           '</div>'+
+           '<div class="keyline r" style="--i:3">'+s1Key+'</div>'+
+           '<p class="fineprint r" style="--i:4">* '+fine1.join(' · ')+'.</p>'};
+
+    if(skipTierSilson) return [slide1];
+
+    // Slide 2: 실손의료비 vs 1~5종 종 수술 (재가입 주기 있는 2세대 후기·3·4세대 또는 실손 미가입 고객 대상)
+    var silLow=(silIn&&silIn.st==='부족')||(silOut&&silOut.st==='부족');
+    var silZero=(silIn&&silIn.have===0)&&(silOut&&silOut.have===0);
+    var silInfoTxt='';
+    if(silson&&silson.gen){
+      silInfoTxt='현재 '+silson.gen+(silson.rejoinDate?' ('+silson.rejoinDate+' 재가입 예정)':(silson.startDate?' ('+silson.startDate+' 가입)':''));
+    } else if(silZero){
+      silInfoTxt='현재 질병 실손의료비 미가입 (0원)';
+    } else if(silIn||silOut){
+      var sp=[];
+      if(silIn) sp.push('질병입원 '+(silIn.have===0?'0원':lrFmtMan(silIn.have)));
+      if(silOut) sp.push('질병통원 '+(silOut.have===0?'0원':lrFmtMan(silOut.have)));
+      silInfoTxt='현재 '+sp.join(' · ');
+    } else {
+      silInfoTxt='보유 실손 세대 · 재가입 시점 확인';
+    }
+
+    var s2H2=(silLow||silZero)
+      ?'실손의 빈틈을 <span class="hl">1~5종 종 수술</span>로 <span class="nw">채웁니다</span>'
+      :'재가입·자기부담금 대비, <span class="hl">1~5종 종 수술</span>을 <span class="nw">함께 봅니다</span>';
+
+    var fine2=[];
+    if(opt.srcFoot) fine2.push(opt.srcFoot);
+    fine2.push('1~5종 수술분류표 기준 및 실손의료비 재가입·자기부담금 조건은 가입 시점별 약관에 따라 상이');
+
+    var slide2={dark:false, kind:'surg_detail', label:'실손 vs 1~5종 종 수술', step:step,
+      notes:'재가입 주기가 있는 2세대 후기·3·4세대 실손(또는 실손 미가입) 고객에게는 1~5종 정액 수술비를 실손의료비의 보완축으로 설명합니다. 세대 전환 시 비급여 자기부담금 확대에 대비해 실손과 별개로 수술마다 정액 중복 지급되는 안전망 역할을 짚습니다.',
+      html:'<p class="sub r" style="--i:0">수술 정밀 점검 (2/2) · 실손의료비와 1~5종 종 수술</p>'+
+           '<h2 class="r" style="--i:1">'+s2H2+'</h2>'+
+           '<div class="sign r" style="--i:2">'+
+             '<div class="col">'+
+               '<p class="label">실제 병원비 보전 · 영수증 기준</p>'+
+               '<h3>실손의료비</h3>'+
+               '<p class="v">병원에 실제 지출한 <strong>급여·비급여 치료비</strong>를 보전합니다<br>재가입 시 <strong>세대 전환과 비급여 자기부담금 확대</strong> 부담<br>갱신 시 보험료 인상과 통원·비급여 한도 제약 발생<br><small style="display:inline-block;margin-top:10px;color:var(--navy);font-weight:700">'+esc(silInfoTxt)+'</small></p>'+
+             '</div>'+
+             '<div class="mid" aria-hidden="true">vs</div>'+
+             '<div class="col hot">'+
+               '<p class="label">실손과 별개 · 정액 중복 지급</p>'+
+               '<h3>1~5종 종 수술</h3>'+
+               '<p class="v">실손 청구·자기부담금과 무관하게 <strong>수술마다 정액 지급</strong><br><strong>백내장·용종·치핵·맹장</strong>부터 심장·뇌 대수술까지 반복 보장<br>세대 전환 시 늘어나는 비급여 차액과 회복비를 메우는 안전망<br><small style="display:inline-block;margin-top:10px;color:var(--orange-ink);font-weight:700">1종(일상 다빈도) ~ 5종(중증 대수술) 정액 보장</small></p>'+
+             '</div>'+
+           '</div>'+
+           '<div class="key accent r" style="--i:3"><b>실손의료비</b>는 실제 병원비를, <b>1~5종 종 수술</b>은 <mark class="wsm-hl" data-hl="orange">실손과 별개로 받는 정액 안전망</mark> — 재가입·자기부담금 확대에 대비해 함께 준비합니다</div>'+
+           '<p class="fineprint r" style="--i:4">* '+fine2.join(' · ')+'.</p>'};
+
+    return [slide1, slide2];
+  }
+
   /* v111: 1~5종 대표 수술 예시 장 (일상 다빈도 수술부터 중증 대수술까지 후킹) */
   function surgTierGuideSlide(opt){
     opt=opt||{};
@@ -10737,7 +10954,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       html:'<p class="sub r" style="--i:0">1~5종 정액 수술비 가이드 · 실손과 별개 중복 지급</p>'+
            '<h2 class="r" style="--i:1">일상 수술부터 대수술까지, <span class="hl">이런 수술도 보장</span>됩니다</h2>'+
            '<table class="ftbl t-zebra r" style="--i:2"><thead>'+th+'</thead><tbody>'+trs+'</tbody></table>'+
-           '<div class="keyline r" style="--i:3">실손보험과 <b>별개로 수술할 때마다 정액 지급</b> — 백내장·치핵·용종 절제·맹장 같은 일상 수술부터 심장·뇌 대수술까지 대비합니다</div>'+
+           '<div class="keyline r" style="--i:3">실손보험과 <mark class="wsm-hl" data-hl="orange">별개로 수술할 때마다 정액 지급</mark> — 백내장·치핵·용종 절제·맹장 같은 일상 수술부터 심장·뇌 대수술까지 대비합니다</div>'+
            '<p class="fineprint r" style="--i:4">* '+fineParts.join(' · ')+'.</p>'};
   }
 
@@ -10920,7 +11137,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         html:'<p class="sub r" style="--i:0">보완 설계 요약 · '+esc(prodShort)+'<span data-sil="badge">'+esc(silBadge)+'</span></p>'+
              '<h2 class="r" style="--i:1">월 <span class="hl">'+comma(propPrem)+'원</span>으로 핵심 공백을 보강합니다</h2>'+
              '<div class="rail lead-left r" style="--i:2">'+kpiCards+'</div>'+
-             '<div class="keyline r" style="--i:3">기존 불필요·중복 특약 정리(배서) 및 비효율 증권 리모델링으로 확보한 <b>보험료 범위 내 재배치</b> · 핵심 '+filledCount+'건 보완'+(reachedCount?' (권장 충족 '+reachedCount+'건)':'')+silSummary+'</div>'+
+             '<div class="keyline r" style="--i:3">기존 불필요·중복 특약 정리(배서) 및 비효율 증권 리모델링으로 확보한 <mark class="wsm-hl">보험료 범위 내 재배치</mark> · <mark class="wsm-hl" data-hl="orange">핵심 '+filledCount+'건 보완</mark>'+(reachedCount?' (권장 충족 '+reachedCount+'건)':'')+silSummary+'</div>'+
              '<p class="fineprint r" style="--i:4">* '+srcFoot+'</p>'});
 
       // 3-B. 보완 키워드 카드 (순서 없음 · 실제 편성된 보완 축만, FC가 자기 화법 순서로 리드)
@@ -11085,8 +11302,12 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
       }
     }
 
-    // 4-A2. [보완 설계] 1~5종 대표 수술 예시 (1~5종 특약 편성 또는 수술 부족 시 기본 ON)
-    var surgAutoC=hasSurgery15||bItems.some(function(x){ return x.cat==='수술'&&x.st==='부족'; });
+    // 4-A2. [보완 설계] 뇌·심·종·암 수술 3축 비교 + 1~5종 대표 수술 예시
+    var surgAutoC=hasSurgery15||(!isNoRejoinSilson(lr&&lr.silson)&&bItems.some(function(x){ return x.cat==='수술'&&isLrCoreItem(x)&&x.st==='부족'; }));
+    var surgDetailAutoC=bItems.some(function(x){ return x.cat==='수술'; });
+    if(on('surg_detail', surgDetailAutoC)){
+      surgDetailSlides({step:'보완 설계', srcFoot:srcFoot, bItems:bItems, pItems:pItems, amtWon:amtWon, silson:lr&&lr.silson}).forEach(function(sl){ out.push(sl); });
+    }
     if(on('surg_guide', surgAutoC)){
       out.push(surgTierGuideSlide({step:'보완 설계', srcFoot:srcFoot, pItems:pItems, amtWon:amtWon}));
     }
@@ -12087,8 +12308,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
 
   var impEl=null, impHover=null, impEdKey=null, impFeed=null, stdRound='', stdReview=false;
   var MODE_NAME={A:'가입안내서 · 설계안',B:'보장분석 리포트',V:'변액 가입안내서 (PT 제안서)',C:'일반 표 · 재무 자료',T:'근로소득 원천징수영수증',P:'PDF 문서 · 리포트',D:'문서 · 마크다운',I:'사진 슬라이드'};
-  var CARD_SET={A:[['cover','표지'],['kpi','요약 KPI'],['mix','보험료 배분'],['part','파트 구분'],['cancer_role','암진단금과 항암치료비'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['detail','영역별 표'],['caution','유의사항'],['summary','정리']],B:[['cover','표지'],['kpi','종합 진단'],['contracts','보유계약'],['catmix','영역별 충족률'],['good','잘된 보장(유지)'],['part','전환 간지'],['gap_top','우선 보완 포인트'],['detail','핵심 부족 표'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['cv_scope','뇌·심장 보장범위'],['cv_tx','뇌·심장 수술·치료비'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['mcare_est','M-케어 예상 견적·지연(2장)'],['opt_detail','선택 영역 참고'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의사항'],['summary','상담 정리']],C:[['cover','표지'],['kpi','요약'],['chart','그래프'],['detail','표']],T:[['cover','표지'],['kpi','요약'],['detail','세금 계산 표']],P:[['cover','표지'],['detail','본문 · 목록'],['caution','유의사항']],V:[],D:[],I:[]};
-  var COMBO_SET=[['cover','표지'],['gap','현황 · 강점'],['contracts','보유계약 표'],['ba','보완 요약 · Before/After'],['rationale','특약 구성 근거'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['cv_scope','뇌·심장 보장범위'],['cv_tx','뇌·심장 수술·치료비'],['special','치료비 · 수술 특화'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['delay','상령일 · 지연 비용'],['prop_detail','제안 전체 담보 표'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의 · 정리']];
+  var CARD_SET={A:[['cover','표지'],['kpi','요약 KPI'],['mix','보험료 배분'],['part','파트 구분'],['cancer_role','암진단금과 항암치료비'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['detail','영역별 표'],['caution','유의사항'],['summary','정리']],B:[['cover','표지'],['kpi','종합 진단'],['contracts','보유계약'],['catmix','영역별 충족률'],['good','잘된 보장(유지)'],['part','전환 간지'],['gap_top','우선 보완 포인트'],['detail','핵심 부족 표'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['cv_scope','뇌·심장 보장범위'],['cv_tx','뇌·심장 수술·치료비'],['surg_detail','수술 정밀 점검 (2장)'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['mcare_est','M-케어 예상 견적·지연(2장)'],['opt_detail','선택 영역 참고'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의사항'],['summary','상담 정리']],C:[['cover','표지'],['kpi','요약'],['chart','그래프'],['detail','표']],T:[['cover','표지'],['kpi','요약'],['detail','세금 계산 표']],P:[['cover','표지'],['detail','본문 · 목록'],['caution','유의사항']],V:[],D:[],I:[]};
+  var COMBO_SET=[['cover','표지'],['gap','현황 · 강점'],['contracts','보유계약 표'],['ba','보완 요약 · Before/After'],['rationale','특약 구성 근거'],['cancer_role','암진단금과 항암치료비'],['cancer_tx_cost','항암치료 종류와 비용'],['cv_scope','뇌·심장 보장범위'],['cv_tx','뇌·심장 수술·치료비'],['special','치료비 · 수술 특화'],['surg_detail','수술 정밀 점검 (2장)'],['surg_guide','1~5종 대표 수술 예시'],['hosp_map','권역별 상급종합병원 지도'],['delay','상령일 · 지연 비용'],['prop_detail','제안 전체 담보 표'],['age','연령별 만기'],['pension','연금 준비 점검(2장)'],['caution','유의 · 정리']];
   /* 파일 검수 상태: 모달을 닫았다 열어도 유지, 슬라이드를 만들면 비움 */
   var RV={srcs:[], busy:0, useCombo:true, combo:{}, partDiv:true, coverTitle:'', maskPii:true};
   function setCards(src){ src.cards={}; (CARD_SET[src.mode]||[]).forEach(function(c){ src.cards[c[0]]=true; }); if('hosp_map' in src.cards) src.cards.hosp_map=false; /* v170: 상급종합병원 지도 기본 OFF */ }
@@ -12113,7 +12334,7 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         sheets[0].rows=cleanRows;
         sheets[0].keep=cleanRows.map(function(){ return true; });
         initColKeep(sheets[0]);
-        var lrCoreLow=lr.items.filter(function(it){ return it.st==='부족'&&LR_CORE_CATS.indexOf(it.cat)>-1; }).length;
+        var lrCoreLow=lr.items.filter(function(it){ return it.st==='부족'&&isLrCoreItem(it); }).length;
         var hasPen=lr.pensions&&lr.pensions.length>0;
         var silMeta=lr.silson?(lr.silson.gen+(lr.silson.rejoinDate?' ('+lr.silson.rejoinDate+' 전환)':' ('+lr.silson.startDate+' 가입)')):'';
         src.meta={
@@ -12130,7 +12351,8 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         src.cards.cancer_tx_cost=cancerTxGapInfo(lr.items).autoOn;
         src.cards.cv_scope=cvScopeGapInfo(lr.items).autoOn;
         src.cards.cv_tx=cvTxGapInfo(lr.items).autoOn;
-        src.cards.surg_guide=lr.items.some(function(it){ return it.cat==='수술'&&it.st==='부족'; });
+        src.cards.surg_detail=lr.items.some(function(it){ return it.cat==='수술'; });
+        src.cards.surg_guide=!isNoRejoinSilson(lr.silson)&&lr.items.some(function(it){ return it.cat==='수술'&&isLrCoreItem(it)&&it.st==='부족'; });
         src.cards.pension=!hasPen;
         src.cards.mcare_est=!!((lr.gender==='여'||lr.gender==='남')&&lr.age>=20&&lr.age<=65&&lrCoreLow>0);
         return src;
@@ -12569,11 +12791,13 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         var cvTxInfoC=cvTxGapInfo(bSrc&&bSrc.lr?bSrc.lr.items:[]);
         if(typeof RV.combo.cv_tx==='undefined') RV.combo.cv_tx=cvTxInfoC.autoOn;
         var aSrcC=RV.srcs.filter(function(x){ return x.mode==='A'; })[0];
-        var hasSurgC=!!((aSrcC&&/1[-~]5종|1[-~]7종|\d종수술/.test(aSrcC.text||''))||(bSrc&&bSrc.lr&&(bSrc.lr.items||[]).some(function(it){ return it.cat==='수술'&&it.st==='부족'; })));
+        var noRejoinC=isNoRejoinSilson(bSrc&&bSrc.lr&&bSrc.lr.silson);
+        var hasSurgC=!!((aSrcC&&/1[-~]5종|1[-~]7종|\d종수술/.test(aSrcC.text||''))||(!noRejoinC&&bSrc&&bSrc.lr&&(bSrc.lr.items||[]).some(function(it){ return it.cat==='수술'&&isLrCoreItem(it)&&it.st==='부족'; })));
+        if(typeof RV.combo.surg_detail==='undefined') RV.combo.surg_detail=!!(bSrc&&bSrc.lr&&(bSrc.lr.items||[]).some(function(it){ return it.cat==='수술'; }));
         if(typeof RV.combo.surg_guide==='undefined') RV.combo.surg_guide=hasSurgC;
         if(typeof RV.combo.hosp_map==='undefined') RV.combo.hosp_map=false;
         if(typeof RV.combo.delay==='undefined') RV.combo.delay=true;
-        var cRatOn=RV.combo.rationale!==false, cCanOn=RV.combo.cancer_role!==false, cTxOn=RV.combo.cancer_tx_cost===true, cCvScOn=RV.combo.cv_scope===true, cCvTxOn=RV.combo.cv_tx===true, cSgOn=RV.combo.surg_guide===true, cHmOn=RV.combo.hosp_map===true, cDelOn=RV.combo.delay!==false, cPenOn=RV.combo.pension!==false, cPropOn=RV.combo.prop_detail!==false;
+        var cRatOn=RV.combo.rationale!==false, cCanOn=RV.combo.cancer_role!==false, cTxOn=RV.combo.cancer_tx_cost===true, cCvScOn=RV.combo.cv_scope===true, cCvTxOn=RV.combo.cv_tx===true, cSdOn=RV.combo.surg_detail===true, cSgOn=RV.combo.surg_guide===true, cHmOn=RV.combo.hosp_map===true, cDelOn=RV.combo.delay!==false, cPenOn=RV.combo.pension!==false, cPropOn=RV.combo.prop_detail!==false;
         var hasPenC=bSrc&&bSrc.lr&&bSrc.lr.pensions&&bSrc.lr.pensions.length>0;
         var cTxSub=ctxInfoC.autoOn?('진단금 충분 · '+ctxInfoC.lackNames.slice(0,2).join('·')+' 부족 감지 · 기본 ON'):'진단금 충분 + 암수술·항암 부족 시 자동 ON';
         var cPills='<div class="rv-lr-opts">'+
@@ -12582,13 +12806,14 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
           '<label class="rv-lr-pill'+(cTxOn?' on':'')+'"><input type="checkbox" data-cc="cancer_tx_cost"'+(cTxOn?' checked':'')+'> 항암치료 종류와 비용 (1장) <span class="st">'+(cTxOn?'ON':'OFF')+'</span><span class="subt">'+esc(cTxSub)+'</span></label>'+
           '<label class="rv-lr-pill'+(cCvScOn?' on':'')+'"><input type="checkbox" data-cc="cv_scope"'+(cCvScOn?' checked':'')+'> 뇌·심장 보장범위 (2장) <span class="st">'+(cCvScOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvScInfoC.sub)+'</span></label>'+
           '<label class="rv-lr-pill'+(cCvTxOn?' on':'')+'"><input type="checkbox" data-cc="cv_tx"'+(cCvTxOn?' checked':'')+'> 뇌·심장 수술·치료비 (1장) <span class="st">'+(cCvTxOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvTxInfoC.sub)+'</span></label>'+
+          '<label class="rv-lr-pill'+(cSdOn?' on':'')+'"><input type="checkbox" data-cc="surg_detail"'+(cSdOn?' checked':'')+'> 수술 정밀 점검 ('+(noRejoinC?'1장':'2장')+') <span class="st">'+(cSdOn?'ON':'OFF')+'</span><span class="subt">'+(noRejoinC?'뇌·심장 vs 암 수술 (재가입 없는 구실손 · 종수술 생략)':'1장: 뇌·심장 vs 암 수술 · 2장: 실손 vs 1~5종 종 수술')+'</span></label>'+
           '<label class="rv-lr-pill'+(cSgOn?' on':'')+'"><input type="checkbox" data-cc="surg_guide"'+(cSgOn?' checked':'')+'> 1~5종 대표 수술 예시 (1장) <span class="st">'+(cSgOn?'ON':'OFF')+'</span><span class="subt">백내장·치핵·용종 절제·맹장부터 심장·뇌 대수술까지</span></label>'+
           '<label class="rv-lr-pill'+(cHmOn?' on':'')+'"><input type="checkbox" data-cc="hosp_map"'+(cHmOn?' checked':'')+'> 권역별 상급종합병원 지도 (1장) <span class="st">'+(cHmOn?'ON':'OFF')+'</span><span class="subt">제5기 47개소 전국 권역 지도 · 제6기 최신 동향</span></label>'+
           '<label class="rv-lr-pill'+(cDelOn?' on':'')+'"><input type="checkbox" data-cc="delay"'+(cDelOn?' checked':'')+'> 상령일 · 지연 비용 (1장) <span class="st">'+(cDelOn?'ON':'OFF')+'</span><span class="subt">+1세 · +5세에 가입하면 늘어나는 보험료</span></label>'+
           '<label class="rv-lr-pill'+(cPenOn?' on':'')+'"><input type="checkbox" data-cc="pension"'+(cPenOn?' checked':'')+'> 연금 준비 점검 (2장) <span class="st">'+(cPenOn?'ON':'OFF')+'</span><span class="subt">'+(hasPenC?'보유 연금 '+bSrc.lr.pensions.length+'건을 함께 점검해요':'보유 연금이 없어 노후 준비를 짚어요')+'</span></label>'+
           '<label class="rv-lr-pill'+(cPropOn?' on':'')+'"><input type="checkbox" data-cc="prop_detail"'+(cPropOn?' checked':'')+'> 제안 전체 담보 표 <span class="st">'+(cPropOn?'ON':'OFF')+'</span><span class="subt">설계서의 모든 담보를 영역별 표로</span></label>'+
           '</div>';
-        var COMBO_REST=COMBO_SET.filter(function(c){ return ['rationale','cancer_role','cancer_tx_cost','cv_scope','cv_tx','surg_guide','hosp_map','delay','pension','prop_detail'].indexOf(c[0])<0; });
+        var COMBO_REST=COMBO_SET.filter(function(c){ return ['rationale','cancer_role','cancer_tx_cost','cv_scope','cv_tx','surg_detail','surg_guide','hosp_map','delay','pension','prop_detail'].indexOf(c[0])<0; });
         h+='<div class="rv-combo"><label class="rv-combo-h"><input type="checkbox" data-rvcombo'+(RV.useCombo?' checked':'')+'><span><b>통합 덱 만들기</b><span class="rv-combo-s">보장분석에서 부족한 보장을 가입설계서로 채우는 흐름으로 한 덱을 만들어요</span></span></label>'+
           (RV.useCombo?cPills+cardsHTML(COMBO_REST,RV.combo,'data-cc'):'')+'</div>';
       }
@@ -12610,9 +12835,10 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
         if(s.mode==='B'&&s.lr&&!(hasA&&RV.useCombo)){
           var ctxInfoB=cancerTxGapInfo(s.lr.items);
           var cvScInfoS=cvScopeGapInfo(s.lr.items), cvTxInfoS=cvTxGapInfo(s.lr.items);
-          var txOn=s.cards.cancer_tx_cost===true, cvScOn=s.cards.cv_scope===true, cvTxOn=s.cards.cv_tx===true, hmOn=s.cards.hosp_map===true, estOn=s.cards.mcare_est!==false, penOn=s.cards.pension!==false, optOn=s.cards.opt_detail===true;
+          var noRejoinB=isNoRejoinSilson(s.lr.silson);
+          var txOn=s.cards.cancer_tx_cost===true, cvScOn=s.cards.cv_scope===true, cvTxOn=s.cards.cv_tx===true, sdOn=s.cards.surg_detail!==false, hmOn=s.cards.hosp_map===true, estOn=s.cards.mcare_est!==false, penOn=s.cards.pension!==false, optOn=s.cards.opt_detail===true;
           var hasPen=s.lr.pensions&&s.lr.pensions.length>0;
-          var optCnt=s.lr.items.filter(function(it){ return it.st==='부족'&&LR_CORE_CATS.indexOf(it.cat)<0; }).length;
+          var optCnt=s.lr.items.filter(function(it){ return it.st==='부족'&&!isLrCoreItem(it); }).length;
           var txSub=ctxInfoB.autoOn?('진단금 충분 · '+ctxInfoB.lackNames.slice(0,2).join('·')+' 부족 감지 · 기본 ON'):'진단금 충분 + 암수술·항암 부족 시 자동 ON';
           var penSub=hasPen?('연금 '+s.lr.pensions.length+'건 보유 · 기본 OFF'):'연금 계약 없음 · 기본 ON';
           var estSub=(s.lr.age>=20&&s.lr.age<=65&&(s.lr.gender==='여'||s.lr.gender==='남'))?(s.lr.age+'세 '+s.lr.gender+' 실측단가 · 기본 ON'):'20~65세 대상';
@@ -12620,10 +12846,11 @@ tr.hero .rr-pill{background:rgba(245,130,32,.16);color:#B85A0C}
              '<label class="rv-lr-pill'+(txOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="cancer_tx_cost"'+(txOn?' checked':'')+'> 항암치료 종류와 비용 (1장) <span class="st">'+(txOn?'ON':'OFF')+'</span><span class="subt">'+esc(txSub)+'</span></label>'+
              '<label class="rv-lr-pill'+(cvScOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="cv_scope"'+(cvScOn?' checked':'')+'> 뇌·심장 보장범위 (2장) <span class="st">'+(cvScOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvScInfoS.sub)+'</span></label>'+
              '<label class="rv-lr-pill'+(cvTxOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="cv_tx"'+(cvTxOn?' checked':'')+'> 뇌·심장 수술·치료비 (1장) <span class="st">'+(cvTxOn?'ON':'OFF')+'</span><span class="subt">'+esc(cvTxInfoS.sub)+'</span></label>'+
+             '<label class="rv-lr-pill'+(sdOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="surg_detail"'+(sdOn?' checked':'')+'> 수술 정밀 점검 ('+(noRejoinB?'1장':'2장')+') <span class="st">'+(sdOn?'ON':'OFF')+'</span><span class="subt">'+(noRejoinB?'뇌·심장 vs 암 수술 (재가입 없는 구실손 · 종수술 생략)':'1장: 뇌·심장 vs 암 수술 · 2장: 실손 vs 1~5종 종 수술')+'</span></label>'+
              '<label class="rv-lr-pill'+(hmOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="hosp_map"'+(hmOn?' checked':'')+'> 권역별 상급종합병원 지도 (1장) <span class="st">'+(hmOn?'ON':'OFF')+'</span><span class="subt">제5기 47개소 전국 권역 지도 · 제6기 최신 동향</span></label>'+
              '<label class="rv-lr-pill'+(estOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="mcare_est"'+(estOn?' checked':'')+'> M-케어 예상 견적 · 지연비용 (2장) <span class="st">'+(estOn?'ON':'OFF')+'</span><span class="subt">'+estSub+'</span></label>'+
              '<label class="rv-lr-pill'+(penOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="pension"'+(penOn?' checked':'')+'> 연금 준비 점검 (2장) <span class="st">'+(penOn?'ON':'OFF')+'</span><span class="subt">'+penSub+'</span></label>'+
-             '<label class="rv-lr-pill'+(optOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="opt_detail"'+(optOn?' checked':'')+'> 선택 영역 참고 장 <span class="st">'+(optOn?'ON':'OFF')+'</span><span class="subt">사망·장해·치매·입원·치아 '+optCnt+'건</span></label>'+
+             '<label class="rv-lr-pill'+(optOn?' on':'')+'"><input type="checkbox" data-rc-'+si+'="opt_detail"'+(optOn?' checked':'')+'> 선택 영역 참고 장 <span class="st">'+(optOn?'ON':'OFF')+'</span><span class="subt">사망·장해·치매·입원·치아·이차암·소액암·일반수술 '+optCnt+'건</span></label>'+
              '</div>';
         }
         if(s.scanned) h+='<div class="rv-warn">이미지 스캔본 PDF로 보입니다. 텍스트 추출이 어려우므로 아래 버튼으로 AI 변환 프롬프트를 복사해 정리한 뒤 붙여넣으십시오.</div>';
@@ -27455,6 +27682,22 @@ html.pm #s9 .mvp-toggle,html.pm #s9 .mvp-picker{display:none!important}
 .cv-stat.ok .cv-stat-top span{color:#0A3A78}
 .cv-stat.warn .cv-stat-top span{color:#B85A0C}
 .cv-stat p{margin:0;font-size:13px;line-height:1.42;color:#475569;font-weight:500;word-break:keep-all}
+.sign.pair{grid-template-columns:1fr 1fr;gap:56px}
+.mc2-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:24px;align-items:stretch}
+.mc2-col{border-top:2px solid #94A3B8;padding:18px 28px 6px 0;display:flex;flex-direction:column;gap:14px}
+.mc2-col.hot{border-top:2.5px solid var(--orange,#F58220);border-left:1px solid #E2E8F0;padding:18px 0 6px 28px}
+.mc2-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #E2E8F0}
+.mc2-tag{display:block;font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--navy,#0A3A78);letter-spacing:-.02em;line-height:1.2}
+.mc2-col.hot .mc2-tag{color:var(--orange-ink,#B85A0C)}
+.mc2-sub{margin:4px 0 0;font-size:12.5px;font-weight:600;color:#64748B;line-height:1.4;word-break:keep-all}
+.mc2-price{margin:0;font-family:var(--font-head);font-size:23px;font-weight:800;color:var(--n900,#0F172A);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em;line-height:1.15}
+.mc2-col.hot .mc2-price{color:var(--orange-ink,#C2410C)}
+.mc2-idx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.mc2-idx li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:baseline}
+.mc2-n{font-family:var(--font-head);font-size:12.5px;font-weight:800;color:#94A3B8;font-variant-numeric:tabular-nums}
+.mc2-col.hot .mc2-n{color:var(--orange,#F58220)}
+.mc2-idx li b{display:block;font-family:var(--font-head);font-size:14.5px;font-weight:800;color:var(--n900,#0F172A);line-height:1.3;margin-bottom:2px}
+.mc2-idx li span{display:block;font-size:13.5px;line-height:1.45;color:#475569;font-weight:500;word-break:keep-all}
 .st-sec{margin-top:14px;padding:14px 16px;border:1px solid #E2E8F0;border-radius:12px;background:#FAFBFD}
 .st-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
 .st-sec-hd b{font-size:15px;font-weight:800;color:var(--navy,#0A3A78);letter-spacing:-.02em}
