@@ -9,6 +9,7 @@ on:
     paths:
       - "desktop/**"
       - "icons/icon-512.png"
+      - "icons/app/icon-512.png"
       - ".github/workflows/desktop-mac.yml"
 
 permissions:
@@ -45,8 +46,11 @@ jobs:
       - name: 도구 설치
         run: npm ci
 
-      - name: 아이콘 만들기 (icons/icon-512.png에서)
-        run: npx tauri icon ../icons/icon-512.png -o src-tauri/icons
+      - name: 아이콘 만들기 (X 표시 없는 원래 아이콘에서)
+        run: |
+          SRC=../icons/app/icon-512.png
+          [ -f "$SRC" ] || SRC=../icons/icon-512.png
+          npx tauri icon "$SRC" -o src-tauri/icons
 
       - name: 인텔·애플 실리콘 겸용 앱 만들기
         run: npx tauri build --target universal-apple-darwin
