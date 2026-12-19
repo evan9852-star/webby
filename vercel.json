@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/icons/icon-192.png", "destination": "/icons/app/icon-192.png" },
+    { "source": "/icons/icon-512.png", "destination": "/icons/app/icon-512.png" },
+    { "source": "/icons/apple-touch-icon.png", "destination": "/icons/app/apple-touch-icon.png" },
+    { "source": "/icons/favicon-32.png", "destination": "/icons/app/favicon-32.png" },
+    { "source": "/icons/favicon.ico", "destination": "/icons/app/favicon.ico" },
+    { "source": "/icons/favicon.svg", "destination": "/icons/app/favicon.svg" }
+  ]
+}
