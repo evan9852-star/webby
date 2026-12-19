@@ -1,0 +1,61 @@
+name: Webby 윈도우 앱 빌드
+
+# 앱 껍데기(desktop/)를 바꿨을 때만 다시 만들어요.
+# Webby 화면 업데이트(index.html)는 사이트에서 바로 오므로 이 빌드가 필요 없어요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, desktop-tauri]
+    paths:
+      - "desktop/**"
+      - "icons/app/icon-512.png"
+      - ".github/workflows/desktop-windows.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - name: 도구 설치
+        run: npm ci
+
+      - name: 아이콘 만들기 (X 표시 없는 원래 아이콘에서)
+        run: |
+          SRC=../icons/app/icon-512.png
+          [ -f "$SRC" ] || SRC=../icons/icon-512.png
+          npx tauri icon "$SRC" -o src-tauri/icons
+
+      - name: 윈도우 설치 파일 만들기
+        run: npx tauri build --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Webby-windows
+          path: desktop/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 30
