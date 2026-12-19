@@ -1,9 +1,9 @@
 {
   "name": "Webby",
   "short_name": "Webby",
-  "id": "/webby/",
-  "start_url": "/webby/",
-  "scope": "/webby/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "theme_color": "#F26522",
   "background_color": "#F26522",

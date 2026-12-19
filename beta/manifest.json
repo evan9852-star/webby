@@ -1,9 +1,9 @@
 {
   "name": "Webby Beta",
   "short_name": "Webby Beta",
-  "id": "/webby/beta/",
-  "start_url": "/webby/beta/",
-  "scope": "/webby/beta/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "theme_color": "#F26522",
   "background_color": "#F26522",
