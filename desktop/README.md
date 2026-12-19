@@ -4,6 +4,7 @@ https://webbyslide.com 을 창 하나로 여는 맥 앱이에요. 화면과 기�
 Webby 업데이트는 지금처럼 main에 스쿼시 앤 머지하면 앱에도 바로 반영돼요. 앱을 다시 만들 필요가 없어요.
 
 ## 설치 파일 만들기
+- desktop/ 변경이 main에 반영되면 맥·윈도우 빌드가 돌고, 끝나면 download/ 폴더의 설치 파일이 자동으로 바뀌어요. 받는 주소는 그대로예요: https://webbyslide.com/download/Webby-mac.dmg, https://webbyslide.com/download/Webby-windows.exe
 - GitHub → Actions → **Webby 맥 앱 빌드** → Run workflow (또는 이 폴더를 고친 커밋을 push).
 - 끝나면 실행 화면 아래 Artifacts의 `Webby-mac`에서 .dmg를 받아요. 인텔·애플 실리콘 맥 둘 다 돼요.
 - 앱 껍데기(이 폴더)를 바꿀 때만 다시 만들면 돼요.
