@@ -4,48 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Webby</title>
+<!-- 로고 글씨: Great Vibes (SIL Open Font License 1.1, Copyright 2010 The Great Vibes Pro Project Authors) 글리프를 SVG 경로로 바꿔 씀 -->
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;
-       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
-       background:#fff;color:#222}
-  .box{text-align:center;max-width:420px;padding:24px}
-  h1{font-size:20px;margin:0 0 8px;color:#F26522}
-  p{font-size:14px;line-height:1.6;margin:0 0 16px;color:#555}
-  button{font:inherit;font-size:14px;padding:8px 18px;border-radius:8px;border:0;
-         background:#F26522;color:#fff;cursor:pointer}
-  .hide{display:none}
+  html,body{height:100%;margin:0;background:#fff}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#222;overflow:hidden}
+  #logo{width:min(56vw,520px);height:auto;overflow:visible}
+  #logo .s{fill:#F26522;fill-opacity:0;stroke:#F26522;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;
+           stroke-dasharray:1;stroke-dashoffset:1;
+           animation:draw var(--t) cubic-bezier(.55,.1,.35,1) var(--d) forwards, fill .55s ease 2.15s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fill{to{fill-opacity:1;stroke-width:0}}
+  .line{width:0;height:3px;border-radius:2px;background:#F26522;opacity:.35;margin-top:18px;animation:line .9s ease 2.3s forwards}
+  @keyframes line{to{width:min(22vw,180px)}}
+  .done #logo{animation:out .35s ease forwards}
+  .done .line{animation:none;width:min(22vw,180px);opacity:0;transition:opacity .3s}
+  @keyframes out{to{opacity:0;transform:scale(.98)}}
+  .err{display:none;text-align:center;max-width:360px;margin-top:28px}
+  .err p{font-size:14px;line-height:1.6;margin:0 0 14px;color:#555}
+  .err button{font:inherit;font-size:14px;padding:8px 18px;border-radius:8px;border:0;background:#F26522;color:#fff;cursor:pointer}
+  .failed .err{display:block}
+  .failed .line{display:none}
+  @media (prefers-reduced-motion: reduce){
+    #logo .s{animation:none;fill-opacity:1;stroke-width:0}
+    .line{display:none}
+  }
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>Webby</h1>
-  <p id="msg">Webby를 여는 중이에요…</p>
-  <button id="retry" class="hide" type="button">다시 시도</button>
+<svg id="logo" viewBox="-37 -833 2770 1172" role="img" aria-label="Webby"><path class="s" pathLength="1" style="--d:0.0s;--t:0.9s" d="M518 125Q488 125 468.5 103.0Q449 81 453 20Q457 -43 492.0 -142.0Q527 -241 583 -375Q601 -418 619.5 -471.0Q638 -524 651.0 -577.5Q664 -631 664 -674Q664 -704 656.5 -726.5Q649 -749 630 -760Q608 -774 583.0 -780.0Q558 -786 530 -786Q467 -786 397.5 -757.0Q328 -728 263.5 -677.5Q199 -627 148.5 -563.0Q98 -499 72 -430Q57 -389 50.0 -353.0Q43 -317 43 -288Q43 -233 63.5 -196.5Q84 -160 117.5 -142.5Q151 -125 190 -125Q227 -125 260 -138Q303 -154 337.0 -192.0Q371 -230 391.0 -276.5Q411 -323 411 -362Q411 -396 393.5 -419.0Q376 -442 336 -442Q330 -442 324.5 -442.0Q319 -442 312 -440Q308 -439 305.0 -439.0Q302 -439 300 -439Q291 -439 291 -443Q291 -449 310 -456Q341 -466 368 -466Q415 -466 438.0 -438.5Q461 -411 461 -369Q461 -327 438.0 -278.5Q415 -230 370.5 -186.0Q326 -142 259 -114Q223 -99 185 -99Q133 -99 87.0 -126.0Q41 -153 12.0 -203.0Q-17 -253 -17 -321Q-17 -354 -9.0 -390.0Q-1 -426 16 -466Q49 -543 106.0 -606.5Q163 -670 233.5 -716.5Q304 -763 378.0 -788.0Q452 -813 519 -813Q578 -813 626 -792Q679 -769 700.5 -726.5Q722 -684 722 -631Q722 -573 702.5 -507.5Q683 -442 655 -379Q624 -308 594.0 -231.0Q564 -154 542.0 -85.0Q520 -16 511 30Q509 41 508.0 49.5Q507 58 507 64Q507 99 530 99Q544 99 563 87Q600 65 638.0 21.0Q676 -23 713.5 -79.5Q751 -136 786.0 -195.5Q821 -255 853.0 -308.0Q885 -361 911 -398Q927 -420 941.0 -430.5Q955 -441 965 -441Q986 -441 986 -409Q986 -390 977 -363Q964 -325 942.0 -276.5Q920 -228 901.0 -178.5Q882 -129 876 -86Q875 -75 874.5 -66.5Q874 -58 874 -49Q874 3 895.0 25.5Q916 48 950 48Q989 48 1038.5 23.0Q1088 -2 1138.0 -43.5Q1188 -85 1228.5 -135.0Q1269 -185 1290 -235Q1313 -290 1325.0 -342.0Q1337 -394 1337 -437Q1337 -506 1307.0 -549.5Q1277 -593 1213 -593Q1208 -593 1202.0 -592.5Q1196 -592 1189 -591Q1165 -585 1154 -585Q1141 -585 1141 -591Q1141 -599 1161.0 -609.0Q1181 -619 1203 -615Q1251 -619 1293.5 -593.5Q1336 -568 1362.0 -517.5Q1388 -467 1388 -395Q1388 -358 1380.0 -315.0Q1372 -272 1353 -225Q1328 -162 1283.0 -108.0Q1238 -54 1182.5 -13.0Q1127 28 1069.5 50.5Q1012 73 962 73Q905 73 866.5 37.5Q828 2 828 -77Q828 -110 834.0 -144.0Q840 -178 848 -204Q831 -176 803.0 -134.5Q775 -93 739.5 -48.0Q704 -3 666.0 36.5Q628 76 590.0 100.5Q552 125 518 125Z"/><path class="s" pathLength="1" style="--d:0.55s;--t:0.6s" d="M1482 4Q1445 4 1415.5 -20.0Q1386 -44 1386 -93Q1386 -134 1404.5 -180.0Q1423 -226 1453.5 -266.5Q1484 -307 1521.5 -332.5Q1559 -358 1597 -358Q1616 -358 1634.0 -347.0Q1652 -336 1652 -309Q1652 -284 1633.0 -254.0Q1614 -224 1579 -198Q1564 -187 1541.0 -177.0Q1518 -167 1495.0 -160.5Q1472 -154 1457 -154Q1452 -142 1447.5 -122.0Q1443 -102 1443 -81Q1443 -56 1453.0 -36.0Q1463 -16 1490 -16Q1523 -16 1551.5 -35.0Q1580 -54 1602.5 -83.0Q1625 -112 1641.0 -142.0Q1657 -172 1666 -193Q1678 -193 1678 -184Q1665 -156 1648.5 -123.0Q1632 -90 1609.5 -61.5Q1587 -33 1555.5 -14.5Q1524 4 1482 4ZM1464 -172Q1478 -172 1511.0 -182.5Q1544 -193 1571 -216Q1597 -239 1611.0 -266.5Q1625 -294 1625 -313Q1625 -335 1609 -335Q1597 -335 1576.0 -319.0Q1555 -303 1524 -265Q1505 -241 1488.0 -213.0Q1471 -185 1464 -172Z"/><path class="s" pathLength="1" style="--d:0.85s;--t:0.6s" d="M1727 5Q1686 5 1669.0 -20.0Q1652 -45 1652 -81Q1652 -106 1657.5 -128.0Q1663 -150 1674 -178H1672Q1664 -178 1664 -186Q1664 -190 1672.5 -209.0Q1681 -228 1694.5 -255.0Q1708 -282 1722.5 -310.0Q1737 -338 1749 -360Q1769 -397 1793.0 -436.5Q1817 -476 1840.5 -512.0Q1864 -548 1880 -571Q1916 -621 1947 -621H1952Q1961 -621 1972.5 -618.0Q1984 -615 1994 -617Q1979 -601 1948.5 -559.5Q1918 -518 1882 -465Q1867 -443 1844.5 -406.0Q1822 -369 1797.0 -323.0Q1772 -277 1750.5 -229.5Q1729 -182 1715.0 -137.5Q1701 -93 1701 -58Q1701 -35 1709.0 -26.0Q1717 -17 1729 -17Q1744 -17 1764.5 -34.5Q1785 -52 1806.5 -80.5Q1828 -109 1846.0 -143.5Q1864 -178 1875.5 -213.5Q1887 -249 1887 -279Q1887 -308 1876.5 -321.0Q1866 -334 1849 -334Q1842 -334 1835.0 -330.5Q1828 -327 1823 -327Q1818 -327 1818 -332Q1818 -337 1828.5 -343.0Q1839 -349 1860 -349Q1879 -349 1898.5 -339.0Q1918 -329 1931.0 -306.5Q1944 -284 1944 -248Q1944 -205 1924.0 -160.5Q1904 -116 1872.0 -78.5Q1840 -41 1801.5 -18.0Q1763 5 1727 5Z"/><path class="s" pathLength="1" style="--d:1.15s;--t:0.6s" d="M2054 5Q2013 5 1996.0 -20.0Q1979 -45 1979 -81Q1979 -106 1984.5 -128.0Q1990 -150 2001 -178H1999Q1991 -178 1991 -186Q1991 -190 1999.5 -209.0Q2008 -228 2021.5 -255.0Q2035 -282 2049.5 -310.0Q2064 -338 2076 -360Q2096 -397 2120.0 -436.5Q2144 -476 2167.5 -512.0Q2191 -548 2207 -571Q2243 -621 2274 -621H2279Q2288 -621 2299.5 -618.0Q2311 -615 2321 -617Q2306 -601 2275.5 -559.5Q2245 -518 2209 -465Q2194 -443 2171.5 -406.0Q2149 -369 2124.0 -323.0Q2099 -277 2077.5 -229.5Q2056 -182 2042.0 -137.5Q2028 -93 2028 -58Q2028 -35 2036.0 -26.0Q2044 -17 2056 -17Q2071 -17 2091.5 -34.5Q2112 -52 2133.5 -80.5Q2155 -109 2173.0 -143.5Q2191 -178 2202.5 -213.5Q2214 -249 2214 -279Q2214 -308 2203.5 -321.0Q2193 -334 2176 -334Q2169 -334 2162.0 -330.5Q2155 -327 2150 -327Q2145 -327 2145 -332Q2145 -337 2155.5 -343.0Q2166 -349 2187 -349Q2206 -349 2225.5 -339.0Q2245 -329 2258.0 -306.5Q2271 -284 2271 -248Q2271 -205 2251.0 -160.5Q2231 -116 2199.0 -78.5Q2167 -41 2128.5 -18.0Q2090 5 2054 5Z"/><path class="s" pathLength="1" style="--d:1.45s;--t:0.8s" d="M2182 319Q2130 319 2108.0 298.5Q2086 278 2086 250Q2086 207 2117.5 170.5Q2149 134 2195 112Q2247 88 2313.5 73.0Q2380 58 2441 40Q2460 7 2476.0 -35.5Q2492 -78 2505.0 -118.5Q2518 -159 2526 -185Q2514 -163 2495.5 -131.5Q2477 -100 2454.0 -70.0Q2431 -40 2404.5 -20.0Q2378 0 2349 0Q2338 0 2322.5 -5.0Q2307 -10 2295.5 -23.5Q2284 -37 2284 -64Q2284 -90 2300.0 -121.5Q2316 -153 2332 -184Q2327 -184 2323.5 -185.0Q2320 -186 2320 -193Q2323 -199 2332.0 -219.0Q2341 -239 2352.5 -263.0Q2364 -287 2373 -305Q2384 -328 2397.5 -337.0Q2411 -346 2424 -346H2486Q2479 -340 2468.5 -332.5Q2458 -325 2449 -310Q2422 -264 2402.0 -221.5Q2382 -179 2359 -131Q2348 -108 2343.0 -89.0Q2338 -70 2338 -56Q2338 -23 2360 -23Q2384 -23 2418 -62Q2446 -95 2474.5 -140.5Q2503 -186 2529.5 -234.5Q2556 -283 2576 -324Q2587 -346 2615 -346H2670Q2641 -326 2625.5 -294.0Q2610 -262 2591 -212Q2570 -157 2551.0 -98.0Q2532 -39 2509 23Q2558 6 2591.0 -21.0Q2624 -48 2649.5 -90.5Q2675 -133 2701 -193Q2713 -193 2713 -184Q2691 -138 2673.0 -103.0Q2655 -68 2633.0 -41.5Q2611 -15 2578.0 7.5Q2545 30 2493 51Q2469 94 2438.5 140.5Q2408 187 2369.5 227.5Q2331 268 2284.5 293.5Q2238 319 2182 319ZM2158 299Q2191 299 2226.0 279.0Q2261 259 2294.0 228.5Q2327 198 2354.5 166.5Q2382 135 2399 111Q2404 104 2410.0 93.0Q2416 82 2422 72Q2373 85 2314.5 100.5Q2256 116 2213 135Q2165 155 2137.5 192.0Q2110 229 2110 258Q2110 276 2121.5 287.5Q2133 299 2158 299Z"/></svg>
+<div class="line" aria-hidden="true"></div>
+<div class="err" role="alert">
+  <p>webbyslide.com에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
+  <button id="retry" type="button">다시 시도</button>
 </div>
 <script>
 (function(){
   var HOME = 'https://webbyslide.com/';
-  var msg = document.getElementById('msg');
-  var btn = document.getElementById('retry');
-  function fail(){
-    msg.textContent = 'webbyslide.com에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
-    btn.className = '';
-  }
+  var MIN_MS = 3000;   /* 글씨가 다 써질 때까지는 보여 줘요 */
+  var TIMEOUT_MS = 15000;
+  var root = document.documentElement;
   function go(){
-    msg.textContent = 'Webby를 여는 중이에요…';
-    btn.className = 'hide';
-    var done = false;
-    var t = setTimeout(function(){ if(!done){ done = true; fail(); } }, 15000);
+    root.classList.remove('failed');
+    var start = Date.now(), finished = false;
+    var t = setTimeout(function(){ if(!finished){ finished = true; root.classList.add('failed'); } }, TIMEOUT_MS);
     fetch(HOME, { mode: 'no-cors', cache: 'no-store' }).then(function(){
-      if(done) return; done = true; clearTimeout(t);
-      location.replace(HOME);
+      if(finished) return; finished = true; clearTimeout(t);
+      var wait = Math.max(0, MIN_MS - (Date.now() - start));
+      setTimeout(function(){
+        root.classList.add('done');
+        setTimeout(function(){ location.replace(HOME); }, 300);
+      }, wait);
     }, function(){
-      if(done) return; done = true; clearTimeout(t);
-      fail();
+      if(finished) return; finished = true; clearTimeout(t);
+      root.classList.add('failed');
     });
   }
-  btn.addEventListener('click', go);
+  document.getElementById('retry').addEventListener('click', go);
   go();
 })();
 </script>
