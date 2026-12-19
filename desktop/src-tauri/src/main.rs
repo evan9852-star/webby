@@ -5,9 +5,9 @@
 
 use tauri::webview::DownloadEvent;
 use tauri::{Manager, Url, WebviewUrl, WebviewWindowBuilder};
-use tauri_plugin_opener::OpenerExt;
 
-const HOME: &str = "https://webbyslide.com/";
+// 시작 주소는 desktop/dist/index.html 안의 HOME에 있어요 (https://webbyslide.com/).
+use tauri_plugin_opener::OpenerExt;
 
 /// 앱 창 안에서 열어도 되는 주소인지. 나머지 http(s) 주소는 기본 브라우저로 넘겨요.
 fn stays_in_app(url: &Url) -> bool {
@@ -29,11 +29,9 @@ fn main() {
         .setup(|app| {
             let handle = app.handle().clone();
             let downloads = app.path().download_dir().ok();
-            WebviewWindowBuilder::new(
-                app,
-                "main",
-                WebviewUrl::External(HOME.parse().expect("valid home url")),
-            )
+            // 먼저 앱 안의 안내 화면을 띄우고, 연결이 되면 webbyslide.com으로 넘어가요.
+            // 연결이 안 되면 빈 화면 대신 '다시 시도' 버튼이 보여요.
+            WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
             .title("Webby")
             .inner_size(1440.0, 900.0)
             .min_inner_size(960.0, 640.0)

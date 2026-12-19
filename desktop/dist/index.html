@@ -1,4 +1,53 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>Webby</title>
-<meta http-equiv="refresh" content="0; url=https://webbyslide.com/"></head>
-<body style="font-family:-apple-system,sans-serif;padding:40px">Webby를 여는 중이에요… 열리지 않으면 인터넷 연결을 확인해 주세요.</body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webby</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+       background:#fff;color:#222}
+  .box{text-align:center;max-width:420px;padding:24px}
+  h1{font-size:20px;margin:0 0 8px;color:#F26522}
+  p{font-size:14px;line-height:1.6;margin:0 0 16px;color:#555}
+  button{font:inherit;font-size:14px;padding:8px 18px;border-radius:8px;border:0;
+         background:#F26522;color:#fff;cursor:pointer}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Webby</h1>
+  <p id="msg">Webby를 여는 중이에요…</p>
+  <button id="retry" class="hide" type="button">다시 시도</button>
+</div>
+<script>
+(function(){
+  var HOME = 'https://webbyslide.com/';
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('retry');
+  function fail(){
+    msg.textContent = 'webbyslide.com에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+    btn.className = '';
+  }
+  function go(){
+    msg.textContent = 'Webby를 여는 중이에요…';
+    btn.className = 'hide';
+    var done = false;
+    var t = setTimeout(function(){ if(!done){ done = true; fail(); } }, 15000);
+    fetch(HOME, { mode: 'no-cors', cache: 'no-store' }).then(function(){
+      if(done) return; done = true; clearTimeout(t);
+      location.replace(HOME);
+    }, function(){
+      if(done) return; done = true; clearTimeout(t);
+      fail();
+    });
+  }
+  btn.addEventListener('click', go);
+  go();
+})();
+</script>
+</body>
+</html>

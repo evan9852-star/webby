@@ -8,7 +8,8 @@ edition = "2021"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+# devtools: 문제가 생기면 창에서 우클릭 → 요소 검사로 원인을 볼 수 있게 (안정되면 빼도 됨)
+tauri = { version = "2", features = ["devtools"] }
 tauri-plugin-opener = "2"
 
 [profile.release]
