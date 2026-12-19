@@ -8,7 +8,7 @@
   if (path.indexOf('/webby/') !== 0 || path.indexOf('/webby/beta/') === 0) return;
   try { if (sessionStorage.getItem('wsm-move-later') === '1') return; } catch (_) {}
 
-  var NEW = 'https://webbyslide.com/';
+  var NEW = 'https://webbyslide.com/?install=1'; /* 새 주소의 설치 안내부터 보이게 */
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
