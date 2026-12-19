@@ -1,0 +1,11 @@
+desktop
+.github
+supabase
+# 옛 주소(github.io)용 X 아이콘은 Vercel에 올리지 않아요.
+# 파일이 없어야 vercel.json의 rewrite가 icons/app/ 원본 아이콘을 보내요.
+icons/icon-192.png
+icons/icon-512.png
+icons/apple-touch-icon.png
+icons/favicon-32.png
+icons/favicon.ico
+icons/favicon.svg
